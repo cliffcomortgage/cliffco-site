@@ -6,6 +6,8 @@ Active LOs from `loan-officer-disclosures.csv` (last NMLS audit 2025-07-23). Ros
 
 **New Hampshire (2026-10-07; Clifford added 2026-11-04):** Cliffco is licensed in NH (NH Banking Department Mortgage Banker License 65328MB). Mario Argenzio and Christopher Clifford are both NH-licensed.
 
+**2026-11-23 (verified licence, from Sivon):** Mario Argenzio (NMLS #1869384) is now licensed in **Alabama**.
+
 **Added 2026-11-20 (from Sivon), The Garland Group, Uniondale HQ:** Matthew Garland (NMLS #58700), Northeast Division Manager, licensed in NJ and NY. Jessenya "Jessie" Delaney (NMLS #2663285), Licensed Loan Officer Assistant, licensed in TN and VA. Details from their WordPress pages (/mgarland/, /jdelaney/). Team page at `/the-garland-group/`.
 
 **Offboarded 2026-11-19 (from Sivon):** Justin Hu (NMLS #2553712). Removed from the site the same way, and `/loan-officers/justin-hu/` and `/jhu/` now redirect to the LO directory.

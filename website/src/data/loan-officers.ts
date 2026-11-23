@@ -981,7 +981,8 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     nmls: "1869384",
     stateLicenses: { AZ: "LO-2011101" },
     title: "Loan Officer",
-    states: ["AR", "AZ", "CA", "CO", "CT", "FL", "GA", "IA", "ID", "MD", "MN", "MT", "NC", "NH", "NJ", "NY", "OK", "PA", "SC", "TN", "VA"],
+    // AL added 2026-11-23 (verified licence, from Sivon).
+    states: ["AL", "AR", "AZ", "CA", "CO", "CT", "FL", "GA", "IA", "ID", "MD", "MN", "MT", "NC", "NH", "NJ", "NY", "OK", "PA", "SC", "TN", "VA"],
     branchSlug: "uniondale-headquarters",
     links: {
       email: "margenzio@cliffcomortgage.com",
