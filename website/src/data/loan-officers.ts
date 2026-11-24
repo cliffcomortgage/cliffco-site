@@ -387,7 +387,8 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     displayName: "Mitchell Patterson",
     nmls: "2560483",
     title: "Loan Officer",
-    states: ["CA", "FL", "MN", "TX"],
+    // WI added 2026-11-24 (verified licence, from Sivon). cliffcomn spells his states out in six places - keep them in step.
+    states: ["CA", "FL", "MN", "TX", "WI"],
     branchSlug: "excelsior-mn",
     links: {
       email: "mpatterson@cliffcomortgage.com",

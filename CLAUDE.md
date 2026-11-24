@@ -43,6 +43,9 @@ Critical facts that must show up in the right places:
    "37" in DSCR body copy and an FAQ answer). All six were set to 38, and moved to 39 with
    Wisconsin on 2026-11-17. **Whenever a state is
    added, grep the microsites too:** `grep -rnE "licensed in [0-9]+ states|Licensed states" microsites/*/src`.
+   **cliffcomn also types out Mitch Patterson's own states**, as "Licensed in California,
+   Florida, Minnesota, Texas &amp; Wisconsin" in six places (two on each page). When his
+   licences change, update `loan-officers.ts` and `grep -rn "Licensed in" microsites/cliffcomn/src`.
 3. **6 physical branches** (as of 2026-07-15): Uniondale NY (HQ), Bay Shore NY, Branchburg NJ, Ft. Lauderdale FL, Buckeye AZ, Excelsior MN. The Jamaica NY, Wantagh NY, and Orlando FL branches closed in July 2026 — do not reference them as current offices.
 4. **80+ active LOs.** Each gets a bio page at `/loan-officers/{name-nmlsid}/` with Person schema + sameAs to NMLS Consumer Access. Roster: `compliance/loan-officers.md`. An LO page lists **only the states that LO is licensed in** and carries **no state-disclosure block of its own**, because the footer already prints every company licence sentence (decided 2026-10-16, after per-LO blocks were added without sign-off and then removed).
 5. **Bilingual LO clusters** (basis for the Spanish-language site): Buckeye AZ, Branchburg, Uniondale. Detail in `compliance/loan-officers.md` (the Orlando cluster dissolved when that branch closed, July 2026).
