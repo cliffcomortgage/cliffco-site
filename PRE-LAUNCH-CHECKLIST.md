@@ -152,6 +152,35 @@ the built Vercel config and the live WordPress sitemap.
 - **4 breadcrumb schemas pointed at missing pages:** five legal pages had a "Legal" crumb to `/legal/` (no such page; crumb dropped); the glossary pointed to `/mortgage-guides/` (now `/mortgage-guides/blog/`, like its siblings); and two guides pointed at old slugs of themselves.
 - **`vercel.json` was missing 143 slash variants** and three redirects (`/froman`, `/mmontano/`, `/nj-22k-grant/`). They were already live through `astro.config.mjs`, so this is consistency, not a fix users would see.
 
+### Second pass, same day: browser, compliance, security
+
+Every one of the 205 built pages loaded in Chrome (`browser-audit.cjs`, scratchpad) at 1440px, 390px and 320px, plus a static pass (`static-audit.cjs`) and live checks against the preview.
+
+| Check | Result |
+|---|---|
+| axe-core WCAG 2.2 AA | **0 violations** on 205 pages (after the contrast fix below) |
+| JS errors, console errors, failed requests, broken images | 0, 0, 0, 0 |
+| Horizontal scroll at 390px and 320px | 0 pages |
+| Brand as rendered | only Outfit, IBM Plex Mono and Instrument Serif; 0 uppercase Outfit; nothing above 700; Sky never used as text; italic only in Instrument Serif |
+| Compliance on every page | FL DBA, NMLS #65328, Equal Housing, the 39-state licence list (WI included), AZ `BK-1045708`, "not a commitment to lend": 205/205. `/licensing/` 39 rows. Buckeye branch licence and the Timothy Alan King II note present. All 5 AZ-licensed LO bios show their `LO-` number |
+| Lead forms | 114 pages carry a form; all 114 call `cliffcoTrack.lead()`. The one HubSpot embed (`/nj-grant-program/`) listens for `hs-form-event` |
+| Analytics | GA4 and Ads fire only on `cliffcomortgage.com` (hostname check), so preview traffic never pollutes the data |
+| Secrets in client output | 0 (Google, OpenAI/Anthropic, HubSpot, OAuth, SMTP2GO, bearer patterns) |
+| Live preview | HSTS, nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy and COOP all present. A missing page answers 404. `/dashboard/` asks for the password. `/api/contact/` answers a same-origin POST (spam-trap probe, nothing sent) and rejects cross-site POSTs (Astro origin check) |
+| External links | 112 of 123 resolve. The other 11 are Facebook, BBB, Yelp, ftc.gov and NMLS Consumer Access, which all block automated clients and work in a browser |
+| Calculators | 61 calculators, 1,370 combinations, 0 defects |
+
+Fixed in this pass:
+- **Footer "Toll Free" / "Main" labels failed contrast on 198 pages** (white at 45% on black is 4.4:1, under AA's 4.5:1). Now 60% (7.4:1). The team-poster stat captions had the same problem; same fix.
+- **"Browsing with" (the LO attribution bar) was uppercase Outfit;** now IBM Plex Mono. The NJ page's "Worth knowing up front" label had the mono class overridden by an inline `font-family: var(--font-sans)`; removed.
+- **Outfit italic in 7 places** (five "illustrative example" notes, two single words). Notes lost the `<em>`, and the single words are now `<strong>`.
+- **No skip link on the 7 landing-layout pages;** added, with `id="main"`.
+- **Six content photos were 355–645KB** (one 640×800 photo at 645KB, one 6192×4128). Recompressed (mozjpeg q74, max 2400px wide) to 62–247KB, 2.4MB saved, no visible loss.
+
+Still open from this pass:
+- [ ] **Texas complaint notice on landing-layout pages.** The 7 `LandingLayout` pages (NJ grant, the three renovation landers, the three Homebuyer Advantage pages) carry the full licence list but not `FOOTER_TEXAS_DISCLOSURE`, which every other page shows. Awaiting a yes to add the same verbatim text to that footer.
+- [ ] **Second Sky box** on `/homebuyer-advantage/employees/`. CLAUDE.md says the site carries exactly one, on the homepage. Left alone because that program is still changing.
+
 ### Status of the 2026-10-09 open items
 
 1. Dashboard access: **closed.** `middleware.ts` puts `/dashboard/` behind `DASHBOARD_PASSWORD` (confirmed working 2026-10-09).

@@ -5,7 +5,7 @@ import CalcAssumptions from "../../../../components/ui/CalcAssumptions.astro";
 import { COMPANY } from "../../../../data/company";
 import { RATE_ASSUMPTIONS, RATE_DISCLOSURE } from "../../../../data/rate-assumptions";
 const CALC_ASSUMPTIONS = [
-  "The principal limit factor comes from <strong>HUD's own published table</strong> for case numbers assigned on or after 2 October 2017, which is keyed to the borrower's age <em>and</em> the expected interest rate",
+  "The principal limit factor comes from <strong>HUD's own published table</strong> for case numbers assigned on or after 2 October 2017, which is keyed to the borrower's age <strong>and</strong> the expected interest rate",
   `The expected rate starts at ${RATE_ASSUMPTIONS.hecmExpected}% and you can change it. On an adjustable HECM it is the 10-year Treasury index plus the lender's margin; on a fixed HECM it is the note rate`,
   "HUD maximum claim amount of <strong>$1,249,125</strong> for 2026 - a home worth more is counted at the cap",
   "The result is a <strong>range, not a quote</strong>. Its width is the principal limit half a point either side of the rate you enter, because your expected rate carries a lender margin this page cannot know",
