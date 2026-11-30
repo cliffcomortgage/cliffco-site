@@ -13,6 +13,7 @@ const MAP = [
   { file: "1080x1080_MarcoM.png", slug: "marco-montano" },
   { file: "Matthew Garland.jpg", slug: "matthew-garland" },
   { file: "Jessenya Delaney_Headshot.jpg", slug: "jessenya-delaney" },
+  { file: "Roula_F_1080x1080.jpg", slug: "argyro-fillas" },
 ];
 
 for (const { file, slug } of MAP) {

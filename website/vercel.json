@@ -1610,12 +1610,12 @@
     },
     {
       "source": "/afillas/",
-      "destination": "/loan-officers/",
+      "destination": "/loan-officers/argyro-fillas/",
       "permanent": true
     },
     {
       "source": "/afillas",
-      "destination": "/loan-officers/",
+      "destination": "/loan-officers/argyro-fillas/",
       "permanent": true
     },
     {

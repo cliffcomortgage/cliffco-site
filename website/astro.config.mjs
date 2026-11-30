@@ -187,7 +187,7 @@ export default defineConfig({
     // --- WordPress URLs found uncovered in the 2026-11-30 launch audit: author/category/tag
     //     archives, stray pages, and the old Yoast sitemap addresses (so Search Console's
     //     existing sitemap submission keeps resolving after launch) ---
-    '/afillas/': '/loan-officers/',
+    '/afillas/': '/loan-officers/argyro-fillas/',
     '/ralvarez/': '/loan-officers/',
     '/loan-officers-usa/': '/loan-officers/',
     '/public-service/': '/first-time-homebuyer/',

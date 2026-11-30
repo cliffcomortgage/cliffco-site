@@ -161,9 +161,9 @@ the built Vercel config and the live WordPress sitemap.
 
 ### Still open
 
-- [ ] **Argyro Roula Fillas.** `/afillas/` is a live WordPress LO page (Florida) with no record on the new site. It redirects to `/loan-officers/` for now. If she's a current LO, add her and repoint the redirect.
-- [ ] **Gary Johansen's DSCR post** (`/dscr-loans-for-investors/`) wasn't ported. It redirects to `/loans/dscr/`. Port it if it should keep ranking (every figure has to be checked against `Guidelines/` first).
-- [ ] **Homebuyer Advantage consent placeholder.** Both forms still show `[CONSENT LANGUAGE — needs compliance review]`. The pages are noindex, but they deploy with the site, so anyone with the link sees the placeholder.
+- [x] **Argyro (Roula) Fillas.** Current LO (Sivon, 2026-11-30). Added at `/loan-officers/argyro-fillas/`, and `/afillas/` now redirects there.
+- [ ] **Gary Johansen's DSCR post** (https://cliffcomortgage.com/dscr-loans-for-investors/) wasn't ported. It redirects to `/loans/dscr/`. Port it if it should keep ranking (every figure has to be checked against `Guidelines/` first).
+- [x] **Homebuyer Advantage consent placeholder: not a launch blocker** (Sivon, 2026-11-30). The program isn't launching with the site, and its pages will keep changing after go-live. The placeholder still has to be replaced before the program itself is promoted.
 
 ## Full launch audit — 2026-10-09
 

@@ -584,6 +584,25 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     hasPhoto: true,
   },
   {
+    // Added 2026-11-30 from cliffcomortgage.com/afillas/. Goes by Roula (same pattern as Edward (Eddie) Morais).
+    slug: "argyro-fillas",
+    firstName: "Argyro",
+    lastName: "Fillas",
+    displayName: "Argyro (Roula) Fillas",
+    nmls: "2825650",
+    title: "Loan Officer",
+    states: ["FL"],
+    branchSlug: "uniondale-headquarters",
+    links: {
+      email: "afillas@cliffcomortgage.com",
+      directPhone: "516-350-5348 x148",
+      cellPhone: "347-886-8815",
+      applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=afillas&workFlowId=33774",
+    },
+    bio: "Roula Fillas is returning to the mortgage industry where she began more than 27 years ago. With a strong commitment to building relationships and helping others, Roula brings a personal and attentive approach to every client. She is dedicated to making the mortgage process clear and seamless while helping clients find financing solutions that best fit their needs.",
+    hasPhoto: true,
+  },
+  {
     slug: "brandon-kenney",
     firstName: "Brandon",
     lastName: "Kenney",

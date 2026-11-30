@@ -69,6 +69,7 @@ export const BRANCHES: readonly Branch[] = [
       "johana-amaya-1838913",
       "logan-levy-2502088",
       "matthew-garland-58700",
+      "argyro-fillas-2825650",
       "jessenya-delaney-2663285",
       "lisa-hartman-1730543",
       "moses-youssef-949405",
