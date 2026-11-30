@@ -1649,16 +1649,6 @@
       "permanent": true
     },
     {
-      "source": "/dscr-loans-for-investors/",
-      "destination": "/loans/dscr/",
-      "permanent": true
-    },
-    {
-      "source": "/dscr-loans-for-investors",
-      "destination": "/loans/dscr/",
-      "permanent": true
-    },
-    {
       "source": "/elementor-landing-page-310/",
       "destination": "/",
       "permanent": true

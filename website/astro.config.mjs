@@ -191,7 +191,6 @@ export default defineConfig({
     '/ralvarez/': '/loan-officers/',
     '/loan-officers-usa/': '/loan-officers/',
     '/public-service/': '/first-time-homebuyer/',
-    '/dscr-loans-for-investors/': '/loans/dscr/',
     '/elementor-landing-page-310/': '/',
     '/elementskit-content/dynamic-content-megamenu-menuitem1527/': '/',
     '/elementskit-content/dynamic-content-megamenu-menuitem258/': '/',

@@ -1,0 +1,93 @@
+---
+/**
+ * Gary Johansen's blog. Ported from the live WordPress post at the same URL
+ * (cliffcomortgage.com/dscr-loans-for-investors/, published 2026-07-14), so the link keeps working
+ * when this site replaces WordPress. The 2026-11-30 launch audit found it was the only post not
+ * carried over.
+ *
+ * Copy is the live post verbatim, with two deliberate differences:
+ *   1. The WordPress closing call to action ("Have a property you're evaluating?") linked to David
+ *      Fallarino's page by mistake. Here it is AuthorFooter's form, routed to Gary.
+ *   2. The WordPress page title read "InvestorsNeed"; the H1 spelling is used throughout.
+ *
+ * It is a dated market commentary piece: the rate range ("mid-6%"), the 6.4% / 6.7% example and the
+ * geopolitical context describe July 2026 and are presented as of that date, not as current rates.
+ *
+ * Product claims checked against Guidelines/ (2026-11-30):
+ *   - DSCR = rent / PITIA ................ Cliffco 7 DSCR 5-9 Matrix: "DSCR = Gross Rents / PITIA"
+ *   - 1.0 breaks even; lenders 1.0-1.25 .. Cliffco 1-6 DSCR Guidelines: "Min DSCR 1.0"; Overlays.xlsx: STR
+ *                                          "1.25x"; DSCR matrix: $100K-$150K loans 1.25
+ *   - Interest-only lowers the qualifying payment .. Cliffco 1-6 DSCR Guidelines: "Interest-Only Option ...
+ *                                          10-year initial interest-only period ... Qualified using the interest
+ *                                          only payment"; 5-9 Matrix: "Gross Rents / ITIA (interest only loans)"
+ *   - More down lowers the payment ....... arithmetic, no product figure
+ */
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/layout/Breadcrumbs.astro";
+import { loanOfficer } from "../../data/loan-officers";
+import { SITE_URL } from "../../data/company";
+import AuthorHero from "../../components/asym/AuthorHero.astro";
+import ArticleBody from "../../components/asym/ArticleBody.astro";
+import AuthorFooter from "../../components/asym/AuthorFooter.astro";
+import { articleSchema } from "../../lib/schema";
+
+const gary = loanOfficer("gary-johansen")!;
+
+const title = "DSCR Loans in a Choppy Rate Market: What Investors Need to Know Right Now";
+const description =
+  "Learn how changing mortgage rates affect DSCR loan qualification and discover three ways real estate investors can protect cash flow and keep deals on track.";
+const image = "/images/GJohansen%20Blog/DSCR%20Choppy%20Rate%20Market.jpg";
+
+const schema = articleSchema({
+  headline: title,
+  description,
+  url: "/dscr-loans-for-investors/",
+  datePublished: "2026-07-14",
+  dateModified: "2026-07-14",
+  authorSlug: gary.slug,
+  image: `${SITE_URL}${image}`,
+});
+---
+
+<Layout title={`DSCR Loans in a Choppy Rate Market | Gary Johansen`} description={description} schema={schema}>
+  <Breadcrumbs trail={[
+    { name: "Home", href: "/" },
+    { name: "Gary Johansen", href: `/loan-officers/${gary.slug}/` },
+    { name: title, href: "/dscr-loans-for-investors/" },
+  ]} />
+
+  <AuthorHero eyebrow="Blog · Gary Johansen" published="Published July 14, 2026" image={{ src: image, alt: "Two professionals reviewing numbers together on a tablet" }} author={gary}>{title}</AuthorHero>
+
+  <ArticleBody>
+      <p class="lead mt-4">Mortgage rates haven't done anything simple lately. They've been bouncing in the mid-6% range for weeks, pushed around less by economic data and more by headlines out of the Middle East — every flare-up in the Iran conflict sends oil prices up, which pushes Treasury yields up, which pushes your rate up. Then things cool off for a day and rates ease back down. Housing economists expect this pattern — elevated, volatile, sideways — to persist for the rest of the year.</p>
+
+      <p>For a W-2 borrower, that's just an annoying number that moves around. For a real estate investor using a DSCR loan, it's something more direct: it changes the math on whether a deal qualifies at all.</p>
+
+      <h2>Why Rate Swings Hit DSCR Deals Differently</h2>
+      <p>A DSCR loan doesn't look at your personal income. It looks at one number: does the property's rental income cover its own debt payment? That's the Debt Service Coverage Ratio — monthly rent divided by your total monthly payment, including principal, interest, taxes, insurance, and HOA fees, if applicable.</p>
+      <p>A DSCR of 1.0 means the property exactly breaks even. Most lenders want to see 1.0–1.25 or better. Here's the part that matters right now: when rates rise even a quarter point, your monthly payment goes up, your DSCR goes down — and a deal that qualified last month can suddenly fall short this month, even though nothing about the property or the rent changed.</p>
+      <p>That's why investors watching this market can't just "wait for rates to settle." Rates aren't settling. They're moving on geopolitical headlines that change week to week. Waiting for calm may mean waiting a long time and missing deals in the meantime.</p>
+
+      <h2>Three Ways to Protect Your DSCR in This Environment</h2>
+      <h3>1. Run the numbers at today's rate, not last month's.</h3>
+      <p>Before you make an offer, get a real quote. A deal that penciled at 6.4% may not clear 1.0 at 6.7%. Five minutes of math upfront saves a dead deal at the closing table.</p>
+      <h3>2. Consider a larger down payment to offset rate volatility.</h3>
+      <p>Every additional 5% down reduces the loan amount, which reduces the monthly payment, which improves your ratio — often more effectively than waiting for a rate dip that may not come.</p>
+      <h3>3. Ask about interest-only DSCR options.</h3>
+      <p>On cash-flowing rentals, an interest-only structure can meaningfully lower the monthly payment used in the DSCR calculation, which can be the difference between a deal that qualifies and one that doesn't — especially on properties with tighter margins.</p>
+
+      <h2>The Bigger Picture</h2>
+      <p>Rates being "stuck" isn't necessarily bad news for investors. Rising inventory and slower home price growth are giving buyers more room to negotiate than they've had in a while, even with rates elevated. The deals are still there — they just require sharper underwriting math than they did when rates were more predictable.</p>
+      <p>If you're evaluating a rental purchase or refinance right now, it's worth running your specific numbers rather than going off a rule of thumb from a few months ago. I can get you a real DSCR calculation the same day, so you know exactly where a deal stands before you're locked into an offer.</p>
+      <p><strong>Gary Johansen | NMLS #339278</strong></p>
+  </ArticleBody>
+
+  <AuthorFooter
+    author={gary}
+    bio="More than 30 years in mortgage lending, leading teams that have closed over $15 billion. Gary specializes in self-employed borrowers, real estate investors, and DSCR financing."
+    formTitle="Have a property you're evaluating?"
+    formSub="Send me the rent roll and purchase price and I'll run the DSCR numbers for you."
+    formTo="gjohansen@cliffcomortgage.com,websiteleads@cliffcomortgage.com"
+    formSource="blog-dscr-choppy-rates"
+  />
+</Layout>

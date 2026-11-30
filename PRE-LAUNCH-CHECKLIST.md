@@ -162,7 +162,7 @@ the built Vercel config and the live WordPress sitemap.
 ### Still open
 
 - [x] **Argyro (Roula) Fillas.** Current LO (Sivon, 2026-11-30). Added at `/loan-officers/argyro-fillas/`, and `/afillas/` now redirects there.
-- [ ] **Gary Johansen's DSCR post** (https://cliffcomortgage.com/dscr-loans-for-investors/) wasn't ported. It redirects to `/loans/dscr/`. Port it if it should keep ranking (every figure has to be checked against `Guidelines/` first).
+- [x] **Gary Johansen's DSCR post.** Ported 2026-11-30 at the same URL, `/dscr-loans-for-investors/` (the temporary redirect to `/loans/dscr/` is gone), and listed on his LO page. The interest-only claim is backed by the DSCR guidelines.
 - [x] **Homebuyer Advantage consent placeholder: not a launch blocker** (Sivon, 2026-11-30). The program isn't launching with the site, and its pages will keep changing after go-live. The placeholder still has to be replaced before the program itself is promoted.
 
 ## Full launch audit — 2026-10-09

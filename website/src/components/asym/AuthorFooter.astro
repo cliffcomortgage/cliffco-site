@@ -36,7 +36,8 @@ const { author, bio, formTitle, formSub, formTo, formSource } = Astro.props;
       <p class="mt-6 text-white/80 leading-relaxed">{bio}</p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href={`/loan-officers/${author.slug}/`} class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85 text-sm">View {author.firstName.split(" ")[0]}'s profile</a>
-        <a href="/the-fallarino-group/" class="btn btn-secondary !border-white !text-white text-sm">The Fallarino Group</a>
+        {/* The author's own team, if any. Was hardcoded to The Fallarino Group when David was the only author. */}
+        {author.team && <a href={`/${author.team.slug}/`} class="btn btn-secondary !border-white !text-white text-sm">{author.team.name}</a>}
       </div>
     </div>
     <div class="lg:col-span-6 lg:col-start-7">

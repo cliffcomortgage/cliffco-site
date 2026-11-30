@@ -418,6 +418,15 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=gjohansen&workFlowId=33774",
     },
     bio: "Gary Johansen is a seasoned mortgage professional with over 30 years of experience helping clients achieve their homeownership and investment goals. Over the course of his career, he has successfully led teams to close more than $15 billion in mortgage transactions, building a reputation as a trusted resource for borrowers and colleagues alike. Specializing in self-employed borrowers, real estate investors, and Non-QM mortgage solutions, Gary provides tailored financing strategies that go beyond traditional lending. From conventional loans and FHA products to bank statement, P&L, and DSCR programs, he helps clients across New Jersey and Florida find mortgage plans that fit their unique financial situations. His background also includes expertise with reverse mortgages and guidance for investors utilizing 1031 exchanges, making him a versatile partner for diverse lending needs.",
+    blog: [
+      {
+        title: "DSCR Loans in a Choppy Rate Market: What Investors Need to Know Right Now",
+        slug: "dscr-loans-for-investors",
+        description: "Learn how changing mortgage rates affect DSCR loan qualification and discover three ways real estate investors can protect cash flow and keep deals on track.",
+        image: "/images/GJohansen%20Blog/DSCR%20Choppy%20Rate%20Market.jpg",
+        section: "Gary Johansen Blog",
+      },
+    ],
     hasPhoto: true,
   },
   {
