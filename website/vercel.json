@@ -1582,6 +1582,721 @@
       "source": "/healthcare-professionals",
       "destination": "/purchasing-refinancing/",
       "permanent": true
+    },
+    {
+      "source": "/froman",
+      "destination": "/loan-officers/fabian-roman/",
+      "permanent": true
+    },
+    {
+      "source": "/mmontano/",
+      "destination": "/loan-officers/marco-montano/",
+      "permanent": true
+    },
+    {
+      "source": "/mmontano",
+      "destination": "/loan-officers/marco-montano/",
+      "permanent": true
+    },
+    {
+      "source": "/nj-22k-grant/",
+      "destination": "/nj-grant-program/",
+      "permanent": true
+    },
+    {
+      "source": "/nj-22k-grant",
+      "destination": "/nj-grant-program/",
+      "permanent": true
+    },
+    {
+      "source": "/afillas/",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/afillas",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/ralvarez/",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/ralvarez",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/loan-officers-usa/",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/loan-officers-usa",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/public-service/",
+      "destination": "/first-time-homebuyer/",
+      "permanent": true
+    },
+    {
+      "source": "/public-service",
+      "destination": "/first-time-homebuyer/",
+      "permanent": true
+    },
+    {
+      "source": "/dscr-loans-for-investors/",
+      "destination": "/loans/dscr/",
+      "permanent": true
+    },
+    {
+      "source": "/dscr-loans-for-investors",
+      "destination": "/loans/dscr/",
+      "permanent": true
+    },
+    {
+      "source": "/elementor-landing-page-310/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/elementor-landing-page-310",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/elementskit-content/dynamic-content-megamenu-menuitem1527/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/elementskit-content/dynamic-content-megamenu-menuitem1527",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/elementskit-content/dynamic-content-megamenu-menuitem258/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/elementskit-content/dynamic-content-megamenu-menuitem258",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/elementskit-content/dynamic-content-megamenu-menuitem875/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/elementskit-content/dynamic-content-megamenu-menuitem875",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/author/dfallarino/",
+      "destination": "/loan-officers/david-fallarino/",
+      "permanent": true
+    },
+    {
+      "source": "/author/dfallarino",
+      "destination": "/loan-officers/david-fallarino/",
+      "permanent": true
+    },
+    {
+      "source": "/author/oakcreatives/",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/oakcreatives",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/scoll/",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/scoll",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/category/branches/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/category/branches",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/category/corporate-blog/",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/category/corporate-blog",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/category/david-fallarino-blog/",
+      "destination": "/loan-officers/david-fallarino/",
+      "permanent": true
+    },
+    {
+      "source": "/category/david-fallarino-blog",
+      "destination": "/loan-officers/david-fallarino/",
+      "permanent": true
+    },
+    {
+      "source": "/category/gary-johansen-blog/",
+      "destination": "/loan-officers/gary-johansen/",
+      "permanent": true
+    },
+    {
+      "source": "/category/gary-johansen-blog",
+      "destination": "/loan-officers/gary-johansen/",
+      "permanent": true
+    },
+    {
+      "source": "/category/industry-pages/",
+      "destination": "/loans/",
+      "permanent": true
+    },
+    {
+      "source": "/category/industry-pages",
+      "destination": "/loans/",
+      "permanent": true
+    },
+    {
+      "source": "/category/loan-officer/",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/category/loan-officer",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/category/sales-job-listing/",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
+      "source": "/category/sales-job-listing",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
+      "source": "/category/uncategorized/",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/category/uncategorized",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/corporate-blog/",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/corporate-blog",
+      "destination": "/mortgage-guides/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/david-fallarino/",
+      "destination": "/loan-officers/david-fallarino/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/david-fallarino",
+      "destination": "/loan-officers/david-fallarino/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/gary-johansen/",
+      "destination": "/loan-officers/gary-johansen/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/gary-johansen",
+      "destination": "/loan-officers/gary-johansen/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/industry-page/",
+      "destination": "/loans/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/industry-page",
+      "destination": "/loans/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/job-listing/",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/job-listing",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/p/",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/p",
+      "destination": "/loan-officers/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ak/",
+      "destination": "/loan-officers/?state=AK",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ak",
+      "destination": "/loan-officers/?state=AK",
+      "permanent": true
+    },
+    {
+      "source": "/tag/al/",
+      "destination": "/loan-officers/?state=AL",
+      "permanent": true
+    },
+    {
+      "source": "/tag/al",
+      "destination": "/loan-officers/?state=AL",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ar/",
+      "destination": "/loan-officers/?state=AR",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ar",
+      "destination": "/loan-officers/?state=AR",
+      "permanent": true
+    },
+    {
+      "source": "/tag/az/",
+      "destination": "/loan-officers/?state=AZ",
+      "permanent": true
+    },
+    {
+      "source": "/tag/az",
+      "destination": "/loan-officers/?state=AZ",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ca/",
+      "destination": "/loan-officers/?state=CA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ca",
+      "destination": "/loan-officers/?state=CA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/colorado/",
+      "destination": "/loan-officers/?state=CO",
+      "permanent": true
+    },
+    {
+      "source": "/tag/colorado",
+      "destination": "/loan-officers/?state=CO",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ct/",
+      "destination": "/loan-officers/?state=CT",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ct",
+      "destination": "/loan-officers/?state=CT",
+      "permanent": true
+    },
+    {
+      "source": "/tag/dc/",
+      "destination": "/loan-officers/?state=DC",
+      "permanent": true
+    },
+    {
+      "source": "/tag/dc",
+      "destination": "/loan-officers/?state=DC",
+      "permanent": true
+    },
+    {
+      "source": "/tag/de/",
+      "destination": "/loan-officers/?state=DE",
+      "permanent": true
+    },
+    {
+      "source": "/tag/de",
+      "destination": "/loan-officers/?state=DE",
+      "permanent": true
+    },
+    {
+      "source": "/tag/fl/",
+      "destination": "/loan-officers/?state=FL",
+      "permanent": true
+    },
+    {
+      "source": "/tag/fl",
+      "destination": "/loan-officers/?state=FL",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ga/",
+      "destination": "/loan-officers/?state=GA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ga",
+      "destination": "/loan-officers/?state=GA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ia/",
+      "destination": "/loan-officers/?state=IA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ia",
+      "destination": "/loan-officers/?state=IA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/id/",
+      "destination": "/loan-officers/?state=ID",
+      "permanent": true
+    },
+    {
+      "source": "/tag/id",
+      "destination": "/loan-officers/?state=ID",
+      "permanent": true
+    },
+    {
+      "source": "/tag/il/",
+      "destination": "/loan-officers/?state=IL",
+      "permanent": true
+    },
+    {
+      "source": "/tag/il",
+      "destination": "/loan-officers/?state=IL",
+      "permanent": true
+    },
+    {
+      "source": "/tag/in/",
+      "destination": "/loan-officers/?state=IN",
+      "permanent": true
+    },
+    {
+      "source": "/tag/in",
+      "destination": "/loan-officers/?state=IN",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ks/",
+      "destination": "/loan-officers/?state=KS",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ks",
+      "destination": "/loan-officers/?state=KS",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ky/",
+      "destination": "/loan-officers/?state=KY",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ky",
+      "destination": "/loan-officers/?state=KY",
+      "permanent": true
+    },
+    {
+      "source": "/tag/la/",
+      "destination": "/loan-officers/?state=LA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/la",
+      "destination": "/loan-officers/?state=LA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/md/",
+      "destination": "/loan-officers/?state=MD",
+      "permanent": true
+    },
+    {
+      "source": "/tag/md",
+      "destination": "/loan-officers/?state=MD",
+      "permanent": true
+    },
+    {
+      "source": "/tag/mi/",
+      "destination": "/loan-officers/?state=MI",
+      "permanent": true
+    },
+    {
+      "source": "/tag/mi",
+      "destination": "/loan-officers/?state=MI",
+      "permanent": true
+    },
+    {
+      "source": "/tag/mn/",
+      "destination": "/loan-officers/?state=MN",
+      "permanent": true
+    },
+    {
+      "source": "/tag/mn",
+      "destination": "/loan-officers/?state=MN",
+      "permanent": true
+    },
+    {
+      "source": "/tag/mt/",
+      "destination": "/loan-officers/?state=MT",
+      "permanent": true
+    },
+    {
+      "source": "/tag/mt",
+      "destination": "/loan-officers/?state=MT",
+      "permanent": true
+    },
+    {
+      "source": "/tag/nc/",
+      "destination": "/loan-officers/?state=NC",
+      "permanent": true
+    },
+    {
+      "source": "/tag/nc",
+      "destination": "/loan-officers/?state=NC",
+      "permanent": true
+    },
+    {
+      "source": "/tag/nh/",
+      "destination": "/loan-officers/?state=NH",
+      "permanent": true
+    },
+    {
+      "source": "/tag/nh",
+      "destination": "/loan-officers/?state=NH",
+      "permanent": true
+    },
+    {
+      "source": "/tag/nj/",
+      "destination": "/loan-officers/?state=NJ",
+      "permanent": true
+    },
+    {
+      "source": "/tag/nj",
+      "destination": "/loan-officers/?state=NJ",
+      "permanent": true
+    },
+    {
+      "source": "/tag/nm/",
+      "destination": "/loan-officers/?state=NM",
+      "permanent": true
+    },
+    {
+      "source": "/tag/nm",
+      "destination": "/loan-officers/?state=NM",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ny/",
+      "destination": "/loan-officers/?state=NY",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ny",
+      "destination": "/loan-officers/?state=NY",
+      "permanent": true
+    },
+    {
+      "source": "/tag/oh/",
+      "destination": "/loan-officers/?state=OH",
+      "permanent": true
+    },
+    {
+      "source": "/tag/oh",
+      "destination": "/loan-officers/?state=OH",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ok/",
+      "destination": "/loan-officers/?state=OK",
+      "permanent": true
+    },
+    {
+      "source": "/tag/ok",
+      "destination": "/loan-officers/?state=OK",
+      "permanent": true
+    },
+    {
+      "source": "/tag/or/",
+      "destination": "/loan-officers/?state=OR",
+      "permanent": true
+    },
+    {
+      "source": "/tag/or",
+      "destination": "/loan-officers/?state=OR",
+      "permanent": true
+    },
+    {
+      "source": "/tag/pa/",
+      "destination": "/loan-officers/?state=PA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/pa",
+      "destination": "/loan-officers/?state=PA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/sc/",
+      "destination": "/loan-officers/?state=SC",
+      "permanent": true
+    },
+    {
+      "source": "/tag/sc",
+      "destination": "/loan-officers/?state=SC",
+      "permanent": true
+    },
+    {
+      "source": "/tag/tn/",
+      "destination": "/loan-officers/?state=TN",
+      "permanent": true
+    },
+    {
+      "source": "/tag/tn",
+      "destination": "/loan-officers/?state=TN",
+      "permanent": true
+    },
+    {
+      "source": "/tag/tx/",
+      "destination": "/loan-officers/?state=TX",
+      "permanent": true
+    },
+    {
+      "source": "/tag/tx",
+      "destination": "/loan-officers/?state=TX",
+      "permanent": true
+    },
+    {
+      "source": "/tag/va/",
+      "destination": "/loan-officers/?state=VA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/va",
+      "destination": "/loan-officers/?state=VA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/vt/",
+      "destination": "/loan-officers/?state=VT",
+      "permanent": true
+    },
+    {
+      "source": "/tag/vt",
+      "destination": "/loan-officers/?state=VT",
+      "permanent": true
+    },
+    {
+      "source": "/tag/wa/",
+      "destination": "/loan-officers/?state=WA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/wa",
+      "destination": "/loan-officers/?state=WA",
+      "permanent": true
+    },
+    {
+      "source": "/tag/wi/",
+      "destination": "/loan-officers/?state=WI",
+      "permanent": true
+    },
+    {
+      "source": "/tag/wi",
+      "destination": "/loan-officers/?state=WI",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/e-landing-page-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/elementskit_content-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/post_tag-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/author-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
     }
   ]
 }

@@ -39,9 +39,12 @@ Audit on 2026-10-07: axe-core on all 197 pages, plus keyboard, phone-menu, and 3
 ## Launch steps
 
 - [ ] **Analytics and conversion tracking.** Done in code on 2026-10-07: `website/src/components/Analytics.astro` loads GA4 (G-WV6SFC5W7P) and Google Ads (AW-17848823591) on the production domain only, and fires the same events as the WordPress tracker: leads from the contact form, qualifier, and Team STR form; phone clicks; and Apply Now clicks. Meta events fire through the pixel HubSpot loads. Still to do at launch: (1) decide whether the Tag Manager container (GTM-T9P3MP96) has anything else worth keeping, since it isn't on the new site; (2) after launch, use Google Tag Assistant to submit a test lead and click a phone number, then confirm GA4 and Google Ads record them; (3) confirm "enhanced conversions" is turned on in Google Ads, or the hashed email and phone the site now sends are ignored.
-- [ ] **NJ grant lander.** The new site serves it at `/nj-grant-program/`, the same URL the Google Ads campaign and sitelinks use, so nothing needs re-pointing. Copy matches the live WordPress page as of 2026-10-07. After launch, submit a test lead and click a phone number, then confirm both register as conversions in Google Ads. Also decide whether it should be indexed: the live WordPress version is, but the new copy is noindexed as an ads-only page.
-- [ ] **IndexNow.** Set `INDEXNOW_SUBMIT=true` for the production build once the site is live on cliffcomortgage.com (see `website/astro.config.mjs`).
-- [ ] **Redirects.** Spot-check that the legacy WordPress redirects in `website/astro.config.mjs` resolve on the live domain.
+- [ ] **NJ grant lander.** The new site serves it at `/nj-grant-program/`, the same URL the Google Ads campaign and sitelinks use, so nothing needs re-pointing. It is indexed and in the sitemap, like the WordPress version (decided in `e4dfc58`). After launch, submit a test lead and click a phone number, then confirm both register as conversions in Google Ads.
+- [ ] **IndexNow.** Set `INDEXNOW_SUBMIT=true` for the production build once the site is live on cliffcomortgage.com (see `website/astro.config.mjs`). That pings Bing and the other IndexNow engines with every URL.
+- [ ] **Google Search Console, launch day.** (1) Submit `https://cliffcomortgage.com/sitemap-index.xml` under Sitemaps. (2) Remove the old Yoast entry (`sitemap_index.xml`). It now 301s to the new one, so it won't error in the meantime, but one submitted sitemap is cleaner. (3) URL Inspection → Request indexing for the homepage, `/loan-officers/`, `/loans/` and the top loan pages. (4) Watch Pages → "Not found (404)" daily for two weeks. Every URL in the WordPress sitemap is covered, so a 404 there means a link from outside the sitemap. Add a redirect for any that matter.
+- [ ] **Bing Webmaster Tools.** Submit the same sitemap, or import the site from Search Console.
+- [ ] **Rich Results Test** on the homepage, one LO page (Person), one FAQ page and one blog post (Article) on the live domain. The schema validates locally (2026-11-30 audit), so this confirms Google reads it the same way.
+- [ ] **Redirects, live.** Re-run the audit's WordPress coverage check against the live domain right after the DNS switch: every URL from the old `sitemap_index.xml` should answer 200 or 301 to a 200. Coverage was 183/183 in the build on 2026-11-30.
 - [ ] **Elfsight widget.** Set the widget's Accent and Read More colors to black, and delete its Custom CSS. That CSS targets old class names, so it does nothing.
 - [ ] **Research checklists.** Work through the trust-signal checklist (`seo-aeo-dtc-research/03-ymyl-eeat-trust.md`, section 12) and the technical SEO final pass (`seo-aeo-dtc-research/01-technical-seo.md`, Days 61–90).
 
@@ -115,6 +118,52 @@ Every item below is marked `COMPLIANCE REVIEW` in the source (`website/src/pages
 - [ ] **OneDrive values doc.** `Mission, Vision, Values.docx` in OneDrive still has the old vision, mission, and values.
 
 ---
+
+## Launch audit — 2026-11-30
+
+Fresh production build: 203 pages, 196 in the sitemap. Script kept in the session
+scratchpad (`launch-audit.cjs`). It reads the built HTML, `astro.config.mjs`, `vercel.json`,
+the built Vercel config and the live WordPress sitemap.
+
+| Check | Result |
+|---|---|
+| Sitemap | 196 URLs, all on `https://cliffcomortgage.com`, every one a real page. No noindex page or redirect source is listed, and no indexable page is missing. robots.txt points at `sitemap-index.xml` |
+| noindex pages (7, correctly kept out of the sitemap) | `/thank-you/`, the three Homebuyer Advantage pages, the three renovation ad landers |
+| Canonical tags | correct on all 196 indexable pages |
+| Titles / descriptions | 0 missing, 0 duplicates. 5 titles over 65 characters (was 122 on 2026-10-09), 0 descriptions over 170 (was 79) |
+| Schema | 869 JSON-LD blocks, 0 invalid, `validate-schema.mjs` passes. Every indexable page has schema. Organization `areaServed` lists all 39 states; every LO Person has an NMLS identifier; no offboarded LO appears |
+| Live WordPress coverage | **183 of 183** URLs in the live `sitemap_index.xml` either exist on the new site (22) or 301 to a real page (161). Before this audit, 64 would have 404'd |
+| Redirects | 229 in `astro.config.mjs`, all in the built Vercel config. `vercel.json` mirrors every one in both slash forms. 0 dead destinations, 0 chains, 0 sources shadowing a real page |
+| Internal links and images | 10,730 checked: 0 broken, 0 through a redirect |
+| Trigger-term disclaimers | match the build |
+| Content guards | Ace Watanasuparp 0, offboarded LOs 0, wrong state counts 0 (the one "40 states" is a HousingWire article's "expand from 18 to 40 states" on `/press/`), closed branches 0, staging hosts 0 |
+| Corners | no element renders rounded. The 9999px is the Qualifier's circular indicator (the allowed exception). The compiled `.rounded` rule is dead CSS: Tailwind picks up the word from prose and comments, and no element carries the class |
+
+### Fixed in this pass
+
+- **64 WordPress URLs had no redirect:** 3 author, 8 category and 44 tag archives, plus 9
+  pages. All now 301:
+  - state tags (`/tag/ny/` etc.) → `/loan-officers/?state=NY`, which the directory pre-filters;
+  - author and category archives → the matching LO page, blog, careers or locations;
+  - `/public-service/` → `/first-time-homebuyer/`, since there is no new-site equivalent;
+  - `/dscr-loans-for-investors/` (Gary Johansen, 2026-07-14, the only post not ported) → `/loans/dscr/`;
+  - Elementor menu fragments and a draft landing page → home.
+- **Old Yoast sitemap addresses now 301 to `/sitemap-index.xml`:** `sitemap_index.xml`, `sitemap.xml`, `wp-sitemap.xml` and the seven child sitemaps. Search Console's existing submission keeps resolving after launch.
+- **4 breadcrumb schemas pointed at missing pages:** five legal pages had a "Legal" crumb to `/legal/` (no such page; crumb dropped); the glossary pointed to `/mortgage-guides/` (now `/mortgage-guides/blog/`, like its siblings); and two guides pointed at old slugs of themselves.
+- **`vercel.json` was missing 143 slash variants** and three redirects (`/froman`, `/mmontano/`, `/nj-22k-grant/`). They were already live through `astro.config.mjs`, so this is consistency, not a fix users would see.
+
+### Status of the 2026-10-09 open items
+
+1. Dashboard access: **closed.** `middleware.ts` puts `/dashboard/` behind `DASHBOARD_PASSWORD` (confirmed working 2026-10-09).
+2. Title/description length: **mostly closed** (5 long titles left, see above).
+3. NJ lander linking `/privacy-policy/`: **closed** (0 internal links go through a redirect).
+4–8 unchanged. Item 8 (the `/locations/florida` route warning) still prints at build and is still harmless.
+
+### Still open
+
+- [ ] **Argyro Roula Fillas.** `/afillas/` is a live WordPress LO page (Florida) with no record on the new site. It redirects to `/loan-officers/` for now. If she's a current LO, add her and repoint the redirect.
+- [ ] **Gary Johansen's DSCR post** (`/dscr-loans-for-investors/`) wasn't ported. It redirects to `/loans/dscr/`. Port it if it should keep ranking (every figure has to be checked against `Guidelines/` first).
+- [ ] **Homebuyer Advantage consent placeholder.** Both forms still show `[CONSENT LANGUAGE — needs compliance review]`. The pages are noindex, but they deploy with the site, so anyone with the link sees the placeholder.
 
 ## Full launch audit — 2026-10-09
 
