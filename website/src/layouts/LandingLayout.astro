@@ -12,7 +12,7 @@ import JsonLd from "../components/seo/JsonLd.astro";
 import PostHog from "../components/posthog.astro";
 import Analytics from "../components/Analytics.astro";
 import { COMPANY } from "../data/company";
-import { FOOTER_MAIN_DISCLOSURE } from "../data/disclosures";
+import { FOOTER_MAIN_DISCLOSURE, FOOTER_TEXAS_DISCLOSURE } from "../data/disclosures";
 import TriggerDisclaimers from "../components/disclosures/TriggerDisclaimers.astro";
 
 interface Props {
@@ -145,6 +145,8 @@ const { title, description, schema, phone, phoneE164, index = false, headerCta, 
         <!-- Disclaimer: the official corporate text, same as the live page and main site footer -->
         <div class="mt-6 text-xs text-white/60 leading-relaxed">
           <p>{FOOTER_MAIN_DISCLOSURE}</p>
+          <!-- Texas complaint and recovery fund notice: same verbatim text as the main footer (added 2026-11-30, approved by Sivon). -->
+          <p class="mt-3">{FOOTER_TEXAS_DISCLOSURE}</p>
         </div>
 
         <!-- Same logo and wording as the main site footer. The EHO mark was missing here. -->

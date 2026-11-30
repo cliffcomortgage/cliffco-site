@@ -178,7 +178,7 @@ Fixed in this pass:
 - **Six content photos were 355–645KB** (one 640×800 photo at 645KB, one 6192×4128). Recompressed (mozjpeg q74, max 2400px wide) to 62–247KB, 2.4MB saved, no visible loss.
 
 Still open from this pass:
-- [ ] **Texas complaint notice on landing-layout pages.** The 7 `LandingLayout` pages (NJ grant, the three renovation landers, the three Homebuyer Advantage pages) carry the full licence list but not `FOOTER_TEXAS_DISCLOSURE`, which every other page shows. Awaiting a yes to add the same verbatim text to that footer.
+- [x] **Texas complaint notice on landing-layout pages.** Added 2026-11-30 (approved by Sivon). `LandingLayout`'s footer now carries the same verbatim `FOOTER_TEXAS_DISCLOSURE` as the main footer, so all 205 pages show it.
 - [ ] **Second Sky box** on `/homebuyer-advantage/employees/`. CLAUDE.md says the site carries exactly one, on the homepage. Left alone because that program is still changing.
 
 ### Status of the 2026-10-09 open items
