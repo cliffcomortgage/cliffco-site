@@ -179,6 +179,10 @@ Fixed in this pass:
 
 Still open from this pass:
 - [x] **Texas complaint notice on landing-layout pages.** Added 2026-11-30 (approved by Sivon). `LandingLayout`'s footer now carries the same verbatim `FOOTER_TEXAS_DISCLOSURE` as the main footer, so all 205 pages show it.
+- [ ] **Old WordPress files (`/wp-content/uploads/…`) 404 after cutover.** Anything outside the site that links straight to WordPress images or PDFs (old emails, PDFs, other sites) breaks. Optional fix in `launch/IT-HANDOFF.md` §10: IT serves the old server at `old.cliffcomortgage.com`, and the app redirects `/wp-content/*` there.
+- [ ] **Staging copy stays public after launch.** `cliffco-site.vercel.app` sends no `X-Robots-Tag`. Every page's canonical points at `cliffcomortgage.com`, so Google should consolidate, but a host redirect from the `.vercel.app` domain to the real one is the clean finish. Post-launch, once the domain is live.
+- [ ] **12 blog posts use Pexels-hosted images** (`images.pexels.com`) as their hero and social image. They load (200), but they depend on Pexels' URLs staying put. Self-hosting them would remove that dependency. Not launch-blocking.
+- [ ] **Google Business Profiles:** after launch, point each profile's website link at its new branch page. The old URLs redirect, but a direct link is cleaner.
 - [ ] **Second Sky box** on `/homebuyer-advantage/employees/`. CLAUDE.md says the site carries exactly one, on the homepage. Left alone because that program is still changing.
 
 ### Status of the 2026-10-09 open items

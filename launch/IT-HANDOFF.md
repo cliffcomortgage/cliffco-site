@@ -3,7 +3,7 @@
 **Site:** cliffcomortgage.com
 **From:** WordPress on `167.172.234.163` (nginx)
 **To:** Vercel (Astro, server-rendered)
-**Prepared:** 2026-10-13
+**Prepared:** 2026-10-13 · **Updated:** 2026-11-30 (DNS re-checked, redirect and URL lists regenerated)
 
 ---
 
@@ -13,17 +13,20 @@ Short version: **change two DNS records**, after marketing has added the domain 
 Everything else is already configured in the application or in Vercel. §5 says who does what,
 in order.
 
-The 144 old-URL redirects are **built into the application**, not into nginx, Apache or a
-DNS service. You do not need to build a redirect map, import a CSV, or configure rules
-anywhere. `launch/redirects.csv` is included only so you can verify them after cutover.
+The 228 old-URL redirects are **built into the application**, not into nginx, Apache or a
+DNS service. They cover every URL in the current WordPress sitemap (183 of 183 tested
+against the staging site on 2026-11-30), including old tag, category and author archive
+pages. You do not need to build a redirect map, import a CSV, or configure rules anywhere.
+`launch/redirects.csv` is included only so you can verify them after cutover. Redirects keep
+query strings, so Google Ads `gclid` and UTM tags survive them.
 
 | Thing | Who handles it |
 |---|---|
 | DNS A / CNAME records | **You** |
 | TTL lowering before cutover | **You** |
 | TLS certificate | Vercel, automatic |
-| 301 redirects (144) | Already in the app |
-| Security headers (HSTS, CSP, etc.) | Already in `website/vercel.json` |
+| Permanent redirects (228) | Already in the app |
+| Security headers (HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) | Already in `website/vercel.json` |
 | `robots.txt` and sitemaps | Generated at build |
 | Environment variables | Marketing, in Vercel (see §4) |
 
@@ -39,8 +42,14 @@ anywhere. `launch/redirects.csv` is included only so you can verify them after c
 |---|---|---|---|
 | `cliffcomortgage.com` | A | `167.172.234.163` | 3600 |
 | `www.cliffcomortgage.com` | A | `167.172.234.163` | 3600 |
+| `*.cliffcomortgage.com` (wildcard) | A | `167.172.234.163` | — |
 
 `www` currently returns a 301 to the apex. Keep that behaviour.
+
+**There is a wildcard record.** Any subdomain without its own record (try any made-up name)
+resolves to the WordPress server. Leave the wildcard where it is: only the apex and `www`
+move. Pointing the wildcard at Vercel would send every unclaimed subdomain to the new site,
+which it isn't configured to serve. (Re-checked against public DNS on 2026-11-30.)
 
 ### Target
 
@@ -50,7 +59,7 @@ anywhere. `launch/redirects.csv` is included only so you can verify them after c
 | `www.cliffcomortgage.com` | CNAME | project-specific — read it from the Vercel dashboard |
 
 The apex A record above is verified: it is what cliffcomn.com, already live on Vercel in
-this same account, resolves to today. Older Vercel documentation says `76.76.21.21` and
+this same account, resolves to (re-checked 2026-11-30). Older Vercel documentation says `76.76.21.21` and
 many third-party guides still repeat it; that is not what this account is issued.
 
 **The www CNAME cannot be looked up or guessed.** Vercel issues a different one per project
@@ -84,10 +93,19 @@ safe. Changing or removing anything below will break mail delivery company-wide.
   ```
   That single line authorises Microsoft 365, Exclaimer signatures, Barracuda, Mailchimp,
   SendGrid and HubSpot. Dropping it silently sends company and marketing mail to spam.
-- **DKIM / DMARC** — any `_domainkey` or `_dmarc` records
+- **DKIM / DMARC** — any `_domainkey` or `_dmarc` records, including Microsoft 365's
+  `selector1._domainkey` / `selector2._domainkey` CNAMEs. DMARC is set to
+  `p=quarantine`, so any mail that stops authenticating goes straight to spam.
+- **`link.cliffcomortgage.com`** CNAME → `track.smtp2go.net`, plus SMTP2GO's DKIM and
+  return-path CNAMEs. These authenticate the website's lead-notification emails.
+- **`autodiscover`** CNAME (Microsoft 365 / Outlook setup)
+- **`fastapp.cliffcomortgage.com`** CNAME → `cliffcomortgage.blendlabs.com` (the Blend loan
+  application portal; loan officers' apply links use it)
+- **`go.cliffcomortgage.com`** A → `34.111.179.208`
+- **The wildcard `*` A record** (see §2)
 - **`google-site-verification=zXRHoNKBUPwjTM5rXe_1LiQVVatGnMQzgez3YA0vnNw`** — this is the
   Search Console verification. Removing it drops the property and all its history.
-- **`sophos-domain-verification=…`**
+- **`sophos-domain-verification=…`** and **`brevo-code:…`** TXT records
 - Any other subdomain records not listed in §2
 
 If the plan is to move nameservers rather than edit records, every record above has to be
@@ -142,7 +160,7 @@ instead of either site.
 | 6 | **IT** | Wait 5–15 min at TTL 300, then confirm: `nslookup cliffcomortgage.com 8.8.8.8`. |
 | 7 | — | Vercel issues the TLS certificate by itself once DNS resolves, usually within a minute. No CSR, no manual certificate, nothing to install. |
 | 8 | **Both** | Run the checks in §6. Marketing separately submits a test lead. |
-| 9 | **IT** | Leave the old WordPress server running for **7 days**. It costs nothing and it is the rollback. |
+| 9 | **IT** | Leave the old WordPress server running for **30 days**. It is the rollback, and it still holds the old `/wp-content/` files (see §10). |
 | 10 | **IT** | After 7 clean days, restore TTL to 3600. |
 
 If Vercel still reads "Invalid Configuration" more than 20 minutes after step 6 shows the new
@@ -162,8 +180,9 @@ curl -sI https://www.cliffcomortgage.com/  | head -1     # expect 301 to apex
 curl -sI https://cliffcomortgage.com/ | grep -i strict-transport-security
 
 # 3. Spot-check redirects (full list in launch/redirects.csv)
-curl -sI https://cliffcomortgage.com/loans/fix-and-flip/ | grep -i location
-curl -sI https://cliffcomortgage.com/loan-officers/ralvarez/ | grep -i location
+curl -sI https://cliffcomortgage.com/about-us/ | grep -i location           # -> /about/
+curl -sI https://cliffcomortgage.com/tag/ny/ | grep -i location             # -> /loan-officers/?state=NY
+curl -sI https://cliffcomortgage.com/sitemap_index.xml | grep -i location   # -> /sitemap-index.xml
 
 # 4. Sitemap and robots resolve
 curl -s https://cliffcomortgage.com/sitemap-index.xml | head -2
@@ -179,9 +198,9 @@ notification email arrives.
 
 ## 7. Rollback
 
-Change the two A records back to `167.172.234.163`. At TTL 300 the old site is serving again
-within ~5 minutes. Nothing else needs undoing — the WordPress install is untouched by any of
-the above.
+Change `cliffcomortgage.com` A back to `167.172.234.163`, and change `www` from the CNAME back
+to an A record `167.172.234.163`. At TTL 300 the old site is serving again within ~5 minutes.
+Nothing else needs undoing — the WordPress install is untouched by any of the above.
 
 ---
 
@@ -190,8 +209,8 @@ the above.
 | File | What it is |
 |---|---|
 | `IT-HANDOFF.md` | This document |
-| `redirects.csv` | All 144 old → new paths, all 301. For verification only — already built into the app |
-| `sitemap-urls.txt` | All 196 live URLs, one per line. For bulk crawling / link checking |
+| `redirects.csv` | All 228 old → new paths, all permanent (301/308). For verification only — already built into the app |
+| `sitemap-urls.txt` | All 198 live URLs, one per line. For bulk crawling / link checking |
 
 Live sitemap after cutover: `https://cliffcomortgage.com/sitemap-index.xml`
 
@@ -202,7 +221,26 @@ Live sitemap after cutover: `https://cliffcomortgage.com/sitemap-index.xml`
 Listed so nothing falls between the two teams:
 
 - Submit the new sitemap in Google Search Console (the existing property stays valid, since
-  the verification TXT is unchanged)
-- Confirm a live test lead reaches HubSpot and triggers the notification email
+  the verification TXT is unchanged), and Bing Webmaster Tools
+- Set `INDEXNOW_SUBMIT=true` for Production in Vercel
+- Confirm a live test lead reaches HubSpot and that the notification email lands in the
+  **inbox**, not quarantine (DMARC is `p=quarantine`)
 - Turn on Enhanced Conversions in Google Ads
-- Point any ad campaigns at the new URLs if they target pages that moved
+- Update the website links on the Google Business Profiles to the new branch pages
+- The three Google Ads final URLs on this domain (`/nj-grant-program/`, `/loans/dscr/`,
+  `/get-started/`) all exist on the new site, so no campaign needs re-pointing
+
+---
+
+## 10. Optional: keep old WordPress files reachable
+
+Images and PDFs under `/wp-content/uploads/…` exist only on the WordPress server. Anything
+outside the website that links to them directly (old marketing emails, PDFs, other sites,
+Google Images) will 404 after cutover. If marketing wants them preserved:
+
+1. **IT:** serve the WordPress server at `old.cliffcomortgage.com` with its own TLS
+   certificate. The wildcard already points that name at the server, so this is an nginx
+   `server_name` and a certificate, no DNS change.
+2. **Marketing:** the app gets one rule, `/wp-content/*` →
+   `https://old.cliffcomortgage.com/wp-content/*`, so the old links keep working until the
+   server is retired.
