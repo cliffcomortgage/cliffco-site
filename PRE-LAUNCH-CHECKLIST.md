@@ -1,5 +1,14 @@
 # Pre-launch checklist: cliffcomortgage.com rebuild
 
+> **Launched 2026-12-04.** DNS moved to Vercel. The plain-domain certificate failed its first
+> http-01 attempt (DNS still propagating) and issued after a Vercel refresh. Vercel had the redirect
+> backwards (apex → www); it's flipped, so `cliffcomortgage.com` serves the site and `www` 301s to it.
+> IT deleted the leftover `www` A record; public resolvers cached it for up to an hour, and the old
+> server bridged that window. Live checks right after the flip: valid certificates on both hosts,
+> **183/183** WordPress URLs land on a 200 in one hop, sitemap, robots, IndexNow key, Terms page,
+> 404 status, dashboard password, canonical, GA4/Ads tags and security headers all correct.
+> Remaining launch-day steps are below (IndexNow, Search Console, Bing, Rich Results, test lead).
+
 Open items to clear before the new site replaces the live cliffcomortgage.com. Check items off here as they're done. Started 2026-10-07.
 
 ## Confirm product facts and credit minimums
