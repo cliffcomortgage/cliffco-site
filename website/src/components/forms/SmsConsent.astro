@@ -1,0 +1,32 @@
+---
+/**
+ * The SMS Consent checkbox for every lead form. Optional and unchecked by default: carriers
+ * (A2P 10DLC) and the TCPA require that agreeing to texts is never a condition of submitting.
+ * Wording follows "Cliffco SMS Guide for Marketing" (2026-12-04): program name, message types
+ * (loan inquiry, application, rates, appointments), HELP/STOP, and links to the Terms and
+ * Conditions and Privacy Policy at the URLs given to the carriers. Posts `sms_consent=yes`
+ * only when checked; both lead APIs set HubSpot's sms_consent from it.
+ */
+interface Props {
+  /** Prefix for the input id, unique per form on the page */
+  id: string;
+  /** Form sits on a dark background */
+  dark?: boolean;
+}
+const { id, dark = false } = Astro.props;
+const text = dark ? "text-white/60" : "text-[var(--color-text-muted)]";
+const link = dark ? "!text-white underline underline-offset-2" : "text-[var(--color-ink)] underline underline-offset-2";
+---
+<div class="flex items-start gap-3">
+  <input type="checkbox" id={`${id}-sms`} name="sms_consent" value="yes"
+    class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-ink)]" />
+  <label for={`${id}-sms`} class={`text-xs leading-relaxed ${text}`}>
+    <strong class={dark ? "text-white/80" : "text-[var(--color-ink)]"}>SMS Consent (optional):</strong>
+    By checking this box, I agree to receive text messages from Cliffco Mortgage Bankers about my
+    loan inquiry, application, rates, and appointments at the mobile number I provided. Message
+    frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
+    Consent is not a condition of any loan. See our
+    <a href="/terms-and-conditions/" target="_blank" rel="noopener" class={link}>Terms and Conditions</a>
+    and <a href="/legal/privacy/" target="_blank" rel="noopener" class={link}>Privacy Policy</a>.
+  </label>
+</div>

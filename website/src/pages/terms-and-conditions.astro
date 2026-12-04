@@ -1,0 +1,92 @@
+---
+/**
+ * Text-message program terms, at the exact URL Cliffco gave the carriers for its A2P 10DLC
+ * campaign (cliffcomortgage.com/terms-and-conditions). Source: "Cliffco SMS Guide for
+ * Marketing" (2026-12-04), the guide that matches the carrier submission:
+ *   - Program name, sender and help line: its Program Details table.
+ *   - Message types (loans, applications, rates, appointments), website-only opt-in, STOP
+ *     removes immediately, HELP points to (516) 408-7300, no promised approval or rate: its rules.
+ * The rest is what carriers expect on a terms page: frequency, message and data rates, carrier
+ * liability, and the statement that mobile opt-in data is never shared for marketing.
+ * Replaces /legal/sms-consent/, which now redirects here.
+ */
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/layout/Breadcrumbs.astro";
+import LegalDoc from "../components/asym/LegalDoc.astro";
+import { COMPANY } from "../data/company";
+const lastUpdated = "2026-12-04";
+const HELP = { display: "(516) 408-7300", e164: "+15164087300" };
+---
+
+<Layout title="Terms and Conditions | Text Messages | Cliffco Mortgage Bankers" description="Terms for Cliffco Mortgage Bankers Text Messages: what we text about, how to opt in, message frequency, and how to get help or stop texts.">
+  <Breadcrumbs trail={[
+    { name: "Home", href: "/" },
+    { name: "Terms and Conditions", href: "/terms-and-conditions/" },
+  ]} />
+  <LegalDoc title="Terms and Conditions" updated={lastUpdated}>
+    <p class="mt-6">
+      These terms cover <strong>Cliffco Mortgage Bankers Text Messages</strong>, the text-message
+      program from {COMPANY.legalName} dba Cliffco Mortgage Bankers (NMLS #{COMPANY.nmls}).
+    </p>
+
+    <h2 class="mt-10">Program details</h2>
+    <ul>
+      <li><strong>Program name:</strong> Cliffco Mortgage Bankers Text Messages</li>
+      <li><strong>Sender:</strong> {COMPANY.legalName} dba Cliffco Mortgage Bankers, NMLS #{COMPANY.nmls}</li>
+      <li><strong>Help line:</strong> <a href={`tel:${HELP.e164}`}>{HELP.display}</a></li>
+    </ul>
+
+    <h2 class="mt-10">What we text you about</h2>
+    <p>
+      Texts are about your loan: your inquiry or application, documents we need from you,
+      rates, and appointments with your loan officer. Every text starts with Cliffco's name.
+    </p>
+
+    <h2 class="mt-10">How you sign up</h2>
+    <p>
+      You sign up by checking the <strong>SMS Consent</strong> box on a form on cliffcomortgage.com
+      and giving us your mobile number. Agreeing to texts is never a condition of any loan or
+      service. We only text people who opted in this way, and we never text purchased lists.
+    </p>
+
+    <h2 class="mt-10">How often, and what it costs</h2>
+    <ul>
+      <li><strong>Message frequency varies</strong>, depending on where your loan is in the process.</li>
+      <li><strong>Message and data rates may apply</strong>, based on your mobile plan.</li>
+    </ul>
+
+    <h2 class="mt-10">Help</h2>
+    <p>
+      Reply <strong>HELP</strong> to any message, or call us at <a href={`tel:${HELP.e164}`}>{HELP.display}</a>.
+    </p>
+
+    <h2 class="mt-10">How to stop texts</h2>
+    <p>
+      Reply <strong>STOP</strong> to any message. We remove you right away, and you may get one
+      final text confirming it. After that we won't text you unless you sign up again by checking
+      the SMS Consent box on a cliffcomortgage.com form.
+    </p>
+
+    <h2 class="mt-10">Your privacy</h2>
+    <p>
+      We do not share your mobile number or your text-message consent with third parties or
+      affiliates for their marketing or promotional purposes. Read our
+      <a href="/legal/privacy/">Privacy Policy</a> for how we handle your information.
+    </p>
+
+    <h2 class="mt-10">Good to know</h2>
+    <ul>
+      <li>Wireless carriers are not liable for delayed or undelivered messages.</li>
+      <li>
+        A text about rates or your application is not a commitment to lend or a guaranteed rate.
+        Approval and rates depend on underwriting.
+      </li>
+    </ul>
+
+    <h2 class="mt-10">Contact</h2>
+    <p>
+      {COMPANY.legalName} · {COMPANY.hq.street}, {COMPANY.hq.city}, {COMPANY.hq.region} {COMPANY.hq.postalCode} ·
+      <a href={`tel:${HELP.e164}`}>{HELP.display}</a>
+    </p>
+  </LegalDoc>
+</Layout>

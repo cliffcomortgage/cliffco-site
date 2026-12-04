@@ -69,7 +69,7 @@ async function submitToHubSpot(lead: Lead): Promise<void> {
       { name: 'lastname', value: lastName },
       { name: 'phone', value: lead.phone },
       { name: 'message', value: detailLines },
-      { name: 'sms_consent', value: (lead.smsConsent || lead.tcpa) ? 'true' : 'false' },
+      { name: 'sms_consent', value: lead.smsConsent ? 'true' : 'false' },
       { name: 'product_interest', value: lead.program || lead.purpose || 'Pre-Qualification' },
       // Bare slug, no prefix: the form is already named "Website 2.0 Lead Intake", so the
       // prefix was redundant and forced every HubSpot filter to use "contains" instead of
@@ -149,7 +149,7 @@ async function sendViaEmail(lead: Lead, isFallback: boolean): Promise<void> {
     ...((lead.message || lead.notes) ? [row('Message', lead.message || lead.notes, true)] : []),
     row('Form source',   lead.formSource),
     row('TCPA consent',  lead.tcpa    ? '✓ Agreed' : '—',    true),
-    row('SMS consent',   lead.smsConsent ? '✓ Agreed' : '—'      ),
+    row('Text messages', lead.smsConsent ? '✓ Opted in' : 'Not opted in: do not text'),
     ...(isFallback ? [row('⚠ HubSpot', 'Submission failed. This email is the only record of this lead.', true)] : []),
   ].join('');
 

@@ -40,6 +40,7 @@ export default defineConfig({
     '/loan-officers/kdaniel/': '/loan-officers/',
     '/loan-officers/samantha-roach/': '/loan-officers/',
     '/loan-officers/sroach/': '/loan-officers/',
+    '/legal/sms-consent/': '/terms-and-conditions/',
     '/loan-officers/james-chen/': '/loan-officers/',
     '/loan-officers/jchen/': '/loan-officers/',
     '/loan-officers/david-illouz/': '/loan-officers/',

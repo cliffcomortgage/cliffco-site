@@ -1,4 +1,5 @@
 ---
+import SmsConsent from "./SmsConsent.astro";
 /**
  * Guided pre-approval qualifier. Renders a single flow's question steps
  * (from qualifier-flows.ts), one screen at a time, then a contact-intake step,
@@ -154,9 +155,11 @@ const inputClass =
           <div class="flex items-start gap-3">
             <input type="checkbox" id="q-tcpa" name="tcpa_consent" value="yes" required class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-ink)]" />
             <label for="q-tcpa" class="text-xs leading-relaxed text-[var(--color-text-muted)]">
-              By submitting this form I consent to be contacted by Cliffco, Inc. (NMLS #65328) regarding my inquiry via calls, texts, and emails, including via automated technology. Consent is not required to obtain credit. Reply STOP to opt out of texts.
+              By submitting this form I consent to be contacted by Cliffco, Inc. (NMLS #65328) regarding my inquiry via calls and emails, including via automated technology. Consent is not required to obtain credit.
             </label>
           </div>
+
+          <SmsConsent id="q" />
 
           <p class="q-error hidden text-sm text-red-700 font-medium"></p>
           <button type="button" id="q-submit" class="btn btn-primary w-full disabled:opacity-60">See My Results</button>
@@ -447,6 +450,7 @@ const inputClass =
       fd.set("email", email);
       fd.set("phone", phone);
       fd.set("tcpa_consent", "yes");
+      if (form.querySelector("#q-sms")?.checked) fd.set("sms_consent", "yes");
       fd.set("form_to", "websiteleads@cliffcomortgage.com,cliffcorpteam@cliffcomortgage.com");
       fd.set("form_source", `qualifier-${flowKey}`);
       fd.set("program", flowLabel);

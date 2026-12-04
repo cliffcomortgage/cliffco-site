@@ -111,6 +111,18 @@ Every item below is marked `COMPLIANCE REVIEW` in the source (`website/src/pages
 - [ ] Webinar dates come from `ADVANTAGE_WEBINARS` in `src/data/homebuyer-advantage.ts` (empty for now).
 - [ ] Response time: nothing on the page promises one.
 
+## Text-message program (A2P 10DLC), from the SMS guide, 2026-12-04
+
+Done on the new site: `/terms-and-conditions/` (the URL registered with carriers), the Privacy
+Policy's mobile-information paragraph, and a separate optional SMS Consent box on 112 of the 114
+form pages. HubSpot `sms_consent` now reflects that box only, and notification emails say
+"Text messages: Opted in" or "Not opted in: do not text".
+
+- [ ] **Carriers may check the URLs before launch.** Until the DNS switch, `cliffcomortgage.com/terms-and-conditions` is the WordPress site, where that page doesn't exist (the guide calls it "going live soon"). If the 10DLC campaign is still under carrier review, publish the same terms on WordPress now.
+- [ ] **NJ grant page form** is a HubSpot embed. Its SMS consent wording is set inside HubSpot (form editor), not in this repo. Match it to `SmsConsent.astro`.
+- [ ] **Homebuyer Advantage forms** (employees, companies) still carry the consent placeholder and no SMS box. Add `SmsConsent` when that program's consent language is final.
+- [ ] **Compliance read-through** of the new wording: the terms page, the SMS box, and the contact-consent line (which now says "calls and emails", no longer texts). Separately, that contact box is required to submit yet says "Consent is not required to obtain credit." That contradiction predates this change and is compliance's call.
+
 ## Not launch-blocking
 
 - [x] **Christopher Clifford's NH license.** Licensed 2026-11-04, and the NH filter is gone. The opposite risk remains: his state list copies the company's, so a new company state shows on his bio before his own licence exists (CLAUDE.md, Personnel corrections).

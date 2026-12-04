@@ -2287,6 +2287,16 @@
       "source": "/author-sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
+    },
+    {
+      "source": "/legal/sms-consent/",
+      "destination": "/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/sms-consent",
+      "destination": "/terms-and-conditions/",
+      "permanent": true
     }
   ]
 }

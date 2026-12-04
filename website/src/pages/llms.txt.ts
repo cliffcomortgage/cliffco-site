@@ -106,7 +106,7 @@ export const GET: APIRoute = () => {
   lines.push("## Legal");
   lines.push("");
   lines.push(`- [Privacy Policy](${abs("/legal/privacy/")})`);
-  lines.push(`- [SMS Consent](${abs("/legal/sms-consent/")})`);
+  lines.push(`- [Terms and Conditions (text messages)](${abs("/terms-and-conditions/")})`);
   lines.push(`- [Accessibility Statement](${abs("/legal/accessibility/")})`);
   lines.push(`- [Texas Consumer Complaint Procedure](${abs("/legal/texas-complaints/")})`);
   lines.push("");
