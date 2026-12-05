@@ -347,6 +347,8 @@ which render their own `<head>`. Tokens live in `website/src/styles/global.css`:
   limited to loans, applications, rates and appointments, and the help line is (516) 408-7300. The Privacy
   Policy must keep its "mobile information is not shared" paragraph, because carriers check for it. A new
   form without `SmsConsent` cannot be used to text anyone.
+- **`POST-LAUNCH-CHECKLIST.md`: start here.** Everything still open after the 2026-12-04 launch of
+  cliffcomortgage.com and cliffcoinc.com, in priority order. Tick items off there.
 - `PRE-LAUNCH-CHECKLIST.md` — open items to clear before the new site goes live: product facts to confirm, accessibility follow-ups, launch steps. Add new launch-blocking items here.
 - `seo-aeo-research/` — SEO/AEO research notes.
 - `scripts/` — utility scripts.
