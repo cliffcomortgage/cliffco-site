@@ -159,7 +159,7 @@ const schema = [faqPageSchema(faq)];
       </div>
 
       <div class="lg:col-span-6 lg:col-start-7 border-2 border-[var(--color-ink)] p-6 sm:p-8">
-        <form id="str-form" action="/api/lead/" method="POST" class="space-y-4">
+        <form id="str-form" data-hs-do-not-collect="true" action="/api/lead/" method="POST" class="space-y-4">
           <input type="hidden" name="form_source" value="team-str" />
           <input type="hidden" name="form_to" value="margenzio@cliffcomortgage.com,websiteleads@cliffcomortgage.com" />
           <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
