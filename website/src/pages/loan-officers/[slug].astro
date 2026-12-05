@@ -105,10 +105,12 @@ const schema = [
 
   <!-- PROFILE: the black column and the right side scroll together as one page. It was
        previously pinned full-height with its own overflow, which gave the page a second
-       scrollbar. self-start keeps the column at its content height - letting it stretch the
-       grid row instead left a tall empty black panel beside the rest of the page. -->
+       scrollbar. The rail stretches to the full height of the row, so the black always runs
+       down to the line above the lead form. (It used to be self-start, from when the rest of the
+       page sat in the right-hand column; on LOs with a long bio that left the black stopping
+       short of the line. Since 2026-12-04 the row holds only the bio and "At a glance".) -->
   <div class="lo-profile lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] border-t border-[var(--color-ink)]">
-    <aside class="lo-rail bg-[var(--color-ink)] text-white self-start">
+    <aside class="lo-rail bg-[var(--color-ink)] text-white">
       <div class="lo-rail-inner py-10 lg:py-12 flex flex-col">
         {lo.hasPhoto && (
           <div class="w-full max-w-[300px] aspect-square overflow-hidden border-2 border-white/15">
@@ -156,14 +158,20 @@ const schema = [
           )}
         </dl>
 
-        <div class="mt-7 flex flex-wrap gap-3">
-          {lo.links?.applyNow ? (
-            <a href={lo.links.applyNow} class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85" target="_blank" rel="noopener">Apply Now</a>
-          ) : (
-            <a href="#contact" class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85">Talk to {first}</a>
-          )}
-          <a href="#contact" class="btn btn-secondary !border-white !text-white">Contact {first}</a>
-        </div>
+        {lo.informationalOnly ? (
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="/loan-officers/" class="btn btn-secondary !border-white !text-white">Find a loan officer</a>
+          </div>
+        ) : (
+          <div class="mt-7 flex flex-wrap gap-3">
+            {lo.links?.applyNow ? (
+              <a href={lo.links.applyNow} class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85" target="_blank" rel="noopener">Apply Now</a>
+            ) : (
+              <a href="#contact" class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85">Talk to {first}</a>
+            )}
+            <a href="#contact" class="btn btn-secondary !border-white !text-white">Contact {first}</a>
+          </div>
+        )}
 
         {lo.team && (
           <a href={`/${lo.team.slug}/`} class="mt-8 flex items-center gap-4 border-t border-white/25 pt-6 no-underline group">
@@ -226,16 +234,18 @@ const schema = [
        own content, so keeping these sections in the right-hand column left a wide empty
        gutter down the left. They run the full container width instead. -->
   <div class="lo-rest bg-white border-t border-[var(--color-ink)]">
-      <!-- LEAD FORM -->
-      <section class="lo-block lo-block-wide">
-        <FormCard
-          eyebrow={`Talk to ${first}`}
-          title={`Talk to ${lo.displayName}`}
-          formTo={(lo.links?.leadTo ?? lo.links?.email) ? `${lo.links?.leadTo ?? lo.links?.email},websiteleads@cliffcomortgage.com` : 'websiteleads@cliffcomortgage.com'}
-          formSource={`lo-${lo.slug}`}
-          ctaLabel={`Send message to ${first}`}
-        />
-      </section>
+      <!-- LEAD FORM (not on informational-only pages) -->
+      {!lo.informationalOnly && (
+        <section class="lo-block lo-block-wide">
+          <FormCard
+            eyebrow={`Talk to ${first}`}
+            title={`Talk to ${lo.displayName}`}
+            formTo={(lo.links?.leadTo ?? lo.links?.email) ? `${lo.links?.leadTo ?? lo.links?.email},websiteleads@cliffcomortgage.com` : 'websiteleads@cliffcomortgage.com'}
+            formSource={`lo-${lo.slug}`}
+            ctaLabel={`Send message to ${first}`}
+          />
+        </section>
+      )}
 
       <!-- SCENARIOS -->
       {lo.scenarios && lo.scenarios.length > 0 && (
@@ -299,19 +309,21 @@ const schema = [
         </ol>
       </section>
 
-      <!-- FAQ -->
-      <section class="lo-block lo-block-wide">
-        <p class="eyebrow">Common questions</p>
-        <h2 class="mt-3" style="font-size: var(--text-h2); font-weight: 700;">Answers before you reach out.</h2>
-        <div class="mt-6"><FaqList items={faq} /></div>
-        <p class="mt-6 text-sm text-[var(--color-text-muted)]">
-          Have a question not answered here?{" "}
-          {lo.links?.email
-            ? <a href={`mailto:${lo.links.email}`} class="text-[var(--color-ink)] font-semibold">Email {first} directly →</a>
-            : <a href="/contact/" class="text-[var(--color-ink)] font-semibold">Contact us →</a>
-          }
-        </p>
-      </section>
+      <!-- FAQ (contact-oriented, so not on informational-only pages) -->
+      {!lo.informationalOnly && (
+        <section class="lo-block lo-block-wide">
+          <p class="eyebrow">Common questions</p>
+          <h2 class="mt-3" style="font-size: var(--text-h2); font-weight: 700;">Answers before you reach out.</h2>
+          <div class="mt-6"><FaqList items={faq} /></div>
+          <p class="mt-6 text-sm text-[var(--color-text-muted)]">
+            Have a question not answered here?{" "}
+            {lo.links?.email
+              ? <a href={`mailto:${lo.links.email}`} class="text-[var(--color-ink)] font-semibold">Email {first} directly →</a>
+              : <a href="/contact/" class="text-[var(--color-ink)] font-semibold">Contact us →</a>
+            }
+          </p>
+        </section>
+      )}
 
       <!-- STATE ORIGINATOR LICENCES — shown wherever the state issues the LO their own -->
       {stateLicenses.length > 0 && (

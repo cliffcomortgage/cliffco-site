@@ -11,9 +11,10 @@ import { organizationSchema, websiteSchema, articleSchema } from "../lib/schema"
 import { LOAN_OFFICERS } from "../data/loan-officers";
 import { telHref } from "../lib/phone";
 
-// Compact LO map passed to client - only what the attribution bar needs
+// Compact LO map passed to client - only what the attribution bar needs. Informational-only
+// pages (Christopher Clifford) are left out, so visiting them never starts the "Browsing with" bar.
 const loMap = Object.fromEntries(
-  LOAN_OFFICERS.map(lo => [lo.slug, {
+  LOAN_OFFICERS.filter(lo => !lo.informationalOnly).map(lo => [lo.slug, {
     name: lo.displayName,
     title: lo.title,
     nmls: lo.nmls,
@@ -228,9 +229,10 @@ const allSchema = schema
       const loMatch = path.match(/\/loan-officers\/([^\/]+)\/?$/);
       const pageSlug = loMatch ? loMatch[1] : null;
 
-      // On any LO page: set/refresh the cookie, then stop - bar never shows here
-      if (pageSlug && loMap[pageSlug]) {
-        setCookie(COOKIE, pageSlug, 30);
+      // On any LO page: set/refresh the cookie (not for informational-only pages, which aren't in
+      // loMap), then stop - the bar never shows on an LO page, including someone else's bar.
+      if (pageSlug) {
+        if (loMap[pageSlug]) setCookie(COOKIE, pageSlug, 30);
         return;
       }
 

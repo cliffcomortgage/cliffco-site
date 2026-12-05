@@ -67,6 +67,11 @@ export type LoanOfficer = {
   yearsAtCliffco?: number;
   /** True if /public/team/{slug}.{avif,webp,jpg} exists */
   hasPhoto?: boolean;
+  /**
+   * Informational page only: no contact details, Apply/Contact buttons, lead form or
+   * contact-oriented FAQ. The rail offers "Find a loan officer" instead. (Christopher Clifford.)
+   */
+  informationalOnly?: boolean;
   /** Personal brand logo shown next to the bio eyebrow on the LO page */
   personalLogo?: string;
   /** Team membership - links LO profile to a team landing page */
@@ -114,10 +119,8 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
         : "He's personally licensed in " + PRESIDENT_STATES.length + " of them, ") +
       "which means he can pick up a file directly, from a first-time buyer's purchase to a complex " +
       "Non-QM, reverse, or DSCR scenario, with the same hands-on approach Cliffco was founded on.",
-    links: {
-      email: "cclifford@cliffcomortgage.com",
-      leadTo: "cliffcorpteam@cliffcomortgage.com",
-    },
+    // No contact details or lead form on his page: informational only (Sivon, 2026-12-04).
+    informationalOnly: true,
     hasPhoto: true,
   },
   {
@@ -173,7 +176,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       cellPhone: "516-557-4689",
       applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=dfallarino&workFlowId=33774",
     },
-    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The%20Fallarino%20Group_Stacked_White.png" },
+    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The_Fallarino_Group_White.png", bannerLogoHeight: "h-24" },
     featuredSpecialties: ["High Growth Entrepreneur", "Super Jumbo", "Alt-A"],
     specialties: ["High Growth Entrepreneur","Super Jumbo","Alt-A","Non-QM","DSCR","P&L Loans","Bank Statement","Investment Properties","Renovation Loans","Condo & Co-op","VA Loans","FNMA","Complex Deals","Jumbo & Super Jumbo","Complex Income","Self-Employed","First-Time Buyers"],
     bio: "David Fallarino is one of the country's top-performing mortgage professionals, with over $3 billion in closed loan volume across a 20+ year career. As Senior Vice President at Cliffco Mortgage Bankers, he leads The Fallarino Group, a high-impact origination team specializing in smart, strategic financing solutions for High Growth Entrepreneurs, self-employed professionals, and clients with complex financial profiles. David's experience spans sales and leadership roles at Independent Mortgage Banks, Regional Banks, and National Banks, giving him a 360-degree view of how to navigate even the most challenging loan scenarios. He and his team are known for delivering tailored mortgage strategies, backed by the strength and control of a Direct Lender, with the flexibility to Broker loans when it benefits the client. They offer a full suite of products, from Conventional to Jumbo loan amounts, Conforming loans, A-Paper loans, Non-QM, Alt-A, DSCR, Bridge, Construction Loans, and truly custom-designed solutions others can't match. Raised on Long Island, David spent 15+ years living and working in Manhattan, building relationships and closing deals at some of the largest banks in the country. He now lives back on Long Island with his wife Paula (married 12 years), their 7-year-old twins Ruby and Rome, and their energetic dog, Cash.",
@@ -625,7 +628,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       directPhone: "631-838-1853",
       applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=bkenney&workFlowId=33774",
     },
-    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The%20Fallarino%20Group_Stacked_White.png" },
+    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The_Fallarino_Group_White.png", bannerLogoHeight: "h-24" },
     featuredSpecialties: ["Renovation Loans", "Investment Properties", "VA Loans"],
     specialties: ["High Growth Entrepreneur","Super Jumbo","Alt-A","Non-QM","DSCR","P&L Loans","Bank Statement","Investment Properties","Renovation Loans","Condo & Co-op","VA Loans","FNMA","Complex Deals","Jumbo & Super Jumbo","Complex Income","Self-Employed","First-Time Buyers"],
     bio: "I am here to answer all of your mortgage and real estate related questions and concerns! When I'm not building my network in the real estate world, I am president of High IQ Basketball, a youth travel basketball program located here on Long Island, NY. I have been coaching youth basketball for over 10 years. I am also COO of the holistic health brand called Sunday Swim. We spread mental health awareness by holding community cold plunges throughout the beaches of Long Island. I love chasing the entrepreneurship dream and believe in impacting the world to make it a better place. I am a part of multiple charity organizations such as Sunrise Day Camp, a camp that is free for children who have cancer and their siblings, and United Way of Long Island, one of the biggest charity organizations in the country.",
@@ -679,7 +682,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       directPhone: "516-540-3004",
       applyNow: "https://fastapp.cliffcomortgage.com/#/milestones?referrerId=ecordeira%40cliffcomortgage.com&loanType=MORTGAGE",
     },
-    team: { name: "Team Cordeira", slug: "team-cordeira", logoUrl: "/images/team%20logos/Team%20Cordeira_Stacked_White.png" },
+    team: { name: "Team Cordeira", slug: "team-cordeira", logoUrl: "/images/team%20logos/Team_Cordeira_White.png", bannerLogoHeight: "h-24" },
     bio: "Emily Cordeira is a highly trained Mortgage Loan Professional. She has been in the Mortgage industry since 2015 and prides herself on her ability to guide clients on the complete process of buying or refinancing a mortgage loan. With years of experience helping home buyers with their financing needs, her passion has always been putting clients first, listening to their financial goals and providing guidance and support through every step of the loan process. Emily is a Long Island born and raised native out of Massapequa. She enjoys spending time with family, raising her two frenchies, and cooking in Emily's Kitchen.",
     hasPhoto: true,
   },
@@ -751,7 +754,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       directPhone: "631-994-5836",
       applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=falosa&workFlowId=33774",
     },
-    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The%20Fallarino%20Group_Stacked_White.png" },
+    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The_Fallarino_Group_White.png", bannerLogoHeight: "h-24" },
     featuredSpecialties: ["Spanish-Speaking", "First-Time Buyers", "Non-QM", "FHA"],
     specialties: ["High Growth Entrepreneur","Super Jumbo","Alt-A","Non-QM","DSCR","P&L Loans","Bank Statement","Investment Properties","Renovation Loans","Condo & Co-op","VA Loans","FNMA","Complex Deals","Jumbo & Super Jumbo","Complex Income","Self-Employed","First-Time Buyers","Spanish-Speaking"],
     bio: "At the heart of every successful loan experience is a personalized approach, and that's exactly what I deliver. As a bilingual loan officer serving the New York City area, I take the time to understand your unique goals, financial situation, and long-term objectives. My focus is on helping borrowers who may not fit the traditional mold, whether you're self-employed, seeking a jumbo or FHA loan, exploring Non-QM solutions, or refinancing an existing mortgage. I know that no two financial journeys are alike. That's why I work with you to find the right path forward, whether that's through conventional financing, alternative income documentation like bank statements or P&L loans, or tailored refinancing strategies. With guidance in both English and Spanish, I'm dedicated to ensuring that every client feels supported, informed, and confident on their path to homeownership.",
@@ -811,7 +814,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       directLine: "516-350-5356",
       applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=jdelaney&workFlowId=33774",
     },
-    team: { name: "The Garland Group", slug: "the-garland-group", logoUrl: "/images/team%20logos/Garland_Group_Horizontal_White.png", bannerLogoHeight: "h-16" },
+    team: { name: "The Garland Group", slug: "the-garland-group", logoUrl: "/images/team%20logos/The_Garland_Group_White.png", bannerLogoHeight: "h-24" },
     bio: "Jessenya “Jessie” Delaney is a Licensed Loan Officer Assistant with The Garland Group at Cliffco Mortgage Bankers, working alongside Northeast Division Manager Matthew Garland. With a background as a Mortgage Loan Originator working directly with borrowers, she joined the team to strengthen the support it provides to repeat homebuyers, real estate investors, and self-employed clients, including those growing a rental portfolio, financing their next project, or looking for a loan that fits the way they earn. That experience taught Jessenya which questions tend to come up and when an update matters most. She keeps in touch along the way and takes the time to listen and walk through the details, so clients feel heard and always know where things stand and what comes next. What she values most is reinforcing the relationships the team has built. Jessenya is committed to giving every client the attention and follow-through they need to move forward with peace of mind.",
     hasPhoto: true,
   },
@@ -847,7 +850,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       directPhone: "516-996-9070",
       applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=jcordeira&workFlowId=33774",
     },
-    team: { name: "Team Cordeira", slug: "team-cordeira", logoUrl: "/images/team%20logos/Team%20Cordeira_Stacked_White.png" },
+    team: { name: "Team Cordeira", slug: "team-cordeira", logoUrl: "/images/team%20logos/Team_Cordeira_White.png", bannerLogoHeight: "h-24" },
     bio: "Joseph Cordeira is a highly trained Mortgage Loan Professional. He has been in the Mortgage industry since 2015 and prides himself on his ability to guide his clients on the complete process of buying or refinancing a mortgage loan. He is well versed in today's Real Estate technology, which gives him an advantage for the clients he services. Whether you are buying, selling, or investing into Real Estate, Joseph Cordeira will be able to provide exceptional service that will give you the competitive edge. \"My clients are my number one priority over anything else. My goal is to make a long-lasting relationship and bond with my clients so I can help their friends and family with the best service possible while providing the lowest interest rate for the best cost.\" Joseph graduated from Massapequa High School and received a full scholarship to play lacrosse at the New York Institute of Technology where he went on to study Business Management.",
     hasPhoto: true,
   },
@@ -919,7 +922,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       directPhone: "631-704-0552",
       applyNow: "https://fastapp.cliffcomortgage.com/#/milestones?referrerId=kscott%40cliffcomortgage.com&loanType=MORTGAGE",
     },
-    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The%20Fallarino%20Group_Stacked_White.png" },
+    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The_Fallarino_Group_White.png", bannerLogoHeight: "h-24" },
     featuredSpecialties: ["DSCR", "P&L Loans", "Real Estate Investors"],
     specialties: ["High Growth Entrepreneur","Super Jumbo","Alt-A","Non-QM","DSCR","P&L Loans","Bank Statement","Investment Properties","Renovation Loans","Condo & Co-op","VA Loans","FNMA","Complex Deals","Jumbo & Super Jumbo","Complex Income","Self-Employed","First-Time Buyers"],
     bio: "Kevan Scott is a Mortgage Loan Originator with Cliffco Mortgage Bankers, proudly serving clients throughout Suffolk County, Nassau County, Queens, and Brooklyn, NY. He specializes in jumbo loans, Non-QM mortgage products, and investment property financing, with a focus on helping business owners and self-employed borrowers access flexible lending solutions that fit their unique financial profiles. With extensive experience in both traditional and alternative mortgage programs (including bank statement, P&L, and other Non-QM loan options), Kevan helps clients overcome income documentation challenges and structure loans that align with their goals. His deep product knowledge, creativity, and commitment to timely closings make him a valuable resource for first-time homebuyers, investors, and high-net-worth borrowers seeking tailored financing strategies.",
@@ -940,7 +943,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       cellPhone: "917-880-2102",
       applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=lhoren&workFlowId=33774",
     },
-    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The%20Fallarino%20Group_Stacked_White.png" },
+    team: { name: "The Fallarino Group", slug: "the-fallarino-group", logoUrl: "/images/team%20logos/The_Fallarino_Group_White.png", bannerLogoHeight: "h-24" },
     featuredSpecialties: ["Complex Deals", "Jumbo & Super Jumbo", "Complex Income"],
     specialties: ["High Growth Entrepreneur","Super Jumbo","Alt-A","Non-QM","DSCR","P&L Loans","Bank Statement","Investment Properties","Renovation Loans","Condo & Co-op","VA Loans","FNMA","Complex Deals","Jumbo & Super Jumbo","Complex Income","Self-Employed","First-Time Buyers"],
     bio: "With more than 25 years in the residential mortgage business, Lee Horen has built a reputation for helping clients secure financing in even the most complex scenarios. Serving New York City, Long Island, Westchester, Northern New Jersey, and Florida, Lee specializes in jumbo and super jumbo mortgage loans, with a strong focus on serving self-employed borrowers. Nearly 70% of his clients are entrepreneurs, business owners, or professionals with unique income structures, making Lee highly experienced in addressing complicated tax returns, cash flow analysis, and debt restructuring. Lee's approach is rooted in problem-solving and personalized service. Whether you are purchasing a luxury property requiring a super jumbo mortgage over $5M, refinancing to optimize cash flow, or exploring flexible loan programs designed for self-employed borrowers, Lee takes the time to structure financing that aligns with each client's goals.",
@@ -1040,7 +1043,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
       cellPhone: "516-451-9138",
       applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=mgarland&workFlowId=33774",
     },
-    team: { name: "The Garland Group", slug: "the-garland-group", logoUrl: "/images/team%20logos/Garland_Group_Horizontal_White.png", bannerLogoHeight: "h-16" },
+    team: { name: "The Garland Group", slug: "the-garland-group", logoUrl: "/images/team%20logos/The_Garland_Group_White.png", bannerLogoHeight: "h-24" },
     bio: "Having been in the mortgage industry for more than 23 years, Matthew Garland also known as “MG the Mortgage Guy” has funded more than $1 billion in home loans. Thanks to his many years and passion in the industry, he has become a top advisor and leader in the industry. His deep-rooted passion and knowledge of the mortgage industry have driven him to share a wealth of information through different social media platforms, making him the #1 go-to expert for matters relating to mortgages and real estate investing. Matthew Garland is a Best Selling author, co-founder of Investfest as well as the “Rants & Gems” real estate podcast which is now one of the top 100 investing podcasts in the world. These platforms aim to teach as well as inspire people in all walks of life on the ins and outs of real estate. This has greatly helped forge an easy bridge between all the parties, which is especially crucial in the real estate side of business. Matthew Garland is a homeownership advocate. As a real estate investor himself, he encourages people to become homeowners and empowers them by equipping them with the skills and resources to do this no matter their current status.",
     hasPhoto: true,
   },
