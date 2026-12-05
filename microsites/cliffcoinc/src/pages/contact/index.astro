@@ -90,7 +90,22 @@ import Layout from "../../layouts/Layout.astro";
           <input type="checkbox" id="ak-tcpa" name="tcpa_consent" value="yes" required
             class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-accent)]" />
           <label for="ak-tcpa" class="text-xs leading-relaxed text-[var(--color-text-muted)]">
-            By submitting this form I consent to be contacted by Cliffco, Inc. (NMLS #65328) regarding my inquiry via calls, texts, and emails, including via automated technology. Consent is not required to obtain credit. Reply STOP to opt out of texts.
+            By submitting this form I consent to be contacted by Cliffco, Inc. (NMLS #65328) regarding my inquiry via calls and emails, including via automated technology. Consent is not required to obtain credit.
+          </label>
+        </div>
+
+        <!-- SMS: separate and optional, same wording as cliffcomortgage.com (Cliffco SMS Guide, A2P 10DLC) -->
+        <div class="flex items-start gap-3">
+          <input type="checkbox" id="ak-sms" name="sms_consent" value="yes"
+            class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-ink)]" />
+          <label for="ak-sms" class="text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <strong class="text-[var(--color-ink)]">SMS Consent (optional):</strong>
+            By checking this box, I agree to receive text messages from Cliffco Mortgage Bankers about my
+            loan inquiry, application, rates, and appointments at the mobile number I provided. Message
+            frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
+            Consent is not a condition of any loan. See our
+            <a href="https://cliffcomortgage.com/terms-and-conditions/" target="_blank" rel="noopener" class="text-[var(--color-ink)] underline underline-offset-2">Terms and Conditions</a>
+            and <a href="https://cliffcomortgage.com/legal/privacy/" target="_blank" rel="noopener" class="text-[var(--color-ink)] underline underline-offset-2">Privacy Policy</a>.
           </label>
         </div>
 
