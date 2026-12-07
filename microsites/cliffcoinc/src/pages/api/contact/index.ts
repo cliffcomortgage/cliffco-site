@@ -25,7 +25,7 @@ function validateRecipients(raw: string): string[] {
 
 async function submitToHubSpot(lead: {
   firstName: string; lastName: string; email: string; phone: string;
-  purpose: string; state: string; notes: string; tcpa: string; smsConsent: string;
+  purpose: string; state: string; notes: string; tcpa: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
   hutk: string; pageUri: string; pageName: string;
 }, request: Request): Promise<void> {
@@ -108,7 +108,7 @@ async function smtp2goSend(msg: {
 
 async function sendViaEmail(lead: {
   firstName: string; lastName: string; email: string; phone: string;
-  purpose: string; state: string; notes: string;
+  purpose: string; state: string; notes: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
 }, isFallback: boolean): Promise<void> {
   const fromEmail = import.meta.env.EMAIL_FROM ?? 'website@cliffcomortgage.com';
@@ -137,6 +137,8 @@ async function sendViaEmail(lead: {
             <td style="padding:8px 0;font-size:12px;color:#888;">${lead.formSource}</td></tr>
         <tr style="background:#f9f8fa;"><td style="padding:8px 4px;color:#5a5d5d;font-size:13px;">TCPA consent</td>
             <td style="padding:8px 4px;color:#22c55e;font-weight:600;">✓ Agreed</td></tr>
+        <tr><td style="padding:8px 4px;color:#5a5d5d;font-size:13px;">Terms &amp; Privacy</td>
+            <td style="padding:8px 4px;font-weight:600;">${lead.terms ? '✓ Agreed' : '—'}</td></tr>
         <tr><td style="padding:8px 4px;color:#5a5d5d;font-size:13px;">Text messages</td>
             <td style="padding:8px 4px;font-weight:600;">${lead.smsConsent ? '✓ Opted in' : 'Not opted in: do not text'}</td></tr>
         ${isFallback ? `<tr><td style="padding:8px 0;color:#c00;font-size:12px;" colspan="2">
@@ -173,6 +175,7 @@ export const POST: APIRoute = async ({ request }) => {
     const tcpa        = (data.get('tcpa_consent') as string | null)?.trim() ?? '';
     // Texts need their own opt-in (the optional SMS Consent box); tcpa_consent covers calls and email.
     const smsConsent  = (data.get('sms_consent')  as string | null)?.trim() ?? '';
+    const terms       = (data.get('terms_consent') as string | null)?.trim() ?? '';
     const formSource  = (data.get('form_source')  as string | null)?.trim() ?? 'website';
     const honeypot    = (data.get('website')      as string | null)?.trim() ?? '';
     const hutk        = (data.get('hutk')         as string | null)?.trim() ?? '';
@@ -209,7 +212,7 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const lead = {
-      firstName, lastName, email, phone, purpose, state, notes, tcpa, smsConsent,
+      firstName, lastName, email, phone, purpose, state, notes, tcpa, smsConsent, terms,
       formSource, recipients, hutk, pageUri, pageName,
     };
 

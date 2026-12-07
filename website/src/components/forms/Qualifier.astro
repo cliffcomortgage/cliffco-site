@@ -1,5 +1,6 @@
 ---
 import SmsConsent from "./SmsConsent.astro";
+import TermsConsent from "./TermsConsent.astro";
 /**
  * Guided pre-approval qualifier. Renders a single flow's question steps
  * (from qualifier-flows.ts), one screen at a time, then a contact-intake step,
@@ -159,6 +160,7 @@ const inputClass =
             </label>
           </div>
 
+          <TermsConsent id="q" />
           <SmsConsent id="q" />
 
           <p class="q-error hidden text-sm text-red-700 font-medium"></p>
@@ -428,20 +430,22 @@ const inputClass =
       const email = form.querySelector("#q-email").value.trim();
       const phone = form.querySelector("#q-phone").value.trim();
       const tcpa = form.querySelector("#q-tcpa").checked;
+      const terms = form.querySelector("#q-terms").checked;
       errEl.classList.add("hidden");
 
       // Name the missing fields and move focus to the first one
       const missing = [["q-fname", "first name", first], ["q-lname", "last name", last], ["q-email", "email", email], ["q-phone", "phone", phone]]
         .filter((m) => !m[2]);
-      if (missing.length || !tcpa) {
+      if (missing.length || !tcpa || !terms) {
         const names = missing.map((m) => m[1]);
         const list = names.length < 3 ? names.join(" and ") : names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+        const boxes = tcpa && terms ? "" : "check the required boxes (contact consent and Terms and Privacy)";
         errEl.textContent = names.length
-          ? "Please add your " + list + (tcpa ? "." : ", and check the box agreeing to be contacted.")
-          : "Please check the box agreeing to be contacted.";
+          ? "Please add your " + list + (boxes ? ", and " + boxes + "." : ".")
+          : "Please " + boxes + ".";
         errEl.classList.remove("hidden");
         announce(errEl.textContent);
-        form.querySelector("#" + (missing.length ? missing[0][0] : "q-tcpa")).focus();
+        form.querySelector("#" + (missing.length ? missing[0][0] : !tcpa ? "q-tcpa" : "q-terms")).focus();
         return;
       }
 
@@ -450,6 +454,7 @@ const inputClass =
       fd.set("email", email);
       fd.set("phone", phone);
       fd.set("tcpa_consent", "yes");
+      fd.set("terms_consent", "yes");
       if (form.querySelector("#q-sms")?.checked) fd.set("sms_consent", "yes");
       fd.set("form_to", "websiteleads@cliffcomortgage.com,cliffcorpteam@cliffcomortgage.com");
       fd.set("form_source", `qualifier-${flowKey}`);

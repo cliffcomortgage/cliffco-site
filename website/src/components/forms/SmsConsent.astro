@@ -1,11 +1,11 @@
 ---
 /**
- * The SMS Consent checkbox for every lead form. Optional and unchecked by default: carriers
+ * Checkbox 3 of 3 on every lead form: SMS consent (optional, unchecked by default). Carriers
  * (A2P 10DLC) and the TCPA require that agreeing to texts is never a condition of submitting.
- * Wording follows "Cliffco SMS Guide for Marketing" (2026-12-04): program name, message types
- * (loan inquiry, application, rates, appointments), HELP/STOP, and links to the Terms and
- * Conditions and Privacy Policy at the URLs given to the carriers. Posts `sms_consent=yes`
- * only when checked; both lead APIs set HubSpot's sms_consent from it.
+ * Wording supplied 2026-12-07 from compliance's SMS opt-in review (rubric items 11 and 12):
+ * "CLIFFCO, INC." first to match the registered brand, plus a support phone number and page.
+ * The Terms and Privacy links moved to TermsConsent (checkbox 2). Posts `sms_consent=yes` only
+ * when checked; both lead APIs set HubSpot's sms_consent from it.
  */
 interface Props {
   /** Prefix for the input id, unique per form on the page */
@@ -22,11 +22,12 @@ const link = dark ? "!text-white underline underline-offset-2" : "text-[var(--co
     class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-ink)]" />
   <label for={`${id}-sms`} class={`text-xs leading-relaxed ${text}`}>
     <strong class={dark ? "text-white/80" : "text-[var(--color-ink)]"}>SMS Consent (optional):</strong>
-    By checking this box, I agree to receive text messages from Cliffco Mortgage Bankers about my
-    loan inquiry, application, rates, and appointments at the mobile number I provided. Message
-    frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
-    Consent is not a condition of any loan. See our
-    <a href="/terms-and-conditions/" target="_blank" rel="noopener" class={link}>Terms and Conditions</a>
-    and <a href="/legal/privacy/" target="_blank" rel="noopener" class={link}>Privacy Policy</a>.
+    By checking this box, I agree to receive text messages from CLIFFCO, INC. (dba Cliffco Mortgage
+    Bankers, NMLS #65328) about my loan inquiry, application, rates, and appointments at the mobile
+    number I provided. Message frequency varies. Message and data rates may apply. Reply HELP for
+    help or STOP to opt out. For customer support, call
+    <a href="tel:+15164087300" class={link}>(516) 408-7300</a> or visit
+    <a href="https://cliffcomortgage.com/contact/" target="_blank" rel="noopener" class={link}>cliffcomortgage.com/contact</a>.
+    Consent is not a condition of any loan.
   </label>
 </div>

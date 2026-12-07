@@ -11,6 +11,7 @@
  */
 import { STATE_LICENSES } from '../../data/state-licenses';
 import SmsConsent from './SmsConsent.astro';
+import TermsConsent from './TermsConsent.astro';
 
 interface Props {
   formTo: string;
@@ -153,6 +154,8 @@ const id = `cf-${Math.random().toString(36).slice(2, 8)}`;
   </div>
 
   <!-- SMS: separate and optional (Cliffco SMS Guide, A2P 10DLC) -->
+  <!-- Checkbox 2 of 3: Terms and Privacy (required) -->
+  <TermsConsent id={id} dark={dark} />
   <SmsConsent id={id} dark={dark} />
 
   <!-- Error / success messages -->

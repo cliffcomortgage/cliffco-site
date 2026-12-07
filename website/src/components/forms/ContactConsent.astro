@@ -1,0 +1,20 @@
+---
+/**
+ * Checkbox 1 of 3 on lead forms: consent to be contacted by calls and email (required).
+ * The wording is the one the contact form has always carried; keep it exactly as is.
+ * Used where a form had no checkbox for this (Team STR had only a sentence). The contact form
+ * and the Get Started questionnaire carry the same checkbox inline.
+ */
+interface Props {
+  id: string;
+  dark?: boolean;
+}
+const { id, dark = false } = Astro.props;
+---
+<div class="flex items-start gap-3">
+  <input type="checkbox" id={`${id}-tcpa`} name="tcpa_consent" value="yes" required
+    class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-ink)]" />
+  <label for={`${id}-tcpa`} class={`text-xs leading-relaxed ${dark ? "text-white/60" : "text-[var(--color-text-muted)]"}`}>
+    By submitting this form I consent to be contacted by Cliffco, Inc. (NMLS #65328) regarding my inquiry via calls and emails, including via automated technology. Consent is not required to obtain credit.
+  </label>
+</div>

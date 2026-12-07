@@ -14,7 +14,7 @@ keeps the full history and audit detail.
       `cliffcoinc.com` → Edit → Production, no redirect. `www.cliffcoinc.com` → Edit → Redirect to
       `cliffcoinc.com` (308).
 - [ ] **Test leads, one per form type** (20 min). Use your own email/phone, message "TEST - please
-      ignore", tick the SMS box. For each, confirm: the HubSpot contact appears (with SMS consent =
+      ignore", tick all three consent boxes. For each, confirm: the HubSpot contact appears (with SMS consent =
       true), the notification lands in the websiteleads@ **inbox** (not junk / Barracuda quarantine),
       and GA4 → Reports → Realtime shows **generate_lead**. Google Ads conversions can take 3–24 h.
       - [ ] cliffcomortgage.com/contact/ (standard form, 110 pages)
@@ -23,14 +23,22 @@ keeps the full history and audit detail.
       - [ ] cliffcoinc.com/contact/
       - [ ] cliffcomn.com/ (HubSpot embed)
       - [ ] Delete the test contacts in HubSpot afterwards.
-- [ ] **HubSpot forms: update the SMS consent wording** (15 min). Four forms are HubSpot embeds, so
-      their wording lives in HubSpot, not in this repo. All four use "By checking this box I confirm
-      that I have read and agree to the Terms and Conditions and agree to receive text messages from
-      Cliffco Mortgage Bankers." That's missing what the carrier guide requires, and **on the NJ form
-      the box is required (\*)**, which carriers don't allow.
-      HubSpot → Marketing → Forms → open the form → click the SMS checkbox → replace the label → turn
-      **Required off** → Update. If the label can't hold links, add a rich-text block under it with
-      the two links.
+- [ ] **HubSpot forms: switch to the same three consent boxes as the website** (20 min). Four forms
+      are HubSpot embeds, so their wording lives in HubSpot, not in this repo. All four have one
+      combined box: "By checking this box I confirm that I have read and agree to the Terms and
+      Conditions and agree to receive text messages from Cliffco Mortgage Bankers." That mixes Terms
+      with texts, and **on the NJ form the box is required (\*)**, which carriers don't allow.
+      Every website form now has three separate boxes, all unchecked on load (changed 2026-12-07):
+      1. **Calls and email (required):** "By submitting this form I consent to be contacted by
+         Cliffco, Inc. (NMLS #65328) regarding my inquiry via calls and emails, including via
+         automated technology. Consent is not required to obtain credit."
+      2. **Terms and Privacy (required):** "I have read and agree to the Terms and Conditions
+         (https://cliffcomortgage.com/terms-and-conditions/) and Privacy Policy
+         (https://cliffcomortgage.com/legal/privacy/)."
+      3. **SMS Consent (optional):** the wording below.
+
+      HubSpot → Marketing → Forms → open the form → set up the three boxes in that order → box 3
+      **Required off** → Update. If a label can't hold links, add a rich-text block under it.
 
       | Form | HubSpot form ID | Box required now? |
       |---|---|---|
@@ -39,14 +47,14 @@ keeps the full history and audit detail.
       | MN DSCR (cliffcomn.com/dscr-loans-minnesota/) | `addd8c42-9e6a-40c0-a3bf-cbbe90331e8b` | No |
       | MN HELOC (cliffcomn.com/heloc-minnesota/) | `92ae9b61-8e3f-4dba-9675-cd276ea8f20a` | No |
 
-      Wording to paste (the same as every form on the website):
+      SMS wording to paste for box 3 (the same as every form on the website):
 
       > **SMS Consent (optional):** By checking this box, I agree to receive text messages from
-      > Cliffco Mortgage Bankers about my loan inquiry, application, rates, and appointments at the
-      > mobile number I provided. Message frequency varies. Message and data rates may apply. Reply
-      > HELP for help or STOP to opt out. Consent is not a condition of any loan. See our Terms and
-      > Conditions (https://cliffcomortgage.com/terms-and-conditions/) and Privacy Policy
-      > (https://cliffcomortgage.com/legal/privacy/).
+      > CLIFFCO, INC. (dba Cliffco Mortgage Bankers, NMLS #65328) about my loan inquiry,
+      > application, rates, and appointments at the mobile number I provided. Message frequency
+      > varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. For
+      > customer support, call (516) 408-7300 or visit cliffcomortgage.com/contact. Consent is not
+      > a condition of any loan.
 - [ ] **Ask compliance: does the text-message registration cover cliffcomn.com and cliffcoinc.com?**
       The carrier guide says opt-in happens "on a cliffcomortgage.com form". Both other sites also
       collect SMS consent. **Until compliance confirms, don't text leads that came from those two
@@ -106,7 +114,8 @@ keeps the full history and audit detail.
 - [ ] OneDrive `Mission, Vision, Values.docx` still has the old vision, mission and values.
 
 **Homebuyer Advantage** (not launched; all noindex):
-- [ ] Final consent language; then add the `SmsConsent` box to both forms.
+- [ ] Final consent language; then add the three consent boxes to both forms (they collect phone
+      numbers): the calls-and-email box, `TermsConsent` and `SmsConsent`, in that order.
 - [ ] Generic lender-credit disclaimer · Equal Housing wording · program phone · webinar dates.
 - [ ] Copy review (list in `PRE-LAUNCH-CHECKLIST.md`) · remove the second Sky box on `/employees/`.
 

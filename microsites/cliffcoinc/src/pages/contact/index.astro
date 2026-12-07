@@ -94,18 +94,30 @@ import Layout from "../../layouts/Layout.astro";
           </label>
         </div>
 
-        <!-- SMS: separate and optional, same wording as cliffcomortgage.com (Cliffco SMS Guide, A2P 10DLC) -->
+        <!-- Checkbox 2 of 3: Terms and Privacy (required) -->
+        <div class="flex items-start gap-3">
+          <input type="checkbox" id="ak-terms" name="terms_consent" value="yes" required
+            class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-ink)]" />
+          <label for="ak-terms" class="text-xs leading-relaxed text-[var(--color-text-muted)]">
+            I have read and agree to the
+            <a href="https://cliffcomortgage.com/terms-and-conditions/" target="_blank" rel="noopener" class="text-[var(--color-ink)] underline underline-offset-2">Terms and Conditions</a>
+            and <a href="https://cliffcomortgage.com/legal/privacy/" target="_blank" rel="noopener" class="text-[var(--color-ink)] underline underline-offset-2">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <!-- Checkbox 3 of 3: SMS, optional. Same wording as cliffcomortgage.com (compliance review, 2026-12-07) -->
         <div class="flex items-start gap-3">
           <input type="checkbox" id="ak-sms" name="sms_consent" value="yes"
             class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-ink)]" />
           <label for="ak-sms" class="text-xs leading-relaxed text-[var(--color-text-muted)]">
             <strong class="text-[var(--color-ink)]">SMS Consent (optional):</strong>
-            By checking this box, I agree to receive text messages from Cliffco Mortgage Bankers about my
-            loan inquiry, application, rates, and appointments at the mobile number I provided. Message
-            frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
-            Consent is not a condition of any loan. See our
-            <a href="https://cliffcomortgage.com/terms-and-conditions/" target="_blank" rel="noopener" class="text-[var(--color-ink)] underline underline-offset-2">Terms and Conditions</a>
-            and <a href="https://cliffcomortgage.com/legal/privacy/" target="_blank" rel="noopener" class="text-[var(--color-ink)] underline underline-offset-2">Privacy Policy</a>.
+            By checking this box, I agree to receive text messages from CLIFFCO, INC. (dba Cliffco Mortgage
+            Bankers, NMLS #65328) about my loan inquiry, application, rates, and appointments at the mobile
+            number I provided. Message frequency varies. Message and data rates may apply. Reply HELP for
+            help or STOP to opt out. For customer support, call
+            <a href="tel:+15164087300" class="text-[var(--color-ink)] underline underline-offset-2">(516) 408-7300</a> or visit
+            <a href="https://cliffcomortgage.com/contact/" target="_blank" rel="noopener" class="text-[var(--color-ink)] underline underline-offset-2">cliffcomortgage.com/contact</a>.
+            Consent is not a condition of any loan.
           </label>
         </div>
 
@@ -159,6 +171,8 @@ import Layout from "../../layouts/Layout.astro";
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      // The form is novalidate (for styling); check required fields, including both consent boxes, here.
+      if (!form.reportValidity()) return;
       const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
       const origLabel = btn.textContent ?? 'Send Message';
       if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }

@@ -30,7 +30,7 @@ type Lead = {
   state: string; program: string; message: string; notes: string;
   situation: string; incomeType: string; purpose: string;
   creditRange: string; priceRange: string;
-  tcpa: string; smsConsent: string;
+  tcpa: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
   pageUri: string; loanOfficer: string;
   hutk: string; pageName: string; propertyType: string; cashPurpose: string;
@@ -158,6 +158,7 @@ async function sendViaEmail(lead: Lead, isFallback: boolean): Promise<void> {
     ...((lead.message || lead.notes) ? [row('Message', lead.message || lead.notes, true)] : []),
     row('Form source',   lead.formSource),
     row('TCPA consent',  lead.tcpa    ? '✓ Agreed' : '—',    true),
+    row('Terms & Privacy', lead.terms ? '✓ Agreed' : '—'),
     row('Text messages', lead.smsConsent ? '✓ Opted in' : 'Not opted in: do not text'),
     ...(isFallback ? [row('⚠ HubSpot', 'Submission failed. This email is the only record of this lead.', true)] : []),
   ].join('');
@@ -252,6 +253,7 @@ export const POST: APIRoute = async ({ request }) => {
     const priceRange  = (data.get('price_range')  as string | null)?.trim() ?? '';
     const tcpa        = (data.get('tcpa_consent') as string | null)?.trim() ?? '';
     const smsConsent  = (data.get('sms_consent')  as string | null)?.trim() ?? '';
+    const terms       = (data.get('terms_consent') as string | null)?.trim() ?? '';
     const hutk        = (data.get('hutk')         as string | null)?.trim() ?? '';
     const pageUriIn   = (data.get('page_uri')     as string | null)?.trim() ?? '';
     const pageName    = (data.get('page_name')    as string | null)?.trim() ?? '';
@@ -284,7 +286,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const lead: Lead = {
       name, email, phone, state, program, message, notes, situation,
-      incomeType, purpose, creditRange, priceRange, tcpa, smsConsent,
+      incomeType, purpose, creditRange, priceRange, tcpa, smsConsent, terms,
       formSource, recipients,
       pageUri: pageUriIn || (request.headers.get('referer') ?? ''),
       loanOfficer: loanOfficerSlug(loSlug, formSource),

@@ -1,0 +1,26 @@
+---
+/**
+ * Checkbox 2 of 3 on every lead form: agreement to the Terms and Conditions and Privacy Policy
+ * (required). The three, in order, unchecked on load: calls and email (required), this one, and
+ * SmsConsent (optional). Added 2026-12-07 from compliance's SMS opt-in review (rubric item 4):
+ * the Terms and Privacy links moved here from the SMS box, so each checkbox covers one thing.
+ */
+interface Props {
+  /** Prefix for the input id, unique per form on the page */
+  id: string;
+  /** Form sits on a dark background */
+  dark?: boolean;
+}
+const { id, dark = false } = Astro.props;
+const text = dark ? "text-white/60" : "text-[var(--color-text-muted)]";
+const link = dark ? "!text-white underline underline-offset-2" : "text-[var(--color-ink)] underline underline-offset-2";
+---
+<div class="flex items-start gap-3">
+  <input type="checkbox" id={`${id}-terms`} name="terms_consent" value="yes" required
+    class="mt-0.5 h-4 w-4 shrink-0 border-[var(--color-text-muted)] accent-[var(--color-ink)]" />
+  <label for={`${id}-terms`} class={`text-xs leading-relaxed ${text}`}>
+    I have read and agree to the
+    <a href="/terms-and-conditions/" target="_blank" rel="noopener" class={link}>Terms and Conditions</a>
+    and <a href="/legal/privacy/" target="_blank" rel="noopener" class={link}>Privacy Policy</a>.
+  </label>
+</div>

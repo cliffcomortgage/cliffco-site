@@ -340,12 +340,18 @@ which render their own `<head>`. Tokens live in `website/src/styles/global.css`:
 - `website/src/components/Analytics.astro` — GA4 + Google Ads tag and conversion events (production domain only). Any new lead form must call `window.cliffcoTrack?.lead({ source, product, email, phone })` on success, or its leads won't count as conversions.
 - **HubSpot form embeds: record the conversion on `hs-form-event:on-submission:success`, nothing else.** HubSpot's current embed (the `hs-form-frame` iframe that `hbspt.forms.create` now renders) announces a submission only as that DOM event, bubbling to `window` with the form GUID in `event.detail.formId`. It **never runs `onFormSubmitted` and sends no `postMessage`**. Pages wired to those two recorded **zero** form conversions in all of 2026 while HubSpot logged the leads: 11 on the MN homepage, 3 on HELOC/DSCR, and 120+ on the NJ grant page (found 2026-11-06). The 2026-10-09 "fix" listened for `postMessage` and missed too. The working pattern (a guarded `recordConversion()`, a capture-phase `window` listener filtered by form ID, `onFormSubmitted` kept only as a classic-embed fallback) is on all three cliffcomn pages and `nj-grant-program`. **The new site launched on 2026-12-04**, so `/nj-grant-program/` on the new site is the live NJ page. `nj-22k-grant-wordpress.html` is the old WordPress copy, kept only as a record.
 - **Text messages (A2P 10DLC): `Cliffco SMS Guide for Marketing.docx` is the source.** It matches
-  what was registered with the carriers. Every lead form uses `website/src/components/forms/SmsConsent.astro`,
-  an optional, unchecked SMS Consent box. HubSpot's `sms_consent` is `true` only when that box is ticked:
-  the required contact-consent box covers calls and email, never texts. The program terms live at
+  what was registered with the carriers. **Every form that collects a phone number carries three
+  checkboxes, in this order, all unchecked on load** (set 2026-12-07): (1) calls and email, required,
+  `tcpa_consent` (inline in `ContactForm` and the Qualifier, `ContactConsent.astro` elsewhere);
+  (2) Terms and Privacy, required, `terms_consent` (`TermsConsent.astro`); (3) SMS Consent, optional,
+  `sms_consent` (`SmsConsent.astro`). The SMS wording is verbatim from the user and names CLIFFCO, INC.
+  (dba Cliffco Mortgage Bankers, NMLS #65328). Don't reword it. cliffcoinc can't import these components,
+  so its contact page carries copies; change both together. HubSpot's `sms_consent` is `true` only when
+  box 3 is ticked: box 1 covers calls and email, never texts. The program terms live at
   `/terms-and-conditions/`, the exact URL given to carriers (`/legal/sms-consent/` redirects there). Texts are
   limited to loans, applications, rates and appointments, and the help line is (516) 408-7300. The Privacy
-  Policy must keep its "mobile information is not shared" paragraph, because carriers check for it. A new
+  Policy must keep its "mobile information is not shared" paragraph, because carriers check for it, and its
+  line "We send text messages only to people who check the SMS Consent box on our forms." A new
   form without `SmsConsent` cannot be used to text anyone.
 - **`POST-LAUNCH-CHECKLIST.md`: start here.** Everything still open after the 2026-12-04 launch of
   cliffcomortgage.com and cliffcoinc.com, in priority order. Tick items off there.

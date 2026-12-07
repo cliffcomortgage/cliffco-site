@@ -7,6 +7,8 @@ import TeamPoster from "../../components/asym/TeamPoster.astro";
 import TeamBlock from "../../components/asym/TeamBlock.astro";
 import FaqList from "../../components/asym/FaqList.astro";
 import SmsConsent from "../../components/forms/SmsConsent.astro";
+import ContactConsent from "../../components/forms/ContactConsent.astro";
+import TermsConsent from "../../components/forms/TermsConsent.astro";
 
 const faq = [
   {
@@ -208,10 +210,12 @@ const schema = [faqPageSchema(faq)];
               placeholder="Target market, property type, purchase price estimate, where you are in the process..."></textarea>
           </div>
 
+          <ContactConsent id="str" />
+          <TermsConsent id="str" />
           <SmsConsent id="str" />
 
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
-            By submitting this form you consent to be contacted by Cliffco, Inc. (NMLS #{COMPANY.nmls}) regarding your inquiry. Cliffco operates in Florida as Clout Mortgage, Inc.
+            Cliffco operates in Florida as Clout Mortgage, Inc.
           </p>
 
           <button type="submit" class="btn btn-primary w-full">Apply Now</button>
