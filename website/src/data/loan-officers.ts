@@ -556,7 +556,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
   {
     slug: "lisa-zambelli",
     firstName: "Lisa",
-    lastName: "Zambelli-Martorana",
+    lastName: "Zambelli",
     displayName: "Lisa Zambelli",
     nmls: "13055",
     title: "Loan Officer",

@@ -42,6 +42,7 @@ async function check() {
   const j = await res.json();
   if (!res.ok) return console.log(`Token check failed (${res.status}): ${j.message ?? "no message"}`);
   const scopes = j.scopes ?? [];
+  console.log(`Private app ID: ${j.appId ?? "?"} · portal ${j.hubId ?? "?"}`);
   console.log(`Scopes (${scopes.length}): ${scopes.join(", ")}`);
   console.log(scopes.includes("forms") ? "✓ Can read and edit forms." : "✗ No \"forms\" scope: add it to the private app in HubSpot first.");
 }
