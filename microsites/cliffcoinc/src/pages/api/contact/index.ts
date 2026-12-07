@@ -28,7 +28,10 @@ async function submitToHubSpot(lead: {
   purpose: string; state: string; notes: string; tcpa: string; smsConsent: string;
   formSource: string; recipients: string[];
   hutk: string; pageUri: string; pageName: string;
-}): Promise<void> {
+}, request: Request): Promise<void> {
+  // The visitor IP from Vercel, so HubSpot locates the lead by the visitor, not the server.
+  const fwd = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip')?.trim() || '';
+  const ipAddress = /^\d{1,3}(\.\d{1,3}){3}$/.test(fwd) || (/^[0-9a-f:]+$/i.test(fwd) && fwd.includes(':')) ? fwd : undefined;
   const message = [
     lead.notes,
     lead.state ? `State: ${lead.state}` : '',
@@ -40,7 +43,10 @@ async function submitToHubSpot(lead: {
       { name: 'email', value: lead.email },
       { name: 'firstname', value: lead.firstName },
       { name: 'lastname', value: lead.lastName },
+      // 'Website 2.0 Lead Intake' collects the number as mobilephone; HubSpot drops fields not on the form.
       { name: 'phone', value: lead.phone },
+      { name: 'mobilephone', value: lead.phone },
+      ...(lead.state ? [{ name: 'state', value: lead.state }, { name: 'property_state', value: lead.state }] : []),
       { name: 'message', value: message },
       { name: 'sms_consent', value: lead.smsConsent ? 'true' : 'false' },
       { name: 'product_interest', value: lead.purpose || 'General Inquiry' },
@@ -57,6 +63,7 @@ async function submitToHubSpot(lead: {
       pageUri: lead.pageUri || undefined,
       pageName: lead.pageName || undefined,
       hutk: lead.hutk || undefined,
+      ipAddress,
     },
   };
 
@@ -213,7 +220,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Success requires at least one channel to deliver.
     let hubspotOk = false;
     try {
-      await submitToHubSpot(lead);
+      await submitToHubSpot(lead, request);
       hubspotOk = true;
     } catch (hsErr) {
       console.error('HubSpot submission failed:', String(hsErr));

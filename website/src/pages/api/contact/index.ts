@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { hubspotContext, contactFields, loanPurpose, nonEmpty } from '../../../lib/hubspot-fields';
 
 // Prerender behavior is set per-target in astro.config.mjs (astro:route:setup hook):
 // server-rendered on Vercel, prerendered stub on the GitHub Pages preview. A
@@ -76,7 +77,7 @@ async function submitToHubSpot(lead: {
   formSource: string; recipients: string[];
   hutk: string; pageUri: string; pageName: string; loanOfficer: string;
   extras: Extra[];
-}): Promise<void> {
+}, request: Request): Promise<void> {
   const message = [
     lead.notes,
     lead.state ? `State: ${lead.state}` : '',
@@ -89,8 +90,10 @@ async function submitToHubSpot(lead: {
       { name: 'email', value: lead.email },
       { name: 'firstname', value: lead.firstName },
       { name: 'lastname', value: lead.lastName },
-      { name: 'phone', value: lead.phone },
+      // Phone as `mobilephone` too (the form's field) and State/Region: see lib/hubspot-fields.ts
+      ...contactFields(lead.phone, lead.state),
       { name: 'message', value: message },
+      ...nonEmpty([{ name: 'loan_purpose', value: loanPurpose(lead.purpose) }]),
       { name: 'sms_consent', value: lead.smsConsent ? 'true' : 'false' },
       { name: 'product_interest', value: lead.purpose || 'General Inquiry' },
       // Bare slug, no prefix: the form is already named "Website 2.0 Lead Intake", so the
@@ -107,11 +110,8 @@ async function submitToHubSpot(lead: {
       // so the workflow can skip leads websiteleads@ already covers.
       { name: 'lead_notification_email', value: lead.recipients.find((r) => !CATCH_ALL_RECIPIENTS.has(r)) ?? '' },
     ],
-    context: {
-      pageUri: lead.pageUri || undefined,
-      pageName: lead.pageName || undefined,
-      hutk: lead.hutk || undefined,
-    },
+    // Adds ipAddress, so leads are located by the visitor rather than Vercel's server.
+    context: hubspotContext(request, { hutk: lead.hutk, pageUri: lead.pageUri, pageName: lead.pageName }),
   };
 
   const res = await fetch(
@@ -155,7 +155,7 @@ async function smtp2goSend(msg: {
 
 async function sendViaEmail(lead: {
   firstName: string; lastName: string; email: string; phone: string;
-  purpose: string; state: string; notes: string;
+  purpose: string; state: string; notes: string; smsConsent: string;
   formSource: string; recipients: string[];
   extras: Extra[];
 }, isFallback: boolean): Promise<void> {
@@ -282,7 +282,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Success requires at least one channel to deliver.
     let hubspotOk = false;
     try {
-      await submitToHubSpot(lead);
+      await submitToHubSpot(lead, request);
       hubspotOk = true;
     } catch (hsErr) {
       console.error('HubSpot submission failed:', String(hsErr));

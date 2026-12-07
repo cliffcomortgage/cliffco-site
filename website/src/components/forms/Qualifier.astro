@@ -458,6 +458,11 @@ const inputClass =
       if (answers.income_type) fd.set("income_type", answers.income_type);
       if (answers.credit_range) fd.set("credit_range", answers.credit_range);
       if (answers.purpose) fd.set("purpose", answers.purpose);
+      // Every other answer on its own too, so the API can map it to a HubSpot property
+      for (const k of ["stage", "property_type", "property_use", "down_payment", "first_time", "price_range", "home_value", "mortgage_balance", "cash_amount", "cash_purpose"]) {
+        if (answers[k]) fd.set(k, answers[k]);
+      }
+      fd.set("page_name", document.title);
       if (answers.has_lo === "Yes" && answers.lo_slug) fd.set("lo_slug", answers.lo_slug);
       fd.set("notes", summary());
       fd.set("website", form.querySelector("#q-website").value.trim());

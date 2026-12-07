@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { LOAN_OFFICERS } from '../../../data/loan-officers';
+import { hubspotContext, contactFields, loanPurpose, propertyType, fundsUse, nonEmpty } from '../../../lib/hubspot-fields';
 
 // Prerender behavior is set per-target in astro.config.mjs (astro:route:setup hook).
 
@@ -32,6 +33,7 @@ type Lead = {
   tcpa: string; smsConsent: string;
   formSource: string; recipients: string[];
   pageUri: string; loanOfficer: string;
+  hutk: string; pageName: string; propertyType: string; cashPurpose: string;
 };
 
 /**
@@ -46,7 +48,7 @@ function loanOfficerSlug(explicitSlug: string, formSource: string): string {
 }
 
 
-async function submitToHubSpot(lead: Lead): Promise<void> {
+async function submitToHubSpot(lead: Lead, request: Request): Promise<void> {
   const detailLines = [
     lead.message || lead.notes,
     lead.state       ? `State: ${lead.state}`             : '',
@@ -67,8 +69,15 @@ async function submitToHubSpot(lead: Lead): Promise<void> {
       { name: 'email', value: lead.email },
       { name: 'firstname', value: firstName },
       { name: 'lastname', value: lastName },
-      { name: 'phone', value: lead.phone },
+      // Phone as `mobilephone` too (the form's field) and State/Region: see lib/hubspot-fields.ts
+      ...contactFields(lead.phone, lead.state),
       { name: 'message', value: detailLines },
+      // Structured answers to their own properties, only where they map onto the option list
+      ...nonEmpty([
+        { name: 'loan_purpose', value: loanPurpose(lead.formSource.replace(/^qualifier-/, ''), lead.purpose) },
+        { name: 'property_type', value: propertyType(lead.propertyType) },
+        { name: 'what_would_you_use_the_funds_for', value: fundsUse(lead.cashPurpose) },
+      ]),
       { name: 'sms_consent', value: lead.smsConsent ? 'true' : 'false' },
       { name: 'product_interest', value: lead.program || lead.purpose || 'Pre-Qualification' },
       // Bare slug, no prefix: the form is already named "Website 2.0 Lead Intake", so the
@@ -86,9 +95,9 @@ async function submitToHubSpot(lead: Lead): Promise<void> {
       // so the workflow can skip leads websiteleads@ already covers.
       { name: 'lead_notification_email', value: lead.recipients.find((r) => !CATCH_ALL_RECIPIENTS.has(r)) ?? '' },
     ],
-    context: {
-      pageUri: lead.pageUri || undefined,
-    },
+    // hutk links the visitor's HubSpot cookie (source attribution); ipAddress locates the
+    // lead by the visitor rather than Vercel's server. Their absence was HubSpot's two warnings.
+    context: hubspotContext(request, { hutk: lead.hutk, pageUri: lead.pageUri, pageName: lead.pageName }),
   };
 
   const res = await fetch(
@@ -243,6 +252,11 @@ export const POST: APIRoute = async ({ request }) => {
     const priceRange  = (data.get('price_range')  as string | null)?.trim() ?? '';
     const tcpa        = (data.get('tcpa_consent') as string | null)?.trim() ?? '';
     const smsConsent  = (data.get('sms_consent')  as string | null)?.trim() ?? '';
+    const hutk        = (data.get('hutk')         as string | null)?.trim() ?? '';
+    const pageUriIn   = (data.get('page_uri')     as string | null)?.trim() ?? '';
+    const pageName    = (data.get('page_name')    as string | null)?.trim() ?? '';
+    const propType    = (data.get('property_type') as string | null)?.trim() ?? '';
+    const cashPurpose = (data.get('cash_purpose') as string | null)?.trim() ?? '';
 
     if (!name || !email) {
       return new Response(
@@ -272,8 +286,9 @@ export const POST: APIRoute = async ({ request }) => {
       name, email, phone, state, program, message, notes, situation,
       incomeType, purpose, creditRange, priceRange, tcpa, smsConsent,
       formSource, recipients,
-      pageUri: request.headers.get('referer') ?? '',
+      pageUri: pageUriIn || (request.headers.get('referer') ?? ''),
       loanOfficer: loanOfficerSlug(loSlug, formSource),
+      hutk, pageName, propertyType: propType, cashPurpose,
     };
 
     // Dual delivery: HubSpot for the CRM record + corporate notification,
@@ -281,7 +296,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Success requires at least one channel to deliver.
     let hubspotOk = false;
     try {
-      await submitToHubSpot(lead);
+      await submitToHubSpot(lead, request);
       hubspotOk = true;
     } catch (hsErr) {
       console.error('HubSpot submission failed:', String(hsErr));
