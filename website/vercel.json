@@ -1264,13 +1264,23 @@
       "permanent": true
     },
     {
+      "source": "/reverse-mortgage/",
+      "destination": "/loans/reverse-mortgage/",
+      "permanent": true
+    },
+    {
+      "source": "/reverse-mortgage",
+      "destination": "/loans/reverse-mortgage/",
+      "permanent": true
+    },
+    {
       "source": "/reverse-mortgages/",
-      "destination": "/reverse-mortgage/",
+      "destination": "/loans/reverse-mortgage/",
       "permanent": true
     },
     {
       "source": "/reverse-mortgages",
-      "destination": "/reverse-mortgage/",
+      "destination": "/loans/reverse-mortgage/",
       "permanent": true
     },
     {
@@ -1315,12 +1325,12 @@
     },
     {
       "source": "/seniors/",
-      "destination": "/reverse-mortgage/",
+      "destination": "/loans/reverse-mortgage/",
       "permanent": true
     },
     {
       "source": "/seniors",
-      "destination": "/reverse-mortgage/",
+      "destination": "/loans/reverse-mortgage/",
       "permanent": true
     },
     {

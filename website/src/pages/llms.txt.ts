@@ -56,7 +56,7 @@ export const GET: APIRoute = () => {
   lines.push(`- [Down payment assistance](${abs("/down-payment-assistance/")}): programs that can cover the down payment, closing costs, or both`);
   lines.push(`- [Self-employed borrowers](${abs("/self-employed-mortgage/")}): bank statement and 1099 loans`);
   lines.push(`- [Real estate investors](${abs("/real-estate-investor-mortgage/")}): DSCR and investment property loans`);
-  lines.push(`- [Homeowners 62 and older](${abs("/reverse-mortgage/")}): reverse mortgages`);
+  lines.push(`- [Homeowners 62 and older](${abs("/loans/reverse-mortgage/")}): reverse mortgages`);
   lines.push(`- [Denied elsewhere](${abs("/denied-mortgage/")}): a second look after a denial`);
   lines.push("");
 
