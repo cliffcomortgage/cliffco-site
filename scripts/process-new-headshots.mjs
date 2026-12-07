@@ -14,9 +14,13 @@ const MAP = [
   { file: "Matthew Garland.jpg", slug: "matthew-garland" },
   { file: "Jessenya Delaney_Headshot.jpg", slug: "jessenya-delaney" },
   { file: "Roula_F_1080x1080.jpg", slug: "argyro-fillas" },
+  { file: "George_1080x1080.jpg", slug: "george-diamantakis" },
 ];
 
+// Optional: pass slugs to process only those, e.g. node scripts/process-new-headshots.mjs george-diamantakis
+const ONLY = process.argv.slice(2);
 for (const { file, slug } of MAP) {
+  if (ONLY.length && !ONLY.includes(slug)) continue;
   const src = join(SRC, file);
   // Older sources are removed once processed, so a missing file is skipped, not fatal.
   if (!existsSync(src)) { console.log("- skipped (source not in repo)", slug); continue; }
