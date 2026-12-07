@@ -55,6 +55,8 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { KEY_REQUIREMENTS_1099 } from "../../../data/key-requirements";
 
 const whoQualifies = [
   { title: "Independent contractors", body: "Consultants, IT contractors, tradespeople, and anyone paid for work via 1099-NEC or 1099-MISC, with no employer tax withholding." },
@@ -62,13 +64,6 @@ const whoQualifies = [
   { title: "Freelancers with high deductions", body: "Freelancers who legitimately reduce taxable income through business deductions and whose tax return significantly understates actual earnings." },
   { title: "Contractors transitioning from W-2", body: "Recently self-employed borrowers who moved from a W-2 position to contracting in the same field, with 12+ months of 1099 history to document income." },
   { title: "Physicians and medical professionals", body: "MDs, doctors, and other medical professionals who work on a contract or locum tenens basis and receive 1099 income rather than a traditional W-2 salary." },
-];
-const numbers = [
-  ["1099 history required", "12–24 months"],
-  ["Max LTV", "Tiered by loan amount and credit score, to 90% on a primary purchase"],
-  ["Min FICO", "660, with higher scores required at larger loan amounts"],
-  ["Loan amounts", "Up to $3.5M, with the ceiling set by LTV and credit score"],
-  ["Property types", "SFR, 2–4 unit, condo"],
 ];
 ---
 
@@ -84,8 +79,8 @@ const numbers = [
     lead={p.oneLiner}
     facts={[
       { label: "History required", value: "12–24 months of 1099s" },
-      { label: "Max LTV", value: "Up to 85%" },
-      { label: "Loan amounts", value: "$150K–$3M+" },
+      { label: "Max LTV", value: "Up to 90%" },
+      { label: "Loan amounts", value: "$100K–$3.5M" },
     ]}
   >
     {p.name}
@@ -98,19 +93,11 @@ const numbers = [
   <TermSheet>
     <FormCard slot="form" title="Have 1099s? Let's see what you qualify for." sub="Tell us about your contracting income and we'll run the numbers." formSource="loan-1099" />
 
-    <Chapter eyebrow="The numbers" title="What to expect.">
+    <KeyRequirements title="What to expect." caption="1099 mortgage key requirements" rows={KEY_REQUIREMENTS_1099}>
         <p class="mt-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">{p.directAnswer}</p>
         <p class="mt-4 text-[var(--color-text-muted)]">Final terms depend on FICO, LTV, documentation period, and property type.</p>
-        <dl class="mt-8 border-t border-[var(--color-ink)]">
-          {numbers.map(([k, v]) => (
-            <div class="grid sm:grid-cols-[minmax(0,11rem)_1fr] gap-x-6 gap-y-1 py-4 border-b border-black/15">
-              <dt class="font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)] pt-1">{k}</dt>
-              <dd class="text-[var(--color-text)]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="text-xs text-[var(--color-text-muted)] mt-4 leading-relaxed">The chart above is for illustrative purposes only. Proof of YTD supporting qualifying income required. This is not a commitment to lend or extend credit. Restrictions may apply. All loans are subject to credit and underwriting approval. Not all loan products are available in all states. Rates may not be available at time of application. Information and/or data are subject to change without notice.</p>
-      </Chapter>
+        <p slot="after" class="text-xs text-[var(--color-text-muted)] mt-4 leading-relaxed">The chart above is for illustrative purposes only. Proof of YTD supporting qualifying income required. This is not a commitment to lend or extend credit. Restrictions may apply. All loans are subject to credit and underwriting approval. Not all loan products are available in all states. Rates may not be available at time of application. Information and/or data are subject to change without notice.</p>
+      </KeyRequirements>
 
   <!-- WHO QUALIFIES -->
   <Chapter eyebrow="Who qualifies" title="Your 1099s tell the real story." wide>

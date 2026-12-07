@@ -1,0 +1,105 @@
+---
+/**
+ * "Key requirements" table for a loan program page: the program's hard figures
+ * (credit score, LTV/CLTV, loan amounts, reserves...) as a real <table>, so search
+ * and answer engines can quote them. Renders as its own numbered <Chapter> inside
+ * <TermSheet>.
+ *
+ * The rows live in data/key-requirements.ts. Every figure must come from a PDF in
+ * Guidelines/, with the file and page cited in a comment beside it there, so the
+ * citation stays in the source and never ships in the public HTML.
+ *
+ * Non-QM, DSCR and HELOC leverage is written as max LTV / CLTV, never "X% down":
+ * a down payment is a trigger term (see trigger-disclaimers.ts).
+ *
+ * A cell is a list of lines. A line is either a phrase (string, set in Outfit) or
+ * { fig, text }: `fig` is a real figure and is set in IBM Plex Mono, `text` is the
+ * condition that goes with it, in Outfit. Phrases never go in mono.
+ *
+ * Pass `columns` to compare programs side by side; each row then carries `cells`,
+ * one per column. Without `columns`, each row carries a single `value`.
+ *
+ * Slots: default = lead content above the table; "after" = small print below the note.
+ */
+import type { KeyLine, KeyRow } from "../../data/key-requirements";
+export type { KeyLine, KeyRow };
+
+interface Props {
+  rows: KeyRow[];
+  /** Screen-reader caption, e.g. "DSCR loan key requirements". */
+  caption: string;
+  columns?: string[];
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  id?: string;
+}
+
+const {
+  rows,
+  caption,
+  columns,
+  eyebrow = "Key requirements",
+  title,
+  intro,
+  id = "key-requirements",
+} = Astro.props;
+
+import Chapter from "./Chapter.astro";
+
+const multi = Array.isArray(columns) && columns.length > 0;
+const cellsOf = (r: KeyRow): KeyLine[][] => (multi ? r.cells ?? [] : [r.value ?? []]);
+---
+
+<Chapter eyebrow={eyebrow} title={title} intro={intro} id={id}>
+  <slot />
+  <div class={`kr ${multi ? "overflow-x-auto" : ""} ${Astro.slots.has("default") ? "mt-8" : ""}`}>
+    <table
+      class={`w-full border-collapse text-left ${multi ? "" : "border-t border-[var(--color-ink)]"}`}
+      style={multi ? `min-width: ${12 + columns!.length * 10}rem` : undefined}
+    >
+      <caption class="sr-only">{caption}</caption>
+      {multi && (
+        <thead>
+          <tr class="border-b-2 border-[var(--color-ink)]">
+            <td class="py-3 pr-4"></td>
+            {columns!.map((c) => (
+              <th scope="col" class="py-3 pr-4 align-bottom font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)]">{c}</th>
+            ))}
+          </tr>
+        </thead>
+      )}
+      <tbody>
+        {rows.map((r) => (
+          <tr class="border-b border-black/15 align-top">
+            <th scope="row" class={`py-4 pr-5 font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)] leading-snug ${multi ? "w-[9.5rem]" : "w-[38%] sm:w-[13rem]"}`}>{r.label}</th>
+            {cellsOf(r).map((cell) => (
+              <td class="py-4 pr-4 text-[var(--color-text)] leading-relaxed">
+                <div class="space-y-1.5">
+                  {cell.map((line) =>
+                    typeof line === "string" ? (
+                      <p class="m-0">{line}</p>
+                    ) : (
+                      <p class="m-0">
+                        <span class="kr-fig font-mono font-semibold text-[var(--color-ink)]">{line.fig}</span>
+                        {line.text && <span class="text-[var(--color-text-muted)]"> {line.text}</span>}
+                      </p>
+                    )
+                  )}
+                </div>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4 text-sm text-[var(--color-text-muted)] leading-relaxed">
+    These figures come from Cliffco's current program guidelines and can change without notice. Your loan officer will confirm what applies to you, and every approval depends on a full review of your file.
+  </p>
+  <slot name="after" />
+</Chapter>
+
+<style>
+  .kr-fig { font-variant-numeric: tabular-nums; }
+</style>

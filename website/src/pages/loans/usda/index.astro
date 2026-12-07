@@ -10,7 +10,7 @@ const p = product("usda")!;
 const faq = [
   { question: "What is a USDA loan?", answer: "A USDA Rural Development loan is a government-backed mortgage for eligible properties in rural and many suburban areas. The program offers 0% down payment, below-market rates, and reduced mortgage insurance costs. USDA loans are not just for farms: many suburban neighborhoods outside major cities qualify." },
   { question: "How do I know if a property is in an eligible area?", answer: "USDA publishes an online eligibility map at eligibility.sc.egov.usda.gov. Many areas outside major metros that feel suburban qualify, including parts of Long Island, New Jersey, upstate New York, and central Florida. Your Cliffco loan officer can check any address." },
-  { question: "Are there income limits for USDA loans?", answer: "Yes. USDA sets income limits based on household size and county median income, typically 115% of the area median income (AMI). Limits vary significantly by location. In high-cost areas, the limits are higher than in rural areas. Your Cliffco loan officer can confirm eligibility based on your household income and the specific property county." },
+  { question: "Are there income limits for USDA loans?", answer: "Yes. USDA sets an income limit for each county, based on household size. Limits vary significantly by location. In high-cost areas, the limits are higher than in rural areas. Your Cliffco loan officer can confirm eligibility based on your household income and the specific property county." },
   { question: "What is the USDA guarantee fee?", answer: "USDA loans include an upfront guarantee fee (1% of the loan amount, typically financed into the loan) and an annual fee of 0.35% of the outstanding balance. These are significantly lower than FHA mortgage insurance premiums, making USDA one of the most affordable low-down-payment programs available." },
   { question: "What credit score is required for a USDA loan?", answer: "USDA doesn't publish a minimum credit score, and neither do our guidelines. Every USDA loan runs through GUS, the program's automated underwriting system, and that decision drives the credit requirement. If GUS returns a Refer, the loan can still move forward as a manual underwrite, which requires full documentation and documented compensating factors." },
   { question: "Can I refinance with a USDA loan?", answer: "Yes. USDA offers a streamlined refinance program for existing USDA borrowers that can reduce the rate with minimal documentation, and a non-streamlined option for borrowers who want to roll in closing costs." },
@@ -34,15 +34,9 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { USDA_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 
-const glance = [
-  ["Down payment", "0%"],
-  ["Guarantee fee (upfront)", "1% (financeable)"],
-  ["Annual fee", "0.35% of outstanding balance"],
-  ["Income limit", "115% of area median income (varies by county)"],
-  ["Property eligibility", "USDA-designated rural and suburban areas"],
-  ["Min FICO (typical)", "640 for automated approval"],
-];
 ---
 
 <Layout title={`USDA Loans | Cliffco Mortgage Bankers`} description={p.directAnswer} schema={schema}>
@@ -57,7 +51,7 @@ const glance = [
     lead={p.oneLiner}
     facts={[
       { label: "Down payment", value: "0%" },
-      { label: "Income limit", value: "115% of area median" },
+      { label: "Income limit", value: "Set by USDA, by county" },
       { label: "Upfront guarantee fee", value: "1% (financeable)" },
     ]}
   >
@@ -71,17 +65,9 @@ const glance = [
   <TermSheet>
     <FormCard slot="form" title="Think a USDA loan might fit? Let's find out." sub="We'll check the property location and income limits for your area and tell you if you qualify." formSource="loan-usda" />
 
-    <Chapter eyebrow="USDA at a glance" title="Zero down. For the right address.">
+    <KeyRequirements title="Zero down. For the right address." caption="USDA loan key requirements" rows={USDA_KEY_REQUIREMENTS}>
         <p class="mt-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">{p.directAnswer}</p>
-        <dl class="mt-8 border-t border-[var(--color-ink)]">
-          {glance.map(([k, v]) => (
-            <div class="grid sm:grid-cols-[minmax(0,11rem)_1fr] gap-x-6 gap-y-1 py-4 border-b border-black/15">
-              <dt class="font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)] pt-1">{k}</dt>
-              <dd class="text-[var(--color-text)]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </Chapter>
+      </KeyRequirements>
 
   <!-- FAQ -->
   <Chapter eyebrow="FAQ" title="Is USDA right for your address?">

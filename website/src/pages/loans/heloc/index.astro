@@ -14,7 +14,7 @@ const faq = [
   { question: "How does the draw period work?", answer: "You have an interest-only draw period at the start, followed by a repayment period during which the balance is paid down and no new draws are allowed. Draw periods and overall terms vary by program, and your loan officer will confirm the exact structure before you commit." },
   { question: "How much do I have to draw at closing?", answer: "Most of the line. These programs require you to take a large initial draw when the loan closes, so you start paying interest on that amount right away. This isn't a line you open and leave sitting unused, so it's worth sizing it to what you actually plan to spend." },
   { question: "Can I draw again later?", answer: "Yes, after an initial waiting period following closing, and each additional draw has a minimum amount. Your loan officer will confirm both for your program." },
-  { question: "How much can I borrow?", answer: "Lines start at $50,000. Your maximum depends on your equity, your credit profile, and the combined loan-to-value of your first mortgage plus the new line. There are also limits on the combined balance of all liens against the property." },
+  { question: "How much can I borrow?", answer: "Lines start at $20,000. Your maximum depends on your equity, your credit profile, and the combined loan-to-value of your first mortgage plus the new line. There are also limits on the combined balance of all liens against the property." },
   { question: "What can I use the funds for?", answer: "Home renovations, consolidating higher-interest debt, education costs, and major purchases are all common. Because the line is secured by your home, it generally costs less than credit cards or personal loans, and your home is the collateral." },
   { question: "Are there prepayment penalties?", answer: "No. There is no prepayment penalty on our HELOC, so you can pay the balance down or off on your own schedule." },
   { question: "What does the property have to look like?", answer: "The home needs to be in average or better condition, confirmed with a property condition report. We also verify your income and employment before closing." },
@@ -38,17 +38,11 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
-
-const glance = [
-  ["Line amounts", "From $50,000"],
-  ["Rate structure", "Variable, tied to WSJ Prime"],
-  ["Lien position", "Second lien, or first lien if you prefer"],
-  ["Structure", "Interest-only draw period, then repayment"],
-  ["Initial draw", "A large draw is required at closing"],
-  ["Occupancy", "Primary home, second home, or investment property"],
-  ["Prepayment penalty", "None"],
-  ["Reserves", "Not required"],
-];
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { HELOC_COLUMNS, HELOC_KEY_REQUIREMENTS } from "../../../data/key-requirements";
+// Lead paragraph above the table: two lines (Cliffco 4 HELOC, first or second lien; Cliffco 7
+// Equity Advantage, standalone second). No prepayment penalty on either: Cliffco 4 - HELOC
+// Guides and Matrix (1).pdf p13 §4.3; Cliffco 7 Heloc Guidelines (2).pdf p11 §2.6.
 ---
 
 <Layout title={`HELOC | Home Equity Line of Credit | Cliffco Mortgage Bankers`} description={p.directAnswer} schema={schema}>
@@ -62,7 +56,7 @@ const glance = [
     eyebrow={p.category}
     lead={p.oneLiner}
     facts={[
-      { label: "Line amounts", value: "From $50,000" },
+      { label: "Line amounts", value: "From $20,000" },
       { label: "Rate", value: "Variable, WSJ Prime" },
       { label: "Prepayment penalty", value: "None" },
     ]}
@@ -78,17 +72,10 @@ const glance = [
   <TermSheet>
     <FormCard slot="form" title="See what your equity could do." sub="Tell us your home's approximate value and your current mortgage balance and we'll show you what a line could look like." formSource="loan-heloc" />
 
-    <Chapter eyebrow="HELOC at a glance" title="Your equity, without touching your first mortgage.">
+    <KeyRequirements title="Your equity, without touching your first mortgage." caption="HELOC key requirements, by program" columns={HELOC_COLUMNS} rows={HELOC_KEY_REQUIREMENTS}>
         <p class="mt-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">{p.directAnswer}</p>
-        <dl class="mt-8 border-t border-[var(--color-ink)]">
-          {glance.map(([k, v]) => (
-            <div class="grid sm:grid-cols-[minmax(0,11rem)_1fr] gap-x-6 gap-y-1 py-4 border-b border-black/15">
-              <dt class="font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)] pt-1">{k}</dt>
-              <dd class="text-[var(--color-text)]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </Chapter>
+        <p class="mt-4 text-[var(--color-text-muted)]">We offer two home equity lines. One can sit in first or second position; the other is a second lien that reaches a higher combined loan-to-value (CLTV). Each column below is one of them. There's no prepayment penalty on either.</p>
+      </KeyRequirements>
 
   <!-- FAQ -->
   <Chapter eyebrow="FAQ" title="Common HELOC questions.">

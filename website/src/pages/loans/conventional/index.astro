@@ -36,16 +36,10 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { CONVENTIONAL_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 import LoanCompare from "../../../components/asym/LoanCompare.astro";
 
-const glance = [
-  ["Min down payment", "3% (first-time buyers), 5% (non-first-time homebuyers)"],
-  ["Min FICO", "No fixed minimum; set by the automated underwriting decision"],
-  ["2026 conforming limit", "$832,750 (standard); up to $1,249,125 (high-cost)"],
-  ["PMI required", "Under 20% down; removable at 80% LTV under certain circumstances*"],
-  ["Terms", "10, 15, 20, 25, and 30-year fixed; 5, 7, and 10-year ARMs"],
-  ["Property types", "Primary, second home, investment (1–4 units)"],
-];
 
 const whoFor = [
   { title: "First-time buyers", body: "Put as little as 3% down. Programs like HomeReady and Home Possible lower the mortgage insurance cost for buyers within the income limits, and down payment assistance can help cover the rest." },
@@ -83,24 +77,16 @@ const whoFor = [
   <TermSheet>
     <FormCard slot="form" title="Want to compare your conventional loan options?" sub="Tell us your situation and we'll show you which programs apply and what each costs." formSource="loan-conventional" />
 
-    <Chapter eyebrow="Conventional at a glance" title="Flexible terms. PMI you can shed.">
+    <KeyRequirements title="Flexible terms. PMI you can shed." caption="Conventional loan key requirements" rows={CONVENTIONAL_KEY_REQUIREMENTS}>
         <p class="mt-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">{p.directAnswer}</p>
-        <dl class="mt-8 border-t border-[var(--color-ink)]">
-          {glance.map(([k, v]) => (
-            <div class="grid sm:grid-cols-[minmax(0,11rem)_1fr] gap-x-6 gap-y-1 py-4 border-b border-black/15">
-              <dt class="font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)] pt-1">{k}</dt>
-              <dd class="text-[var(--color-text)]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="mt-4 text-sm text-[var(--color-text-muted)] leading-relaxed">
+        <p slot="after" class="mt-4 text-sm text-[var(--color-text-muted)] leading-relaxed">
           * Cancellation is governed by the federal Homeowners Protection Act, not by Cliffco.
           Alongside reaching 80% loan-to-value it requires a single-family primary residence or
           second home, an acceptable payment history, and a current property value no less than
           the original value. The Act also cancels PMI automatically at 78% loan-to-value on the
           original amortisation schedule.
         </p>
-      </Chapter>
+      </KeyRequirements>
 
   <!-- WHO IT'S FOR -->
   <Chapter eyebrow="Who it's for" title="Built for most buyers." wide>

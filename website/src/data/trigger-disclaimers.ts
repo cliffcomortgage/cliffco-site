@@ -93,7 +93,6 @@ export const TRIGGER_ROUTES: Record<string, readonly TriggerScenario[]> = {
   "/loans/conventional-government/": ["VA_0", "USDA_0", "FHA_3_5", "FHA_10", "CONV_10", "CONV_20"],
   "/loans/conventional/": ["FHA_10", "CONV_3", "CONV_5", "CONV_10", "CONV_20"],
   "/loans/fha/": ["FHA_3_5", "FHA_10", "CONV_10", "CONV_20"],
-  "/loans/non-qm-self-employed/": ["FHA_10", "CONV_10"],
   "/loans/renovation/": ["VA_0", "FHA_3_5"],
   "/loans/usda/": ["USDA_0"],
   "/loans/va/": ["VA_0", "CONV_5", "CONV_10"],

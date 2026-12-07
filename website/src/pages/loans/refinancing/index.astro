@@ -26,7 +26,7 @@ const faq = [
   },
   {
     question: "What's the maximum LTV for a cash-out refinance?",
-    answer: "Conventional (Fannie/Freddie): up to 80% LTV on primary residences. FHA: up to 80% LTV. VA: up to 90% LTV for eligible veterans. Non-QM: typically 75–80% LTV, with some programs reaching 85% for strong borrower profiles. Investment properties generally max out at 75% LTV.",
+    answer: "Conventional (Fannie/Freddie): up to 80% LTV on a 1-unit primary residence. FHA: up to 80% LTV. VA: up to 100% LTV for eligible veterans with a 600+ credit score on a conforming loan amount, or 90% from 580. Non-QM: up to 80% LTV on a primary residence. Investment properties: up to 75% LTV on a conventional loan (70% on 2–4 units), and up to 80% on a DSCR loan with 720+ credit and a DSCR of 1.00 or higher.",
   },
   {
     question: "Can I refinance a reverse mortgage?",
@@ -52,10 +52,12 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { REFINANCE_COLUMNS, REFINANCE_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 
 const refiTypes = [
   { name: "Rate-and-term refinance", body: "Lower your interest rate, shorten or extend your loan term, or switch from an adjustable-rate to a fixed-rate mortgage. The most common refinance type; available on conventional, FHA, VA, and Non-QM loans." },
-  { name: "Cash-out refinance", body: "Replace your existing mortgage with a larger one and receive the difference in cash. Common uses: home improvements, debt consolidation, down payment on an investment property, or funding a business. Available on conventional (up to 80% LTV), VA (up to 90%), and Non-QM programs (up to 75–80%)." },
+  { name: "Cash-out refinance", body: "Replace your existing mortgage with a larger one and receive the difference in cash. Common uses: home improvements, debt consolidation, down payment on an investment property, or funding a business. Available on conventional (up to 80% LTV), VA (up to 100% with a 600+ credit score), and Non-QM programs (up to 75–80%)." },
   { name: "CEMA refinance (New York)", body: "A Consolidation, Extension, and Modification Agreement saves New York borrowers mortgage recording tax (up to 1.8% in NYC, 1% elsewhere) by modifying the existing mortgage rather than recording a new one. Cliffco originates CEMAs statewide and is one of a shrinking number of lenders that still does them efficiently." },
   { name: "Non-QM refinance", body: "For self-employed borrowers, 1099 contractors, and anyone who can't document income conventionally. Cliffco refinances using bank statements, P&L, 1099s, or asset depletion, on both rate-and-term and cash-out transactions." },
   { name: "HECM-to-HECM reverse mortgage refinance", body: "Existing reverse mortgage holders can refinance into a new HECM to access a higher line of credit (if home values have risen), add a younger spouse to the loan, or secure better terms. Cliffco's reverse mortgage team handles HECM-to-HECM refinances in all states where we're licensed." },
@@ -125,6 +127,15 @@ const breakEven = [
       ))}
     </ol>
   </Chapter>
+
+  <!-- KEY REQUIREMENTS -->
+  <KeyRequirements
+    title="How far each refinance can go."
+    intro="The maximum loan-to-value (LTV) for each program, in the best case, and what it takes to get there."
+    caption="Refinance maximum loan-to-value by program"
+    columns={REFINANCE_COLUMNS}
+    rows={REFINANCE_KEY_REQUIREMENTS}
+  />
 
   <!-- HELOC SPOTLIGHT (black band) -->
   <Chapter dark eyebrow="Also from Cliffco" title="HELOC: Use your equity, keep your rate.">

@@ -55,21 +55,14 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { FOREIGN_NATIONAL_COLUMNS, FOREIGN_NATIONAL_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 
 const whoQualifies = [
   { title: "International investors", body: "Foreign buyers purchasing US real estate as an investment or rental property. No US income, US credit history, or US residency required." },
   { title: "Vacation home buyers", body: "Non-resident buyers purchasing a second home in the US. Common in South Florida, New York, and Arizona, all markets where Cliffco is active." },
   { title: "Buyers from countries without credit bureaus", body: "No U.S. credit score is required. We can use credit from your home country instead: three open accounts with a two-year history and no late payments, a clean 12-month housing history, and reference letters from your bank where a formal credit report does not exist." },
   { title: "Self-employed foreign nationals", body: "Business owners outside the US can qualify using foreign tax documents, business bank statements, or income letters from their home country, with no US business registration required." },
-];
-const numbers = [
-  ["Min down payment", "Investment: 25% to $1.5M, 30% to $2M, 35% to $2.5M. Second home: 35%. Cash-out refinance: from 30%"],
-  ["US credit required", "No"],
-  ["US tax returns required", "No"],
-  ["Reserves required", "6 months PITIA on an investment property; 12 months on a second home"],
-  ["Loan amounts", "$150K to $2.5M on an investment property; $150K to $1M on a second home"],
-  ["Qualifying basis", "Investment: the property's rental income, measured as DSCR; under 1.00 is eligible at a lower LTV. Second home: documented foreign income, DTI to 45% - a second home doesn't use rental income"],
-  ["Occupancy", "Investment, second home"],
 ];
 ---
 
@@ -99,19 +92,11 @@ const numbers = [
   <TermSheet>
     <FormCard slot="form" title="Questions about buying U.S. property as a foreign national?" sub="Tell us about your visa status and target property and we'll show you which programs apply." formSource="loan-foreign-national" />
 
-    <Chapter eyebrow="The numbers" title="What to expect.">
+    <KeyRequirements title="What to expect." caption="Foreign national mortgage key requirements, by program" columns={FOREIGN_NATIONAL_COLUMNS} rows={FOREIGN_NATIONAL_KEY_REQUIREMENTS}>
         <p class="mt-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">{p.directAnswer}</p>
-        <p class="mt-4 text-[var(--color-text-muted)]">Final terms depend on country of origin, documentation, LTV, and property type.</p>
-        <dl class="mt-8 border-t border-[var(--color-ink)]">
-          {numbers.map(([k, v]) => (
-            <div class="grid sm:grid-cols-[minmax(0,11rem)_1fr] gap-x-6 gap-y-1 py-4 border-b border-black/15">
-              <dt class="font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)] pt-1">{k}</dt>
-              <dd class="text-[var(--color-text)]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="text-xs text-[var(--color-text-muted)] mt-4 leading-relaxed">The chart above is for illustrative purposes only. This is not a commitment to lend or extend credit. Restrictions may apply. All loans are subject to credit and underwriting approval. Not all loan products are available in all states. Rates may not be available at time of application. Information and/or data are subject to change without notice.</p>
-      </Chapter>
+        <p class="mt-4 text-[var(--color-text-muted)]">Final terms depend on country of origin, documentation, LTV, and property type. Two investor programs sit behind our foreign national loans and their figures differ, so each column below is one program.</p>
+        <p slot="after" class="text-xs text-[var(--color-text-muted)] mt-4 leading-relaxed">The chart above is for illustrative purposes only. This is not a commitment to lend or extend credit. Restrictions may apply. All loans are subject to credit and underwriting approval. Not all loan products are available in all states. Rates may not be available at time of application. Information and/or data are subject to change without notice.</p>
+      </KeyRequirements>
 
   <!-- WHO QUALIFIES -->
   <Chapter eyebrow="Who qualifies" title="You don't have to live here to own here." wide>
