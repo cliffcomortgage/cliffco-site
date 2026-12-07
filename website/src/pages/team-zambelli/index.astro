@@ -150,9 +150,12 @@ const specialties = [
   <TeamBlock dark eyebrow="Ready when you are" title="Your first home is closer than you think." intro="No pressure, no credit pull. A conversation with Team Zambelli starts with where you are today and what it takes to get you there.">
     <div class="grid lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-5">
-        <img src="/images/team%20logos/Team_Zambelli_Text_White.png" alt="Team Zambelli" class="select-none w-auto" style="max-height: 99px;" loading="lazy" />
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={lisa.links?.applyNow ?? "/get-started/"} target="_blank" rel="noopener" class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85">Start the Conversation</a>
+        <!-- The logo takes the width of the button below it (w-0 + min-w-full keeps the image out of the sizing). -->
+        <div class="w-fit">
+          <img src="/images/team%20logos/Team_Zambelli_Text_White.png" alt="Team Zambelli" class="block w-0 min-w-full h-auto select-none" loading="lazy" />
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={lisa.links?.applyNow ?? "/get-started/"} target="_blank" rel="noopener" class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85">Start the Conversation</a>
+          </div>
         </div>
         <div class="mt-6 flex flex-col gap-1.5 text-sm">
           {lisa.links?.email && <a href={`mailto:${lisa.links.email}`} class="!text-white/70 no-underline hover:!text-white">{lisa.links.email}</a>}

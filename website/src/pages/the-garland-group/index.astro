@@ -199,9 +199,12 @@ const calculators = [
   <TeamBlock dark eyebrow="Ready when you are" title="Let's map out your next move." intro="No credit pull. No commitment. Tell the team where you are today, and they'll show you what it takes to get where you want to be.">
     <div class="grid lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-5">
-        <img src={LOGO} alt="The Garland Group" class="select-none w-auto" style="max-height: 70px;" loading="lazy" />
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={matthew.links?.applyNow ?? "/get-started/"} target="_blank" rel="noopener" class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85">Start Your Application</a>
+        <!-- The logo takes the width of the button below it (w-0 + min-w-full keeps the image out of the sizing). -->
+        <div class="w-fit">
+          <img src={LOGO} alt="The Garland Group" class="block w-0 min-w-full h-auto select-none" loading="lazy" />
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={matthew.links?.applyNow ?? "/get-started/"} target="_blank" rel="noopener" class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85">Start Your Application</a>
+          </div>
         </div>
         <div class="mt-6 flex flex-col gap-1.5 text-sm">
           {matthew.links?.email && <a href={`mailto:${matthew.links.email}`} class="!text-white/70 no-underline hover:!text-white">{matthew.links.email}</a>}
