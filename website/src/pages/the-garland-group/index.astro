@@ -25,7 +25,7 @@ import FormCard from "../../components/asym/FormCard.astro";
 const teamSlugs = ["matthew-garland", "jessenya-delaney"];
 const teamMembers = teamSlugs.map((s) => LOAN_OFFICERS.find((lo) => lo.slug === s)!).filter(Boolean);
 const matthew = loanOfficer("matthew-garland")!;
-const LOGO = "/images/team%20logos/The_Garland_Group_White.png";
+const LOGO = "/images/team%20logos/The_Garland_Group_Text_White.png";
 // The team's call buttons use Matthew's direct line, not the main office number plus extension.
 const teamPhone = matthew.links?.directLine ?? matthew.links?.directPhone;
 
@@ -103,7 +103,7 @@ const calculators = [
 
   <TeamPoster
     eyebrow="Cliffco Mortgage Bankers · Uniondale, New York"
-    logo={{ src: LOGO, alt: "The Garland Group", maxHeight: "150px" }}
+    logo={{ src: LOGO, alt: "The Garland Group", maxHeight: "84px" }}
     members={teamMembers}
     teamTitle="Meet The Garland Group."
     teamIntro="A division manager with more than two decades in the business, and a licensed assistant who keeps every client in the loop. Two people, one standard: you always know where things stand."
@@ -199,7 +199,7 @@ const calculators = [
   <TeamBlock dark eyebrow="Ready when you are" title="Let's map out your next move." intro="No credit pull. No commitment. Tell the team where you are today, and they'll show you what it takes to get where you want to be.">
     <div class="grid lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-5">
-        <img src={LOGO} alt="The Garland Group" class="select-none w-auto" style="max-height: 128px;" loading="lazy" />
+        <img src={LOGO} alt="The Garland Group" class="select-none w-auto" style="max-height: 70px;" loading="lazy" />
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={matthew.links?.applyNow ?? "/get-started/"} target="_blank" rel="noopener" class="btn btn-primary !bg-white !text-[var(--color-ink)] hover:!bg-white/85">Start Your Application</a>
         </div>
