@@ -7,24 +7,33 @@ import { mortgageLoanSchema, faqPageSchema, articleSchema } from "../../../lib/s
 
 const p = product("reverse-mortgage")!;
 
+// The only reverse mortgage page. /reverse-mortgage/ was merged in here and 301s to it (2026-12-07).
 const faq = [
   { question: "What is a reverse mortgage?", answer: "A reverse mortgage is a federally-insured home loan available to homeowners 62 and older that converts a portion of home equity into cash, a line of credit, or monthly income, with no required monthly mortgage payment as long as the home remains the primary residence and property taxes, homeowners insurance, and any HOA dues are kept current." },
   { question: "Who qualifies for a HECM reverse mortgage in 2026?", answer: "Eligibility requires at least one borrower age 62 or older, ownership of the home as a primary residence (with sufficient equity), the financial means to keep up with property charges (taxes, insurance, HOA), and completion of HUD-approved reverse mortgage counseling before signing the application." },
+  { question: "Can I get a reverse mortgage if I still have a regular mortgage?", answer: "Yes, as long as your home has sufficient equity. The reverse mortgage proceeds pay off the existing mortgage first. Any remaining equity is yours to access as needed. This is one of the most common ways borrowers use reverse mortgages." },
   { question: "Can the bank take my home with a reverse mortgage?", answer: "No. The borrower retains the title to the home for the life of the loan. As long as loan obligations are met (occupancy, taxes, insurance, maintenance), the borrower cannot be forced out. The HECM is a non-recourse loan: when the loan ends (typically when the home is sold or the borrower no longer occupies it), neither the borrower nor heirs are responsible for more than the home's appraised value, with FHA insurance covering any shortfall." },
+  { question: "What does a reverse mortgage cost?", answer: "Costs include an origination fee, standard closing costs, an upfront FHA mortgage insurance premium, and an ongoing annual premium. Most costs can be rolled into the loan so no out-of-pocket payment is required at closing." },
   { question: "Is there a limit on how much my home can be worth?", answer: "FHA sets a maximum claim amount for HECM loans each year, so above a certain home value the HECM calculation stops counting the extra value. If your home is worth more than that, a proprietary (jumbo) reverse mortgage may let you access more of your equity. Your loan officer can tell you the current figure and run both options." },
   { question: "Is HUD counseling required, and how long does it take?", answer: "Yes. Every HECM applicant must complete an independent counseling session with a HUD-approved housing counseling agency before signing the loan application. Sessions typically take 60-90 minutes and can be done by phone or in person. Counseling fees are typically $125-$200 and may be financed into the loan." },
   { question: "What happens to my heirs?", answer: "When the loan becomes due (typically at the borrower's passing or permanent move-out), heirs have several options: pay off the balance and keep the home, sell the home and keep any equity above the loan balance, or sign the home over to the lender via deed-in-lieu. Because HECM is non-recourse, heirs never owe more than the home's value." },
 ];
 
+const familyFaq = [
+  { question: "Is a reverse mortgage a scam?", answer: "No. HECM reverse mortgages are insured by the Federal Housing Administration and regulated by HUD. They have been available since 1988 and helped millions of seniors access home equity while remaining in their homes. The required HUD counseling is specifically designed to prevent unsuitable use." },
+  { question: "What if my parents need care and have to move to a facility?", answer: "If both borrowers permanently move to a care facility for 12 consecutive months or longer, the loan becomes due. This is one of the most important planning considerations. Your Cliffco loan officer can walk through the specific scenarios for your family's situation." },
+  { question: "Will the loan amount ever exceed the value of the home?", answer: "HECM loans are non-recourse, meaning the lender can never collect more than the home is worth at the time of sale. FHA insurance covers any shortfall. Your family will never owe more than the home's appraised value." },
+];
+
 const schema = [
   mortgageLoanSchema(p),
-  faqPageSchema(faq),
+  faqPageSchema([...faq, ...familyFaq]),
   articleSchema({
     headline: p.name,
     description: p.directAnswer,
     url: `/loans/${p.slug}/`,
     datePublished: "2026-04-15",
-    dateModified: "2026-07-15",
+    dateModified: "2026-12-07",
   }),
 ];
 import TermSheetHero from "../../../components/asym/TermSheetHero.astro";
@@ -34,14 +43,35 @@ import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
 
+const goodCandidate = [
+  "Are 62 years of age or older",
+  "Own your home outright or have significant equity",
+  "Live in the home as your primary residence",
+  "Can continue to pay property taxes, insurance, and maintenance",
+  "Want to eliminate or reduce monthly mortgage payments",
+  "Want access to home equity without selling",
+];
+
 const payouts = [
   { name: "Lump sum", body: "A single one-time disbursement at closing. Often used to pay off an existing mortgage or make a major purchase." },
   { name: "Line of credit (with growth feature)", body: "Draw as needed. The unused portion of the line grows over time at the same rate the loan would accrue, a unique HECM feature financial planners often pair with retirement strategies." },
   { name: "Tenure or term payments", body: "Monthly disbursements for life (tenure) or for a fixed period (term). Useful for supplementing fixed income." },
 ];
+
+const myths = [
+  { myth: "The bank will own my home.", fact: "False. You remain the legal owner of your home throughout the life of the loan. The lender holds a lien, just as with a traditional mortgage." },
+  { myth: "My heirs will be stuck with the debt.", fact: "False. HECM loans are non-recourse. Heirs are never personally liable for more than the home's appraised value. FHA insurance covers any shortfall." },
+  { myth: "I'll be forced out if the balance exceeds the home value.", fact: "False. You can remain in your home as long as it is your primary residence and you meet maintenance and tax obligations, regardless of the loan balance." },
+  { myth: "Reverse mortgages are only for people in financial trouble.", fact: "False. Many financially secure retirees use reverse mortgages strategically as part of retirement income planning to preserve investment portfolios." },
+  { myth: "My children will object.", fact: "Once adult children understand how non-recourse protection works, most concerns are resolved. We have a full family FAQ below." },
+];
 ---
 
-<Layout title={`${p.name} (HECM) | Cliffco`} description={p.directAnswer} schema={schema}>
+<Layout
+  title="Reverse Mortgage for Homeowners 62+ | HECM Loans | Cliffco"
+  description="A reverse mortgage (HECM) lets homeowners 62+ turn home equity into cash, a credit line, or monthly income, with no required monthly mortgage payment."
+  schema={schema}
+>
   <Breadcrumbs trail={[
     { name: "Home", href: "/" },
     { name: "Loans", href: "/loans/" },
@@ -62,6 +92,7 @@ const payouts = [
       <a href="#contact" class="btn btn-primary">Schedule a family consultation</a>
       <a href={`tel:${COMPANY.tollFreeE164}`} class="btn btn-secondary">{COMPANY.tollFree}</a>
     </Fragment>
+    <Fragment slot="note">No pressure. No commitment. Just honest information about your options.</Fragment>
   </TermSheetHero>
 
   <TermSheet>
@@ -81,8 +112,32 @@ const payouts = [
         </div>
       </Chapter>
 
+  <!-- HOW IT WORKS -->
+  <Chapter eyebrow="How it works" title="It's simpler than you think.">
+    <div class="space-y-5 text-[var(--color-text)]" style="font-size: 1.0625rem; line-height: 1.7;">
+      <p>A reverse mortgage lets you access the equity in your home without selling it and without making monthly mortgage payments. The loan balance grows over time as interest accrues. You remain the homeowner. The loan becomes due when you permanently leave the home, sell, or pass away.</p>
+      <p>Many borrowers use the proceeds to pay off an existing mortgage, cover living expenses, fund home improvements, or supplement retirement income.</p>
+    </div>
+  </Chapter>
+
+  <!-- IS IT RIGHT FOR YOU -->
+  <Chapter eyebrow="Eligibility" title="Is a reverse mortgage right for you?">
+    <p class="text-[var(--color-text-muted)] leading-relaxed" style="font-size: 1.0625rem;">
+      A reverse mortgage is not for everyone. It is for homeowners who want to stay in their home and access the equity they've built, without making monthly mortgage payments.
+    </p>
+    <p class="mt-8 font-semibold text-[var(--color-ink)]">You may be a good candidate if you:</p>
+    <ul class="mt-4 list-none m-0 p-0 border-t border-[var(--color-ink)]">
+      {goodCandidate.map((item) => (
+        <li class="flex gap-4 items-start py-4 border-b border-black/15" style="font-size: 1.0625rem;">
+          <span class="font-mono text-sm text-[var(--color-ink)] pt-0.5" aria-hidden="true">✓</span>
+          <span class="text-[var(--color-text)]">{item}</span>
+        </li>
+      ))}
+    </ul>
+  </Chapter>
+
   <!-- PAYOUT OPTIONS -->
-  <Chapter eyebrow="Three ways to receive your money" title="Pick the structure that fits your plan.">
+  <Chapter eyebrow="Three ways to receive your money" title="Pick the structure that fits your plan." intro="You can receive the funds in one of these ways, or as a combination.">
     <ol class="list-none m-0 p-0 border-t border-[var(--color-ink)]">
       {payouts.map((o, i) => (
         <li class="grid grid-cols-[3rem_1fr] gap-4 py-7 border-b border-black/15">
@@ -98,14 +153,42 @@ const payouts = [
 
   <!-- COUNSELING (black band) -->
   <Chapter dark eyebrow="Counseling is required (typically low-cost or covered entirely)" title="Independent HUD-approved counseling, before any application.">
-    <p class="text-white/85 leading-relaxed" style="font-size: 1.125rem;">
-      Federal law requires every HECM borrower to complete a counseling session with an
-      independent <a href="https://www.hudexchange.info/programs/housing-counseling/" rel="noopener" class="!text-white underline">HUD-approved housing counseling agency</a>
-      before signing a reverse mortgage application. Sessions take roughly 60-90 minutes, are
-      available by phone or in person, and cost $125-$200 (often financeable into the loan).
-      Cliffco can recommend approved agencies, but the counselor must be independent of the
-      lender. That's the law, and we like it that way.
-    </p>
+    <div class="space-y-4 text-white/85 leading-relaxed" style="font-size: 1.125rem;">
+      <p>
+        Federal law requires every HECM borrower to complete a counseling session with an
+        independent <a href="https://www.hudexchange.info/programs/housing-counseling/" rel="noopener" class="!text-white underline">HUD-approved housing counseling agency</a>
+        before signing a reverse mortgage application. Sessions take roughly 60-90 minutes, are
+        available by phone or in person, and cost $125-$200 (often financeable into the loan).
+        Cliffco can recommend approved agencies, but the counselor must be independent of the
+        lender. That's the law, and we like it that way.
+      </p>
+      <p>
+        The counselor is not affiliated with Cliffco, any lender, or any real estate company.
+        Their only job is to make sure you fully understand the program. The session covers how
+        the loan works, what it costs, what your obligations are, and what alternatives exist.
+      </p>
+      <p>
+        Think of it as a consumer protection, not a hurdle: an independent second opinion. Most
+        borrowers find it valuable.
+      </p>
+    </div>
+  </Chapter>
+
+  <!-- WHAT PEOPLE GET WRONG -->
+  <Chapter eyebrow="Setting the record straight" title="What people get wrong about reverse mortgages.">
+    <ol class="list-none m-0 p-0 border-t border-[var(--color-ink)]">
+      {myths.map((item) => (
+        <li class="py-6 border-b border-black/15">
+          <p class="text-sm font-semibold text-[var(--color-text-muted)] line-through">"{item.myth}"</p>
+          <p class="mt-2 text-[var(--color-text)]" style="font-size: 1.0625rem;">{item.fact}</p>
+        </li>
+      ))}
+    </ol>
+  </Chapter>
+
+  <!-- FAMILY FAQ -->
+  <Chapter eyebrow="For your family" title="Questions your children may ask." intro="Adult children often have the most concerns about reverse mortgages. These are the questions we hear most often, and the honest answers.">
+    <FaqList items={familyFaq} />
   </Chapter>
 
   <!-- FAQ -->
