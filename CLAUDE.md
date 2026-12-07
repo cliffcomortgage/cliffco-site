@@ -47,9 +47,12 @@ Critical facts that must show up in the right places:
    Florida, Minnesota, Texas &amp; Wisconsin" in six places (two on each page). When his
    licences change, update `loan-officers.ts` and `grep -rn "Licensed in" microsites/cliffcomn/src`.
 3. **6 physical branches** (as of 2026-07-15): Uniondale NY (HQ), Bay Shore NY, Branchburg NJ, Ft. Lauderdale FL, Buckeye AZ, Excelsior MN. The Jamaica NY, Wantagh NY, and Orlando FL branches closed in July 2026 — do not reference them as current offices.
+   Every branch page lives at `/locations/{state}/{city}/` (e.g. `/locations/minnesota/excelsior/`). Five
+   of them sat at the root (`/uniondale/`, `/bay-shore-ny/`, ...) until 2026-12-07; those 301 to the new
+   addresses. Google Business Profile website links should point at the new URLs directly.
 4. **80+ active LOs.** Each gets a bio page at `/loan-officers/{name-nmlsid}/` with Person schema + sameAs to NMLS Consumer Access. Roster: `compliance/loan-officers.md`. An LO page lists **only the states that LO is licensed in** and carries **no state-disclosure block of its own**, because the footer already prints every company licence sentence (decided 2026-10-16, after per-LO blocks were added without sign-off and then removed).
 5. **Bilingual LO clusters** (basis for the Spanish-language site): Buckeye AZ, Branchburg, Uniondale. Detail in `compliance/loan-officers.md` (the Orlando cluster dissolved when that branch closed, July 2026).
-6. **Arizona has three licence layers, all of which must show.** Company: `Arizona Mortgage Banker License License/Registration #: BK-1045708` (footer + `/licensing/`, from `state-licenses.ts`). Buckeye branch: `Arizona Mortgage Banker Branch License License/Registration #: BK-BR-1045709`, at the bottom of `/buckeye-az/`. And each AZ-licensed originator shows their own `LO-` number, held in `stateLicenses` on their `loan-officers.ts` record and rendered on their bio. **Timothy Alan King II (NMLS #1458438, AZ #LO-0950923) has no Cliffco LO record and no bio page** - he appears only in the Arizona licensing block on the Buckeye page, with the note that he does not originate for Cliffco, Inc. (A past number discrepancy traced to Julian Giaquinto's disclosure; he was offboarded July 2026, resolving it.)
+6. **Arizona has three licence layers, all of which must show.** Company: `Arizona Mortgage Banker License License/Registration #: BK-1045708` (footer + `/licensing/`, from `state-licenses.ts`). Buckeye branch: `Arizona Mortgage Banker Branch License License/Registration #: BK-BR-1045709`, at the bottom of `/locations/arizona/buckeye/`. And each AZ-licensed originator shows their own `LO-` number, held in `stateLicenses` on their `loan-officers.ts` record and rendered on their bio. **Timothy Alan King II (NMLS #1458438, AZ #LO-0950923) has no Cliffco LO record and no bio page** - he appears only in the Arizona licensing block on the Buckeye page, with the note that he does not originate for Cliffco, Inc. (A past number discrepancy traced to Julian Giaquinto's disclosure; he was offboarded July 2026, resolving it.)
 
 ## Product facts — Guidelines/ is the source, investor matrices included
 
@@ -115,6 +118,24 @@ disclosure; and a figure only counts when its **percentage and loan type both** 
 scenario, so the VA page quoting funding-fee tiers at "5% or 10% down" does not pull in a
 Conventional example. Where no loan type sits beside the figure, every scenario at that
 percentage is attached — one disclosure too many is safe, one too few is not.
+
+## Dates on pages — real ones only
+
+Every `datePublished` / `dateModified` in the JSON-LD, every date on a blog card and every sitemap
+`<lastmod>` must be a real date. Until 2026-12-07 the 50 blog posts carried invented dates on a
+"2nd and 15th of each month" schedule running back to 2024, and 33 pages carried a made-up
+"2026-04-15", which is before this repo existed. An outside audit then read those dates as "your
+guides are two years old". Google's guidance is explicit that dates must be accurate.
+
+- Everything on cliffcomortgage.com went public at the launch, **2026-12-04** (`SITE_LAUNCH` in
+  `website/src/data/blog-publish-dates.ts`), so that is the publish date for anything that existed then.
+- **Change `dateModified` only for a meaningful update**: new figures, new or rewritten sections. Don't
+  change it for link fixes, typos or styling. For a blog post, add its slug to `BLOG_MODIFIED_DATES`.
+  For a page that calls `articleSchema()` itself, edit its `dateModified` string.
+- Never backdate, and never date something in the future.
+- The sitemap's `<lastmod>` is derived, not typed. `astro.config.mjs` reads the newest `dateModified`
+  out of each **built** page, so the sitemap cannot disagree with the page. Pages without one get
+  the launch date.
 
 ## Calculators — there are 61, and they are tested
 

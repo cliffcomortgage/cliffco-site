@@ -1,10 +1,10 @@
 ﻿---
-import Layout from "../../layouts/Layout.astro";
-import Breadcrumbs from "../../components/layout/Breadcrumbs.astro";
-import { COMPANY } from "../../data/company";
-import { BRANCHES } from "../../data/branches";
-import { LOAN_OFFICERS } from "../../data/loan-officers";
-import { localBusinessSchema, breadcrumbSchema } from "../../lib/schema";
+import Layout from "../../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { COMPANY } from "../../../../data/company";
+import { BRANCHES } from "../../../../data/branches";
+import { LOAN_OFFICERS } from "../../../../data/loan-officers";
+import { localBusinessSchema, breadcrumbSchema } from "../../../../lib/schema";
 
 const branch = BRANCHES.find((b) => b.slug === "buckeye-az")!;
 // No loan officers are shown as based at Buckeye; list everyone licensed in Arizona instead.
@@ -30,11 +30,11 @@ const schema = [
     { name: "Home", url: "/" },
     { name: "Locations", url: "/locations/" },
     { name: "Arizona", url: "/locations/arizona/" },
-    { name: "Buckeye", url: "/buckeye-az/" },
+    { name: "Buckeye", url: "/locations/arizona/buckeye/" },
   ]),
 ];
 
-import BranchPage from "../../components/asym/BranchPage.astro";
+import BranchPage from "../../../../components/asym/BranchPage.astro";
 
 ---
 
@@ -47,7 +47,7 @@ import BranchPage from "../../components/asym/BranchPage.astro";
     { name: "Home", href: "/" },
     { name: "Locations", href: "/locations/" },
     { name: "Arizona", href: "/locations/arizona/" },
-    { name: "Buckeye", href: "/buckeye-az/" },
+    { name: "Buckeye", href: "/locations/arizona/buckeye/" },
   ]} />
 
   <BranchPage

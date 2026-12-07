@@ -80,7 +80,7 @@ old_path,new_path,status
 /team-chen/,/loan-officers/,permanent
 /team-giaquinto/,/loan-officers/,permanent
 /wantagh-ny/,/locations/new-york/long-island/,permanent
-/scottsdale-az/,/buckeye-az/,permanent
+/scottsdale-az/,/locations/arizona/buckeye/,permanent
 /locations/new-york/queens/,/locations/new-york/,permanent
 /locations/florida/orlando/,/locations/florida/,permanent
 /jhu/,/loan-officers/,permanent
@@ -227,3 +227,8 @@ old_path,new_path,status
 /category-sitemap.xml,/sitemap-index.xml,permanent
 /post_tag-sitemap.xml,/sitemap-index.xml,permanent
 /author-sitemap.xml,/sitemap-index.xml,permanent
+/uniondale/,/locations/new-york/uniondale/,permanent
+/bay-shore-ny/,/locations/new-york/bay-shore/,permanent
+/branchburg-nj/,/locations/new-jersey/branchburg/,permanent
+/buckeye-az/,/locations/arizona/buckeye/,permanent
+/excelsior-mn/,/locations/minnesota/excelsior/,permanent

@@ -4,6 +4,8 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 // Deploy targets:
 //  - DEPLOY_TARGET=pages → GitHub Pages preview at rafetangorra-tech.github.io/cliffco-site
@@ -15,6 +17,24 @@ const AD_LANDERS = ['fha-203k-loan', 'homestyle-choicerenovation-loan', 'va-reno
 // Other noindex pages kept out of the sitemap. The Homebuyer Advantage page is an employee
 // benefit reached through partner links, not a public offer, so it must not rank.
 const UNLISTED = ['homebuyer-advantage'];
+
+// Sitemap <lastmod>: the newest dateModified the BUILT page declares in its JSON-LD, so the
+// sitemap can never disagree with the page itself. A page that declares no date gets the launch
+// date, because every page went public on 2026-12-04. Real dates only: see blog-publish-dates.ts.
+const SITE_LAUNCH = '2026-12-04';
+const BUILT_ROOTS = ['./dist/client/', './dist/'].map((p) => new URL(p, import.meta.url));
+/** @param {string} pageUrl */
+function lastmodFor(pageUrl) {
+  let path = new URL(pageUrl).pathname.replace(/^\/cliffco-site(?=\/)/, '');
+  if (!path.endsWith('/')) path += '/';
+  for (const root of BUILT_ROOTS) {
+    const file = fileURLToPath(new URL('.' + path + 'index.html', root));
+    if (!existsSync(file)) continue;
+    const dates = [...readFileSync(file, 'utf8').matchAll(/"dateModified":"(\d{4}-\d{2}-\d{2})/g)].map((m) => m[1]);
+    return dates.length ? dates.sort().at(-1) : SITE_LAUNCH;
+  }
+  return SITE_LAUNCH;
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -90,6 +110,12 @@ export default defineConfig({
     '/find-a-loan-officer/': '/loan-officers/',
     '/first-time-homebuyers/': '/first-time-homebuyer/',
     '/fort-lauderdale-fl/': '/locations/florida/fort-lauderdale/',
+    // Branch pages moved under /locations/{state}/{city}/ on 2026-12-07, matching Fort Lauderdale
+    '/uniondale/': '/locations/new-york/uniondale/',
+    '/bay-shore-ny/': '/locations/new-york/bay-shore/',
+    '/branchburg-nj/': '/locations/new-jersey/branchburg/',
+    '/buckeye-az/': '/locations/arizona/buckeye/',
+    '/excelsior-mn/': '/locations/minnesota/excelsior/',
     '/fveras/': '/loan-officers/',
     '/loan-officers/francisco-veras/': '/loan-officers/',
     '/gdiamantakis/': '/loan-officers/george-diamantakis/',
@@ -109,7 +135,7 @@ export default defineConfig({
     '/team-chen/': '/loan-officers/',
     '/team-giaquinto/': '/loan-officers/',
     '/wantagh-ny/': '/locations/new-york/long-island/',
-    '/scottsdale-az/': '/buckeye-az/',
+    '/scottsdale-az/': '/locations/arizona/buckeye/',
     '/locations/new-york/queens/': '/locations/new-york/',
     '/locations/florida/orlando/': '/locations/florida/',
     '/jhu/': '/loan-officers/',
@@ -283,6 +309,10 @@ export default defineConfig({
         !page.includes('/dashboard') &&
         !AD_LANDERS.some((slug) => page.includes('/' + slug + '/')) &&
         !UNLISTED.some((slug) => page.includes('/' + slug + '/')),
+      serialize(item) {
+        item.lastmod = lastmodFor(item.url);
+        return item;
+      },
     }),
     // API routes must be serverless functions on Vercel (POST handlers) but
     // prerendered stubs on the static GitHub Pages preview. This is set here,

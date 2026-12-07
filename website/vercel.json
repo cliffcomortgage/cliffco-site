@@ -865,12 +865,12 @@
     },
     {
       "source": "/scottsdale-az/",
-      "destination": "/buckeye-az/",
+      "destination": "/locations/arizona/buckeye/",
       "permanent": true
     },
     {
       "source": "/scottsdale-az",
-      "destination": "/buckeye-az/",
+      "destination": "/locations/arizona/buckeye/",
       "permanent": true
     },
     {
@@ -2296,6 +2296,56 @@
     {
       "source": "/legal/sms-consent",
       "destination": "/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/uniondale/",
+      "destination": "/locations/new-york/uniondale/",
+      "permanent": true
+    },
+    {
+      "source": "/uniondale",
+      "destination": "/locations/new-york/uniondale/",
+      "permanent": true
+    },
+    {
+      "source": "/bay-shore-ny/",
+      "destination": "/locations/new-york/bay-shore/",
+      "permanent": true
+    },
+    {
+      "source": "/bay-shore-ny",
+      "destination": "/locations/new-york/bay-shore/",
+      "permanent": true
+    },
+    {
+      "source": "/branchburg-nj/",
+      "destination": "/locations/new-jersey/branchburg/",
+      "permanent": true
+    },
+    {
+      "source": "/branchburg-nj",
+      "destination": "/locations/new-jersey/branchburg/",
+      "permanent": true
+    },
+    {
+      "source": "/buckeye-az/",
+      "destination": "/locations/arizona/buckeye/",
+      "permanent": true
+    },
+    {
+      "source": "/buckeye-az",
+      "destination": "/locations/arizona/buckeye/",
+      "permanent": true
+    },
+    {
+      "source": "/excelsior-mn/",
+      "destination": "/locations/minnesota/excelsior/",
+      "permanent": true
+    },
+    {
+      "source": "/excelsior-mn",
+      "destination": "/locations/minnesota/excelsior/",
       "permanent": true
     }
   ]

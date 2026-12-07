@@ -86,9 +86,10 @@ keeps the full history and audit detail.
 - [ ] Decide on the old Tag Manager container (GTM-T9P3MP96). It isn't on the new site; keep only if it held something still needed.
 - [ ] **cliffcoinc.com has no Google Analytics or Google Ads tag** (only HubSpot's). Fine for now. Add
       them before running any ads to it, or its leads won't count as conversions.
-- [ ] Google Business Profiles: set each website link to its branch page:
-      Uniondale `/uniondale/` · Bay Shore `/bay-shore-ny/` · Branchburg `/branchburg-nj/` ·
-      Fort Lauderdale `/locations/florida/fort-lauderdale/` · Buckeye `/buckeye-az/` · Excelsior `/excelsior-mn/`
+- [ ] Google Business Profiles: set each website link to its branch page. Five of these moved on
+      2026-12-07; the old addresses forward, but the link should point at the new one directly:
+      Uniondale `/locations/new-york/uniondale/` · Bay Shore `/locations/new-york/bay-shore/` · Branchburg `/locations/new-jersey/branchburg/` ·
+      Fort Lauderdale `/locations/florida/fort-lauderdale/` · Buckeye `/locations/arizona/buckeye/` · Excelsior `/locations/minnesota/excelsior/`
 - [ ] Elfsight reviews widget: Accent and Read More colors → black; delete its Custom CSS.
 
 ## 🟡 4. IT

@@ -1,7 +1,7 @@
 ---
 import Layout from "./Layout.astro";
 import articleImagesRaw from "../data/article-images.json";
-import { BLOG_PUBLISH_DATES } from "../data/blog-publish-dates";
+import { BLOG_PUBLISH_DATES, BLOG_MODIFIED_DATES } from "../data/blog-publish-dates";
 import { SITE_URL } from "../data/company";
 
 interface Props {
@@ -33,8 +33,9 @@ if (heroEntry) {
   ogImage = raw.startsWith("http") ? raw : `${SITE_URL}${decodeURIComponent(raw)}`;
 }
 
-// datePublished — look up from the canonical publish-date map
+// Real dates from the publish-date map (see the rules in blog-publish-dates.ts)
 const datePublished = slug ? (BLOG_PUBLISH_DATES[slug] ?? undefined) : undefined;
+const dateModified = slug ? (BLOG_MODIFIED_DATES[slug] ?? datePublished) : undefined;
 ---
 
 <Layout
@@ -44,6 +45,7 @@ const datePublished = slug ? (BLOG_PUBLISH_DATES[slug] ?? undefined) : undefined
   schema={schema}
   image={ogImage}
   datePublished={datePublished}
+  dateModified={dateModified}
 >
   <slot />
 </Layout>

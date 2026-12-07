@@ -1,10 +1,10 @@
 ﻿---
-import Layout from "../../layouts/Layout.astro";
-import Breadcrumbs from "../../components/layout/Breadcrumbs.astro";
-import { COMPANY } from "../../data/company";
-import { BRANCHES } from "../../data/branches";
-import { LOAN_OFFICERS } from "../../data/loan-officers";
-import { localBusinessSchema, breadcrumbSchema } from "../../lib/schema";
+import Layout from "../../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { COMPANY } from "../../../../data/company";
+import { BRANCHES } from "../../../../data/branches";
+import { LOAN_OFFICERS } from "../../../../data/loan-officers";
+import { localBusinessSchema, breadcrumbSchema } from "../../../../lib/schema";
 
 const branch = BRANCHES.find((b) => b.slug === "excelsior-mn")!;
 const los = LOAN_OFFICERS.filter((lo) => lo.branchSlug === "excelsior-mn");
@@ -15,11 +15,11 @@ const schema = [
     { name: "Home", url: "/" },
     { name: "Locations", url: "/locations/" },
     { name: "Minnesota", url: "/locations/minnesota/" },
-    { name: "Excelsior", url: "/excelsior-mn/" },
+    { name: "Excelsior", url: "/locations/minnesota/excelsior/" },
   ]),
 ];
 
-import BranchPage from "../../components/asym/BranchPage.astro";
+import BranchPage from "../../../../components/asym/BranchPage.astro";
 
 ---
 
@@ -32,7 +32,7 @@ import BranchPage from "../../components/asym/BranchPage.astro";
     { name: "Home", href: "/" },
     { name: "Locations", href: "/locations/" },
     { name: "Minnesota", href: "/locations/minnesota/" },
-    { name: "Excelsior", href: "/excelsior-mn/" },
+    { name: "Excelsior", href: "/locations/minnesota/excelsior/" },
   ]} />
 
   <BranchPage

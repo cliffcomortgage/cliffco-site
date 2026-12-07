@@ -2,7 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import Breadcrumbs from "../../../components/layout/Breadcrumbs.astro";
 import { BLOG_ARTICLES } from "../../../data/blog-articles";
-import { BLOG_PUBLISH_DATES } from "../../../data/blog-publish-dates";
+import { BLOG_PUBLISH_DATES, BLOG_MODIFIED_DATES } from "../../../data/blog-publish-dates";
 import articleImagesRaw from "../../../data/article-images.json";
 
 const articleImages = articleImagesRaw as Record<string, { url: string; alt: string; objectPosition?: string }>;
@@ -47,7 +47,8 @@ const categories = ["All", "First-Time Buyers", "Move-Up Buyers", "Refinancing",
         {articles.map((article) => {
           const img = articleImages[article.href];
           const slug = article.href.replace(/\/$/, "").split("/").pop() ?? "";
-          const date = fmtDate(BLOG_PUBLISH_DATES[slug]);
+          const updated = BLOG_MODIFIED_DATES[slug];
+          const date = updated ? `Updated ${fmtDate(updated)}` : fmtDate(BLOG_PUBLISH_DATES[slug]);
           return (
             <a
               href={article.href}

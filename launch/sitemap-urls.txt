@@ -1,9 +1,9 @@
 https://cliffcomortgage.com/
 https://cliffcomortgage.com/about/
 https://cliffcomortgage.com/alt-a-vs-conventional-mortgage/
-https://cliffcomortgage.com/bay-shore-ny/
-https://cliffcomortgage.com/branchburg-nj/
-https://cliffcomortgage.com/buckeye-az/
+https://cliffcomortgage.com/locations/new-york/bay-shore/
+https://cliffcomortgage.com/locations/new-jersey/branchburg/
+https://cliffcomortgage.com/locations/arizona/buckeye/
 https://cliffcomortgage.com/business-bank-statements-mortgage-qualification/
 https://cliffcomortgage.com/business-tax-write-offs-mortgage-approval/
 https://cliffcomortgage.com/buying-home-income-rising-fast/
@@ -14,7 +14,7 @@ https://cliffcomortgage.com/denied-mortgage/
 https://cliffcomortgage.com/down-payment-assistance/
 https://cliffcomortgage.com/dscr-loans-demystified/
 https://cliffcomortgage.com/dscr-loans-for-investors/
-https://cliffcomortgage.com/excelsior-mn/
+https://cliffcomortgage.com/locations/minnesota/excelsior/
 https://cliffcomortgage.com/first-time-homebuyer/
 https://cliffcomortgage.com/get-started/
 https://cliffcomortgage.com/get-started/buy/
@@ -194,5 +194,5 @@ https://cliffcomortgage.com/team-str/
 https://cliffcomortgage.com/team-zambelli/
 https://cliffcomortgage.com/the-fallarino-group/
 https://cliffcomortgage.com/the-garland-group/
-https://cliffcomortgage.com/uniondale/
+https://cliffcomortgage.com/locations/new-york/uniondale/
 https://cliffcomortgage.com/why-cliffco/

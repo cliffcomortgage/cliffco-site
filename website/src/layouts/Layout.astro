@@ -1,5 +1,6 @@
 ﻿---
 import "../styles/global.css";
+import { SITE_LAUNCH } from "../data/blog-publish-dates";
 import Meta from "../components/seo/Meta.astro";
 import JsonLd from "../components/seo/JsonLd.astro";
 import PostHog from "../components/posthog.astro";
@@ -34,6 +35,8 @@ interface Props {
   noindex?: boolean;
   type?: "website" | "article";
   datePublished?: string;
+  /** Last meaningful update; defaults to datePublished */
+  dateModified?: string;
   /** Additional JSON-LD blocks specific to this page */
   schema?: object | object[];
 }
@@ -48,10 +51,12 @@ const {
   noindex,
   type,
   datePublished,
+  dateModified,
   schema,
 } = Astro.props;
 
-const resolvedDate = datePublished ?? "2026-05-22";
+// Every page went public at the 2026-12-04 launch; never default to an earlier, invented date.
+const resolvedDate = datePublished ?? SITE_LAUNCH;
 const autoArticleSchema =
   type === "article"
     ? articleSchema({
@@ -60,7 +65,7 @@ const autoArticleSchema =
         url: Astro.url.pathname,
         image,
         datePublished: resolvedDate,
-        dateModified: resolvedDate,
+        dateModified: dateModified ?? resolvedDate,
       })
     : null;
 

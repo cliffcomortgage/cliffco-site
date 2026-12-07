@@ -1,10 +1,10 @@
 ﻿---
-import Layout from "../../layouts/Layout.astro";
-import Breadcrumbs from "../../components/layout/Breadcrumbs.astro";
-import { COMPANY } from "../../data/company";
-import { BRANCHES } from "../../data/branches";
-import { LOAN_OFFICERS } from "../../data/loan-officers";
-import { localBusinessSchema, breadcrumbSchema } from "../../lib/schema";
+import Layout from "../../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { COMPANY } from "../../../../data/company";
+import { BRANCHES } from "../../../../data/branches";
+import { LOAN_OFFICERS } from "../../../../data/loan-officers";
+import { localBusinessSchema, breadcrumbSchema } from "../../../../lib/schema";
 
 const branch = BRANCHES.find((b) => b.slug === "bay-shore-ny")!;
 const los = LOAN_OFFICERS.filter((lo) => lo.branchSlug === "bay-shore-ny");
@@ -16,11 +16,11 @@ const schema = [
     { name: "Locations", url: "/locations/" },
     { name: "New York", url: "/locations/new-york/" },
     { name: "Long Island", url: "/locations/new-york/long-island/" },
-    { name: "Bay Shore", url: "/bay-shore-ny/" },
+    { name: "Bay Shore", url: "/locations/new-york/bay-shore/" },
   ]),
 ];
 
-import BranchPage from "../../components/asym/BranchPage.astro";
+import BranchPage from "../../../../components/asym/BranchPage.astro";
 
 ---
 
@@ -34,7 +34,7 @@ import BranchPage from "../../components/asym/BranchPage.astro";
     { name: "Locations", href: "/locations/" },
     { name: "New York", href: "/locations/new-york/" },
     { name: "Long Island", href: "/locations/new-york/long-island/" },
-    { name: "Bay Shore", href: "/bay-shore-ny/" },
+    { name: "Bay Shore", href: "/locations/new-york/bay-shore/" },
   ]} />
 
   <BranchPage

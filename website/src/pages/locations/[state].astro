@@ -27,9 +27,9 @@ export async function getStaticPaths() {
 const { loc } = Astro.props;
 const stateBranches = BRANCHES.filter((b) => loc.branchSlugs?.includes(b.slug));
 const branchLandingPages: Record<string, string> = {
-  'buckeye-az': '/buckeye-az/',
-  'excelsior-mn': '/excelsior-mn/',
-  'branchburg-nj': '/branchburg-nj/',
+  'buckeye-az': '/locations/arizona/buckeye/',
+  'excelsior-mn': '/locations/minnesota/excelsior/',
+  'branchburg-nj': '/locations/new-jersey/branchburg/',
 };
 const stateBranchSlugs = new Set(stateBranches.map((b) => b.slug));
 const EXCLUDE_FROM_LOCATIONS = new Set(["christopher-clifford"]);
