@@ -311,8 +311,9 @@ export const ITIN_KEY_REQUIREMENTS: KeyRow[] = [
  * Column 1 = Verus Foreign National DSCR, investment only (VERUS pp17–18).
  * Column 2 = Onslow Bay Foreign National Plus, second home or investment, the only
  * foreign-income path (OBX p73 §16.5). Two lanes, one headline figure per cell.
- * Verus prices LTV by loan size, so its LTV cells say "lower on larger loans" rather than
- * pairing the top LTV with the top loan amount (CLAUDE.md, "true in isolation").          */
+ * Verus prices LTV by loan size. CLAUDE.md requires the tiers to be published when a matrix
+ * tiers a figure, so the purchase cell lists all three: an exception to the slim-table rule.
+ * Never pair the top LTV with the top loan amount ("true in isolation").                  */
 
 export const FOREIGN_NATIONAL_COLUMNS = ["Investment property", "Second home, or qualifying on foreign income"];
 
@@ -327,7 +328,11 @@ export const FOREIGN_NATIONAL_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Maximum LTV, purchase",
     cells: [
-      [{ pre: "Up to", fig: "75%", text: "on smaller loans, lower on larger ones" }], // VERUS p17
+      [
+        { pre: "Up to", fig: "75%", text: "on loans to $1.5M" },
+        { fig: "70%", text: "on loans to $2M" },
+        { fig: "65%", text: "on loans to $2.5M" },
+      ], // VERUS p17: LTV is priced by loan size, so the tiers are published (CLAUDE.md)
       [{ pre: "Up to", fig: "65%" }], // OBX p73
     ],
   },
