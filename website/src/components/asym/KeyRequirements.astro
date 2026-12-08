@@ -9,12 +9,15 @@
  * Guidelines/, with the file and page cited in a comment beside it there, so the
  * citation stays in the source and never ships in the public HTML.
  *
- * Non-QM, DSCR and HELOC leverage is written as max LTV / CLTV, never "X% down":
- * a down payment is a trigger term (see trigger-disclaimers.ts).
+ * Slim tables: headline figures only, never a credit-score, loan-size or DSCR grid
+ * cell (GUIDELINE-AUDIT.md Round 2). Non-QM, DSCR and HELOC leverage is written as
+ * max LTV / CLTV, never "X% down": a down payment is a trigger term (see
+ * trigger-disclaimers.ts).
  *
  * A cell is a list of lines. A line is either a phrase (string, set in Outfit) or
- * { fig, text }: `fig` is a real figure and is set in IBM Plex Mono, `text` is the
- * condition that goes with it, in Outfit. Phrases never go in mono.
+ * { pre, fig, text }: `fig` is a real figure and is set in IBM Plex Mono; `pre`
+ * ("Up to", "From") and `text` are the words around it, in Outfit. Phrases never go
+ * in mono.
  *
  * Pass `columns` to compare programs side by side; each row then carries `cells`,
  * one per column. Without `columns`, each row carries a single `value`.
@@ -81,6 +84,7 @@ const cellsOf = (r: KeyRow): KeyLine[][] => (multi ? r.cells ?? [] : [r.value ??
                       <p class="m-0">{line}</p>
                     ) : (
                       <p class="m-0">
+                        {line.pre && <span>{line.pre} </span>}
                         <span class="kr-fig font-mono font-semibold text-[var(--color-ink)]">{line.fig}</span>
                         {line.text && <span class="text-[var(--color-text-muted)]"> {line.text}</span>}
                       </p>

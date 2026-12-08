@@ -9,15 +9,24 @@
  * in public HTML. Never add a figure that isn't in Guidelines/, and never carry one over from
  * memory or from the old WordPress site.
  *
- * Rules these tables follow:
- *  - Where Cliffco sells a product through more than one program, a line gives the best case
- *    across them and the conditions that go with it, or the table splits into columns.
- *  - When a matrix tiers a number by loan size or credit score, the tiers are published.
+ * These are SLIM tables (chosen 2026-12-07). GUIDELINE-AUDIT.md, Round 2 (2026-10-08),
+ * decided "FICO/LTV grid cells on the site: Don't publish them", and "Rates: don't advertise".
+ *  - Headline figures only, never paired with each other. A line gives a floor (minimum
+ *    credit score), a ceiling (maximum LTV/CLTV, DTI) or a range (loan amount) on its own,
+ *    with a plain qualifier in words saying what moves it.
+ *      Allowed:   "Up to 90% on a primary-home purchase, set by your credit score, loan
+ *                 amount and property"
+ *      Not here:  "90% at 700+ on loans up to $1.0M", "75% at 620", "580 / 600 / 640", any
+ *                 figure tied to a credit-score, loan-size or DSCR tier.
+ *  - Where Cliffco sells a product through more than one program, a line gives the headline
+ *    across them ("depending on the program"), or the table splits into one column per
+ *    program with one headline figure per cell (foreign national, renovation, refinancing).
  *  - Non-QM, DSCR and HELOC leverage is stated as maximum LTV/CLTV, never "X% down". A
  *    down-payment percentage is a trigger term (see data/trigger-disclaimers.ts); the agency
- *    tables keep the down-payment wording their pages already carried and add none.
- *  - A line is a phrase (set in Outfit) or { fig, text }, where fig is a real figure and is
- *    set in IBM Plex Mono. Mono never sets a sentence.
+ *    tables add no down-payment percentage their pages didn't already carry.
+ *  - A line is a phrase (set in Outfit) or { pre, fig, text }: `fig` is a real figure and is
+ *    set in IBM Plex Mono; `pre` and `text` are the words around it, in Outfit. Mono never
+ *    sets a sentence.
  *
  * Shorthand used in the comments:
  *   C16 ALT  = Cliffco 1-6 - Alt-Full Doc Matrix (1).pdf
@@ -36,104 +45,87 @@
  *   RENO     = Renovation-Program-Comparison-Matrix-02-05-26 (1).pdf
  */
 
-/** One line in a cell: a phrase, or a figure followed by the words that qualify it. */
-export type KeyLine = string | { fig: string; text?: string };
+/** One line in a cell: a phrase, or a figure with the words before and after it. */
+export type KeyLine = string | { pre?: string; fig: string; text?: string };
 
 /** One row. `value` for a single-column table; `cells` (one per column) otherwise. */
 export type KeyRow = { label: string; value?: KeyLine[]; cells?: KeyLine[][] };
 
 /* ── Shared Non-QM rows (bank statement, 1099, P&L, full doc) ─────────────────────────────
- * Two programs: Cliffco 1-6 (C16 ALT, 90% on a purchase, $150,000 minimum) and Cliffco 7
- * (C7 MTX, 89.99% cap, $100,000 minimum, a 620 grid on p2).                               */
+ * Two programs: Cliffco 1-6 (C16 ALT, 90% top LTV on a purchase) and Cliffco 7 (C7 MTX,
+ * $100,000 minimum, a 620 grid on p2). Each row is the headline across the two.           */
 
 const NONQM_CREDIT: KeyRow = {
   label: "Minimum credit score",
   value: [
-    { fig: "620", text: "on loans up to $2.0M, with a maximum LTV of 75% on a primary home" }, // C7 MTX p2
-    { fig: "660", text: "on our standard programs. The highest LTVs need 700 to 720" }, // C16 ALT p1; C7 MTX p1
+    { fig: "620", text: "and a higher score opens a higher LTV and larger loan amounts" }, // C7 MTX p2
   ],
 };
 
 const NONQM_LTV: KeyRow = {
   label: "Maximum LTV",
   value: [
-    { fig: "90%", text: "on a primary-home purchase, with 700+ credit on loans up to $1.0M, or 720+ up to $1.5M" }, // C16 ALT p1
-    { fig: "85%", text: "on a second home or investment property, with 720+ credit on loans up to $1.5M" }, // C7 MTX p1
-    { fig: "80%", text: "on a cash-out refinance of your primary home, with 680+ credit on loans up to $1.5M" }, // C7 MTX p1
+    { pre: "Up to", fig: "90%", text: "on a primary-home purchase, set by your credit score, loan amount and property" }, // C16 ALT p1
   ],
 };
 
 const NONQM_LOAN: KeyRow = {
   label: "Loan amount",
-  value: [
-    { fig: "$100,000–$3.5M", text: "Above $3.0M, only a primary-home purchase or rate/term refinance, at up to 75% LTV with 700+ credit" }, // C7 MTX p1; C16 ALT p1
-  ],
+  value: [{ fig: "$100,000–$3.5M" }], // C7 MTX p1; C16 ALT p1
 };
 
 const NONQM_DTI: KeyRow = {
   label: "Debt-to-income",
   value: [
-    { fig: "50%", text: "standard" }, // C16 AGL p12; C7 MTX p2
-    { fig: "55%", text: "on a primary home with 700+ credit and an LTV of 80% or less. Not available to first-time buyers" }, // C7 MTX p1; C16 AGL p12
+    { pre: "Up to", fig: "50%", text: "of your monthly income, and a little higher on some primary-home loans" }, // C16 AGL p12; C7 MTX p1–2
   ],
 };
 
 const NONQM_RESERVES: KeyRow = {
   label: "Reserves",
   value: [
-    { fig: "3 months", text: "of payments (PITIA) on loans up to $500,000 at 80% LTV or less, rising with the loan amount to 12 months above $2.5M" }, // C16 AGL p13
+    { pre: "From", fig: "3 months", text: "of payments (PITIA), more on larger loans" }, // C16 AGL p13
   ],
 };
 
 const NONQM_PROPERTY: KeyRow = {
   label: "Property types",
   value: [
-    "Single-family homes, PUDs, townhomes, condos and 2–4 units. Non-warrantable condos and 2–4 units go up to 80% LTV, and rural homes are purchase-only at up to 75%.", // C7 MTX p1
+    "Single-family homes, PUDs, townhomes, condos (non-warrantable included) and 2–4 units. Rural homes are purchase-only.", // C7 MTX p1
   ],
 };
 
 /* ── DSCR ─────────────────────────────────────────────────────────────────────────────────
  * Two programs: Cliffco 1-6 (C16 DSCR, 85% max, to $3.0M) and Cliffco 7 (C7 MTX p3, 640
- * floor, 80% cash-out, to $2.5M), plus Cliffco 7's 5–9 unit program (C7 59).              */
+ * floor), plus Cliffco 7's 5–9 unit program (C7 59).                                      */
 
 export const DSCR_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Minimum credit score",
     value: [
-      { fig: "640", text: "with a DSCR of 1.00 or higher, on loans up to $1.5M (max 70% LTV)" }, // C7 MTX p3
-      { fig: "680", text: "for a DSCR below 1.00, or a short-term rental" }, // C16 DSCR p1; C16 DGL p20
-      { fig: "700", text: "for first-time investors" }, // C16 DGL p6; C7 MTX p3
+      { fig: "640", text: "on a long-term rental. Short-term rentals and first-time investors need a higher score." }, // C7 MTX p3; C16 DSCR p1; C16 DGL p6, p20
     ],
   },
   {
     label: "Minimum DSCR",
     value: [
-      { fig: "0.75", text: "on a long-term rental. Below 1.00 the maximum LTV is lower" }, // C16 DGL p19; C7 MTX p3
-      { fig: "1.00", text: "on a short-term rental, and for first-time investors" }, // C16 DGL p20, p6
-      { fig: "1.15", text: "on a 5–9 unit property" }, // C7 59 p1
+      { fig: "0.75", text: "on a long-term rental. A lower ratio means a lower maximum LTV, and short-term rentals and 5–9 unit buildings need a higher ratio." }, // C16 DGL p19; C7 MTX p3; C16 DGL p20; C7 59 p1
     ],
   },
   {
     label: "Maximum LTV",
     value: [
-      { fig: "85%", text: "on a purchase with a DSCR of 1.00 or higher, 720+ credit and a loan up to $1.5M (a rate/term refinance needs 740+ for the same)" }, // C16 DSCR p1
-      { fig: "80%", text: "on a cash-out refinance with a DSCR of 1.00 or higher, 720+ credit and a loan up to $1.5M" }, // C7 MTX p3
-      { fig: "75%", text: "with a DSCR below 1.00 and 700+ credit, on a purchase or rate/term refinance" }, // C16 DSCR p1; C7 MTX p3
-      { fig: "70%", text: "on a purchase or rate/term refinance above $2.0M, up to $3.0M (700+ credit)" }, // C16 DSCR p1
+      { pre: "Up to", fig: "85%", text: "on a purchase, set by your credit score, loan amount, DSCR and property" }, // C16 DSCR p1
     ],
   },
   {
     label: "Loan amount",
-    value: [
-      { fig: "$100,000–$3.0M", text: "on 1–4 unit properties. Loans above $2.5M need 700+ credit" }, // C16 DSCR p1
-      { fig: "$350,000–$2.5M", text: "on 5–9 unit properties" }, // C7 59 p1
-    ],
+    value: [{ fig: "$100,000–$3.0M", text: "on 1–4 unit properties" }], // C16 DSCR p1
   },
   {
     label: "Reserves",
     value: [
-      { fig: "3 months", text: "of payments (PITIA) on smaller loans, rising to 9 months on loans above $2.0M" }, // C16 DSCR p1; C7 MTX p3
-      { fig: "6 months", text: "on a 5–9 unit property" }, // C7 59 p1
+      { pre: "From", fig: "3 months", text: "of payments (PITIA), more on larger loans and 5–9 unit buildings" }, // C16 DSCR p1; C7 MTX p3; C7 59 p1
     ],
   },
   {
@@ -162,8 +154,7 @@ export const KEY_REQUIREMENTS_1099: KeyRow[] = [
   {
     label: "Expense factor",
     value: [
-      { fig: "0%", text: "when your client confirms you have no job-related expenses" }, // C16 AGL p26–27
-      { fig: "10%", text: "taken off your gross 1099 income when they can't" }, // C16 AGL p26–27
+      { fig: "10%", text: "is taken off your gross 1099 income, unless your client confirms you have no job-related expenses" }, // C16 AGL p26–27
     ],
   },
   NONQM_CREDIT,
@@ -184,8 +175,8 @@ export const BANK_STATEMENT_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Qualifying income",
     value: [
-      { fig: "15%–85%", text: "expense factor on business statements, set by your business type and staff size. Some programs use a flat 50%" }, // C16 AGL p30–31; C7 GL p86
-      "A profit and loss or expense statement prepared by a tax professional can replace the factor, with a 15% floor. Never a P&L you prepare yourself.", // C16 AGL p31–32
+      { fig: "15%–85%", text: "expense factor on business statements, set by your type of business and staff size" }, // C16 AGL p30–31; C7 GL p86
+      "A profit and loss or expense statement prepared by a tax professional can replace the factor. Never a P&L you prepare yourself.", // C16 AGL p31–32
     ],
   },
   {
@@ -220,7 +211,7 @@ export const NONQM_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "P&L-only loans",
     value: [
-      { fig: "80%", text: "maximum LTV on a purchase and 70% on a refinance, with two months of bank statements" }, // C7 MTX p1–2; C16 AGL p32
+      { pre: "Up to", fig: "80%", text: "LTV, with two months of bank statements alongside the P&L" }, // C7 MTX p1–2; C16 AGL p32
     ],
   },
   NONQM_LOAN,
@@ -240,7 +231,7 @@ export const ASSET_UTILIZATION_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "How income is figured",
     value: [
-      { fig: "84 months", text: "Your eligible assets are divided by 84 to give a monthly income" }, // C16 AGL p34
+      { pre: "Your eligible assets, divided by", fig: "84", text: "to give a monthly income" }, // C16 AGL p34
     ],
   },
   {
@@ -257,15 +248,12 @@ export const ASSET_UTILIZATION_KEY_REQUIREMENTS: KeyRow[] = [
   },
   {
     label: "Minimum credit score",
-    value: [{ fig: "660", text: "The highest LTVs need 700 to 720" }], // C16 ALT p1; C7 MTX p1
+    value: [{ fig: "660", text: "and a higher score opens a higher LTV" }], // C16 ALT p1; C7 MTX p1
   },
   {
     label: "Maximum LTV",
     value: [
-      { fig: "90%", text: "on a primary-home purchase, with 700+ credit on loans up to $1.0M, or 720+ up to $1.5M" }, // C16 ALT p1
-      { fig: "85%", text: "on a second home, with 680+ credit on loans up to $1.0M" }, // C16 ALT p1
-      { fig: "80%", text: "on an investment property, with 660+ credit on loans up to $1.5M" }, // C16 ALT p1
-      "One of our two programs caps asset utilization at 80% LTV, on a purchase or rate/term refinance only.", // C7 MTX p1
+      { pre: "Up to", fig: "90%", text: "on a primary-home purchase, set by your credit score, loan amount and property" }, // C16 ALT p1
     ],
   },
   NONQM_LOAN,
@@ -281,34 +269,27 @@ export const ITIN_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Minimum credit score",
     value: [
-      { fig: "680", text: "on a primary home, with a U.S. credit report and established tradelines" }, // C7 MTX p4
-      { fig: "700", text: "on a second home or investment property" }, // C7 MTX p4
+      { fig: "680", text: "with a U.S. credit report and established tradelines. Second homes and investment properties need a higher score." }, // C7 MTX p4
     ],
   },
   {
     label: "Maximum LTV",
     value: [
-      { fig: "80%", text: "on a primary-home purchase or rate/term refinance, with 700+ credit" }, // C7 MTX p4
-      { fig: "75%", text: "on a primary home with credit in the 680s" }, // C7 MTX p4
-      { fig: "70%", text: "on a second home or investment property, with 700+ credit" }, // C7 MTX p4
-      { fig: "65%", text: "on a cash-out refinance, with 720+ credit" }, // C7 MTX p4
+      { pre: "Up to", fig: "80%", text: "on a primary-home purchase or rate/term refinance, set by your credit score and property" }, // C7 MTX p4
     ],
   },
   {
     label: "Loan amount",
-    value: [
-      { fig: "$100,000–$1.5M", text: "Cash out up to $500,000" }, // C7 MTX p4
-    ],
+    value: [{ fig: "$100,000–$1.5M" }], // C7 MTX p4
   },
   {
     label: "Debt-to-income",
-    value: [{ fig: "50%", text: "maximum" }], // C7 MTX p4
+    value: [{ pre: "Up to", fig: "50%", text: "of your monthly income" }], // C7 MTX p4
   },
   {
     label: "Reserves",
     value: [
-      { fig: "3 months", text: "of payments (PITIA), from your own funds" }, // C7 MTX p4
-      { fig: "6 months", text: "on a cash-out refinance, a second home or an investment property" }, // C7 MTX p4
+      { pre: "From", fig: "3 months", text: "of payments (PITIA), from your own funds. More on a cash-out refinance, second home or investment property" }, // C7 MTX p4
     ],
   },
   {
@@ -329,7 +310,9 @@ export const ITIN_KEY_REQUIREMENTS: KeyRow[] = [
  * No Cliffco matrix; the investor matrices govern (CLAUDE.md, confirmed 2026-11-02).
  * Column 1 = Verus Foreign National DSCR, investment only (VERUS pp17–18).
  * Column 2 = Onslow Bay Foreign National Plus, second home or investment, the only
- * foreign-income path (OBX p73 §16.5).                                                    */
+ * foreign-income path (OBX p73 §16.5). Two lanes, one headline figure per cell.
+ * Verus prices LTV by loan size, so its LTV cells say "lower on larger loans" rather than
+ * pairing the top LTV with the top loan amount (CLAUDE.md, "true in isolation").          */
 
 export const FOREIGN_NATIONAL_COLUMNS = ["Investment property", "Second home, or qualifying on foreign income"];
 
@@ -337,26 +320,22 @@ export const FOREIGN_NATIONAL_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Qualifying basis",
     cells: [
-      ["The property's rental income (DSCR). Below 1.00 is allowed at a lower LTV."], // VERUS p17
-      [{ fig: "45%", text: "maximum debt-to-income, on documented foreign income" }], // OBX p73
+      ["The property's rental income (DSCR)."], // VERUS p17
+      [{ pre: "Up to", fig: "45%", text: "debt-to-income, on documented foreign income" }], // OBX p73
     ],
   },
   {
     label: "Maximum LTV, purchase",
     cells: [
-      [
-        { fig: "75%", text: "on loans up to $1.5M" }, // VERUS p17
-        { fig: "70%", text: "up to $2.0M" }, // VERUS p17
-        { fig: "65%", text: "up to $2.5M" }, // VERUS p17
-      ],
-      [{ fig: "65%", text: "on loans up to $1.0M" }], // OBX p73
+      [{ pre: "Up to", fig: "75%", text: "on smaller loans, lower on larger ones" }], // VERUS p17
+      [{ pre: "Up to", fig: "65%" }], // OBX p73
     ],
   },
   {
     label: "Maximum LTV, cash-out",
     cells: [
-      [{ fig: "70%", text: "on loans up to $1.0M, stepping down above that" }], // VERUS p17
-      [{ fig: "60%", text: "Cash out up to $250,000" }], // OBX p73
+      [{ pre: "Up to", fig: "70%", text: "on smaller loans, lower on larger ones" }], // VERUS p17
+      [{ pre: "Up to", fig: "60%" }], // OBX p73
     ],
   },
   {
@@ -383,85 +362,59 @@ export const FOREIGN_NATIONAL_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Property types",
     cells: [
-      ["Single-family homes. 2–4 units, condos and condotels go up to 70% LTV."], // VERUS p17
-      ["Single-family homes. Warrantable condos, and 2–4 units on an investment property, go up to 60% LTV. No non-warrantable condos or co-ops."], // OBX p73
+      ["Single-family homes, 2–4 units, condos and condotels."], // VERUS p17
+      ["Single-family homes, warrantable condos, and 2–4 units on an investment property. No non-warrantable condos or co-ops."], // OBX p73
     ],
   },
 ];
 
 /* ── HELOC ────────────────────────────────────────────────────────────────────────────────
- * Column 1 = Cliffco 4 HELOC, first or second lien (C4 HELOC). Column 2 = Cliffco 7 Equity
- * Advantage HELOC, standalone second only (C7 HMTX, C7 HGL). All leverage is CLTV.        */
-
-export const HELOC_COLUMNS = ["First or second lien", "Second lien, higher CLTV"];
+ * Two programs, one table: Cliffco 4 HELOC, first or second lien (C4 HELOC), and Cliffco 7
+ * Equity Advantage HELOC, standalone second only (C7 HMTX, C7 HGL). Each row is the
+ * headline across both; no program's floor is presented as the only one. All leverage is
+ * CLTV.                                                                                   */
 
 export const HELOC_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Line amount",
-    cells: [
-      [{ fig: "$20,000–$500,000" }], // C4 HELOC p6, p14
-      [{ fig: "$50,000–$750,000" }], // C7 HMTX p1
-    ],
+    value: [{ pre: "From", fig: "$20,000 to $750,000", text: "depending on the program" }], // C4 HELOC p6, p14 ($20,000–$500,000); C7 HMTX p1 ($50,000–$750,000)
   },
   {
     label: "Maximum CLTV",
-    cells: [
-      [
-        { fig: "85%", text: "on a primary home, 740+ credit" }, // C4 HELOC p14
-        { fig: "80%", text: "on a second home, 740+" }, // C4 HELOC p14
-        { fig: "75%", text: "on an investment property, 740+" }, // C4 HELOC p14
-      ],
-      [
-        { fig: "90%", text: "on a primary home, with 700+ credit on lines up to $350,000, or 720+ up to $500,000" }, // C7 HMTX p1
-        { fig: "85%", text: "on a second home, 700+ credit, lines up to $350,000" }, // C7 HMTX p1
-        { fig: "80%", text: "on an investment property, 700+ credit, lines up to $500,000" }, // C7 HMTX p1; C7 HGL p29
-      ],
+    value: [
+      { pre: "Up to", fig: "90%", text: "on a primary home, set by your credit score, line amount and property" }, // C7 HMTX p1
     ],
   },
   {
     label: "Minimum credit score",
-    cells: [
-      [
-        { fig: "680", text: "on a primary home (lines up to $250,000) or a second home" }, // C4 HELOC p14
-        { fig: "700", text: "on an investment property" }, // C4 HELOC p14
-      ],
-      [
-        { fig: "660", text: "on a primary or second home" }, // C7 HGL p29; C7 HMTX p1
-        { fig: "700", text: "on an investment property" }, // C7 HGL p29 (the matrix prices 660; the guideline floor is used)
-      ],
+    value: [
+      { fig: "660", text: "depending on the program. Investment properties need a higher score." }, // C7 HGL p29; C7 HMTX p1; C4 HELOC p14
     ],
   },
   {
     label: "Draw at closing",
-    cells: [
-      [{ fig: "75%", text: "of the line, or all of it on a line under $50,000" }], // C4 HELOC p6
-      [{ fig: "80%", text: "of the line, and at least $50,000" }], // C7 HGL p62
+    value: [
+      { pre: "At least", fig: "75%", text: "of the line, depending on the program" }, // C4 HELOC p6 (75%); C7 HGL p62 (80%)
     ],
   },
   {
     label: "Rate and draw period",
-    cells: [
-      ["Variable, tied to the WSJ Prime Rate. Draw period of 3, 5 or 10 years."], // C4 HELOC p5–6, p14
-      ["Variable, tied to the WSJ Prime Rate. Interest-only draw period of 3 or 5 years."], // C7 HGL p62
+    value: [
+      "Variable, tied to the WSJ Prime Rate.", // C4 HELOC p5–6; C7 HGL p62
+      "A draw period of 3, 5 or 10 years, depending on the program.", // C4 HELOC p14; C7 HGL p62
     ],
   },
   {
     label: "Debt-to-income",
-    cells: [
-      [{ fig: "50%", text: "maximum" }], // C4 HELOC p14
-      [{ fig: "50%", text: "maximum, or 43% on a line above $500,000" }], // C7 HGL p62
-    ],
+    value: [{ pre: "Up to", fig: "50%", text: "of your monthly income" }], // C4 HELOC p14; C7 HGL p62
   },
   {
     label: "Property types",
-    cells: [
-      ["Single-family homes. Warrantable condos go up to 80% CLTV and 2–4 units up to 65%. No non-warrantable condos or co-ops."], // C4 HELOC p15
-      ["Single-family homes, PUDs, townhomes, 2–4 units and condos. Non-warrantable condos go up to 75% CLTV. No rural homes or condotels."], // C7 HMTX p1
-    ],
+    value: ["Single-family homes, PUDs, townhomes, 2–4 units and condos. Which ones qualify depends on the program."], // C4 HELOC p15; C7 HMTX p1
   },
   {
     label: "Reserves",
-    cells: [["None required."], ["None required."]], // C4 HELOC p9 §3.22; C7 HMTX p1
+    value: ["None required."], // C4 HELOC p9 §3.22; C7 HMTX p1
   },
 ];
 
@@ -471,9 +424,7 @@ export const CONDO_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Non-warrantable condo LTV",
     value: [
-      { fig: "80%", text: "maximum on a bank statement, 1099, P&L or asset utilization loan" }, // C7 MTX p1
-      { fig: "75%", text: "maximum on a DSCR investor loan" }, // C7 MTX p3
-      { fig: "75%", text: "maximum CLTV on a home equity line" }, // C7 HMTX p1
+      { pre: "Up to", fig: "80%", text: "on our Non-QM programs, and lower on DSCR loans and home equity lines" }, // C7 MTX p1; C7 MTX p3; C7 HMTX p1
     ],
   },
   {
@@ -497,10 +448,7 @@ export const CONDO_KEY_REQUIREMENTS: KeyRow[] = [
   },
   {
     label: "Condotels",
-    value: [
-      "Considered case by case through an exception review on our Non-QM programs.", // C16 AGL p49; C16 DGL p27
-      { fig: "70%", text: "maximum LTV when a foreign national buys one as an investment" }, // VERUS p17
-    ],
+    value: ["Considered case by case through an exception review on our Non-QM programs, and on some foreign national investment loans."], // C16 AGL p49; C16 DGL p27; VERUS p17
   },
   {
     label: "Florida condos",
@@ -516,7 +464,7 @@ export const RENOVATION_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "FHA 203(k) Standard",
     cells: [
-      [{ fig: "96.5%" }], // RENO p2
+      [{ pre: "Up to", fig: "96.5%" }], // RENO p2
       [{ fig: "$5,000", text: "minimum, no maximum" }], // RENO p3
       [{ fig: "$40,000", text: "up to the FHA limit for your county" }], // RENO p1
       ["Primary home, 1–4 units"], // RENO p1
@@ -525,7 +473,7 @@ export const RENOVATION_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "FHA 203(k) Limited",
     cells: [
-      [{ fig: "96.5%" }], // RENO p2
+      [{ pre: "Up to", fig: "96.5%" }], // RENO p2
       [{ fig: "$75,000", text: "maximum, including fees" }], // RENO p3
       [{ fig: "$40,000", text: "up to the FHA limit for your county" }], // RENO p1
       ["Primary home, 1–4 units"], // RENO p1
@@ -534,11 +482,7 @@ export const RENOVATION_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Fannie Mae HomeStyle",
     cells: [
-      [
-        { fig: "97%", text: "for first-time buyers" }, // RENO p2
-        { fig: "95%", text: "on a 1–4 unit primary home" }, // RENO p2
-        { fig: "90%", text: "second home; 85% investment" }, // RENO p2
-      ],
+      [{ pre: "Up to", fig: "97%", text: "for first-time buyers, lower for other buyers and homes" }], // RENO p2
       [{ fig: "75%", text: "of the as-completed value, at most" }], // RENO p3
       [{ fig: "$40,000", text: "up to the conforming limit" }], // RENO p1
       ["Primary home (1–4 units), second home or investment property (1 unit)"], // RENO p1
@@ -547,11 +491,7 @@ export const RENOVATION_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Freddie Mac CHOICERenovation",
     cells: [
-      [
-        { fig: "97%", text: "for first-time buyers" }, // RENO p2
-        { fig: "95%", text: "on a 1–4 unit primary home" }, // RENO p2
-        { fig: "90%", text: "second home; 85% investment" }, // RENO p2
-      ],
+      [{ pre: "Up to", fig: "97%", text: "for first-time buyers, lower for other buyers and homes" }], // RENO p2
       [{ fig: "75%", text: "of the as-completed value, at most" }], // RENO p3
       [{ fig: "$40,000", text: "up to the conforming limit" }], // RENO p1
       ["Primary home (1–4 units), second home or investment property (1 unit)"], // RENO p1
@@ -560,7 +500,7 @@ export const RENOVATION_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "VA Renovation",
     cells: [
-      [{ fig: "100%" }], // RENO p2
+      [{ pre: "Up to", fig: "100%" }], // RENO p2
       [{ fig: "$75,000", text: "of repairs, at most" }], // RENO p3
       [{ fig: "$40,000–$1.5M" }], // RENO p1, p3
       ["Primary home, 1–4 units"], // RENO p1
@@ -568,7 +508,7 @@ export const RENOVATION_KEY_REQUIREMENTS: KeyRow[] = [
   },
 ];
 
-/* ── Refinancing (one row per program) ────────────────────────────────────────────────── */
+/* ── Refinancing (one row per program; the page intro says what sets each limit) ─────── */
 
 export const REFINANCE_COLUMNS = ["Rate/term refinance", "Cash-out refinance"];
 
@@ -576,42 +516,36 @@ export const REFINANCE_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Conventional",
     cells: [
-      [{ fig: "95%", text: "on a 1–4 unit primary home, or 97% on a 1-unit home when Fannie Mae owns your current loan" }], // CSG p95, p99
-      [
-        { fig: "80%", text: "on a 1-unit primary home" }, // CSG p95
-        { fig: "75%", text: "on 2–4 units, a second home or a 1-unit investment property" }, // CSG p95–96
-      ],
+      [{ pre: "Up to", fig: "97%", text: "depending on the property and who owns your current loan" }], // CSG p95, p99
+      [{ pre: "Up to", fig: "80%", text: "depending on the property and how you use it" }], // CSG p95–96
     ],
   },
   {
     label: "FHA",
     cells: [
-      [{ fig: "97.75%", text: "or 85% if you've lived there less than 12 months" }], // CSG p354
-      [{ fig: "80%" }], // CSG p354
+      [{ pre: "Up to", fig: "97.75%", text: "if you've lived there at least a year, and lower if not" }], // CSG p354
+      [{ pre: "Up to", fig: "80%" }], // CSG p354
     ],
   },
   {
     label: "VA",
     cells: [
-      [{ fig: "125%", text: "on a VA streamline (IRRRL) of an existing VA loan, with 600+ credit and a conforming loan amount" }], // CSG p484
-      [
-        { fig: "100%", text: "with 600+ credit and a conforming loan amount" }, // CSG p444
-        { fig: "90%", text: "with 580+ credit" }, // CSG p444
-      ],
+      [{ pre: "Up to", fig: "125%", text: "on a VA streamline (IRRRL) of an existing VA loan" }], // CSG p484
+      [{ pre: "Up to", fig: "100%", text: "depending on your credit score and loan amount" }], // CSG p444
     ],
   },
   {
     label: "Non-QM (bank statement, 1099, P&L)",
     cells: [
-      [{ fig: "89.99%", text: "on a primary home, with 720+ credit on loans up to $1.5M" }], // C7 MTX p1
-      [{ fig: "80%", text: "on a primary home with 680+ credit, or a second home or investment property with 720+, on loans up to $1.5M" }], // C7 MTX p1
+      [{ pre: "Up to", fig: "89.99%", text: "on a primary home" }], // C7 MTX p1
+      [{ pre: "Up to", fig: "80%", text: "on a primary home" }], // C7 MTX p1
     ],
   },
   {
     label: "DSCR (investment)",
     cells: [
-      [{ fig: "85%", text: "with a DSCR of 1.00 or higher, 740+ credit, loans up to $1.5M" }], // C16 DSCR p1
-      [{ fig: "80%", text: "with a DSCR of 1.00 or higher, 720+ credit, loans up to $1.5M" }], // C7 MTX p3
+      [{ pre: "Up to", fig: "85%" }], // C16 DSCR p1
+      [{ pre: "Up to", fig: "80%" }], // C7 MTX p3
     ],
   },
 ];
@@ -626,17 +560,13 @@ export const CONVENTIONAL_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Maximum LTV, purchase",
     value: [
-      { fig: "97%", text: "on a fixed-rate, 1-unit primary home, with at least one first-time buyer" }, // CSG p95, p99
-      { fig: "95%", text: "on a 2–4 unit primary home, or with an adjustable rate" }, // CSG p95
-      { fig: "90%", text: "on a second home" }, // CSG p96
-      { fig: "85%", text: "on a 1-unit investment property, 75% on 2–4 units" }, // CSG p96
+      { pre: "Up to", fig: "97%", text: "for first-time buyers. The property and how you'll use it set the limit for your loan" }, // CSG p95, p99
     ],
   },
   {
     label: "Cash-out refinance",
     value: [
-      { fig: "80%", text: "on a 1-unit primary home, 75% on 2–4 units" }, // CSG p95
-      { fig: "75%", text: "on a second home or 1-unit investment property, 70% on 2–4 investment units" }, // CSG p96
+      { pre: "Up to", fig: "80%", text: "LTV, set by the property and how you'll use it" }, // CSG p95–96
     ],
   },
   {
@@ -669,14 +599,12 @@ export const CONVENTIONAL_KEY_REQUIREMENTS: KeyRow[] = [
 export const FHA_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Min down payment",
-    value: ["3.5% (580+ FICO); 10% (500–579 FICO)"], // CSG p354 (unchanged wording from the page)
+    value: [{ fig: "3.5%", text: "with a qualifying credit score. A lower score needs a larger down payment." }], // CSG p354 note 3
   },
   {
     label: "Maximum LTV",
     value: [
-      { fig: "96.5%", text: "on a purchase with 580+ credit, 90% with a score of 500–579" }, // CSG p354
-      { fig: "97.75%", text: "on a rate/term refinance" }, // CSG p354
-      { fig: "80%", text: "on a cash-out refinance" }, // CSG p354
+      { pre: "Up to", fig: "96.5%", text: "on a purchase, set by your credit score" }, // CSG p354
     ],
   },
   {
@@ -690,8 +618,7 @@ export const FHA_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Mortgage insurance",
     value: [
-      { fig: "1.75%", text: "upfront, plus an annual premium of 0.50% to 0.75% on terms over 15 years" }, // CSG p355
-      "The annual premium runs 11 years at 90% LTV or less, and for the life of the loan above that.", // CSG p355
+      { fig: "1.75%", text: "upfront, plus an annual premium. How long the annual premium lasts depends on your down payment" }, // CSG p355
     ],
   },
   {
@@ -721,22 +648,19 @@ export const VA_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Maximum LTV",
     value: [
-      { fig: "100%", text: "on a purchase" }, // CSG p444
-      { fig: "100%", text: "on a cash-out refinance with 600+ credit and a conforming loan amount, or 90% from 580" }, // CSG p444
+      { pre: "Up to", fig: "100%", text: "on a purchase, and on a cash-out refinance with qualifying credit" }, // CSG p444
     ],
   },
   {
     label: "Min credit score",
     value: [
-      { fig: "580" }, // CSG p444
-      { fig: "600", text: "on a cash-out refinance above 90% LTV" }, // CSG p444
-      { fig: "640", text: "on a manufactured home" }, // CSG p444
+      { fig: "580", text: "and some loans, such as a larger cash-out refinance or a manufactured home, need a higher score" }, // CSG p444
     ],
   },
   {
     label: "Loan amount",
     value: [
-      { fig: "$40,000–$1.5M", text: "With full entitlement, VA county limits don't apply" }, // CSG p444, p449
+      { fig: "$40,000–$1.5M", text: "and with full entitlement, VA county limits don't apply" }, // CSG p444, p449
     ],
   },
   {
@@ -746,8 +670,8 @@ export const VA_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Funding fee",
     value: [
-      { fig: "2.15%", text: "on first use with no down payment, 3.3% on later use" }, // CSG p459
-      "Waived for active-duty Purple Heart recipients. Your Certificate of Eligibility shows whether you're exempt.", // CSG p459
+      { fig: "2.15%", text: "on first use with no down payment, and more on later use" }, // CSG p459
+      "Some borrowers are exempt. Your Certificate of Eligibility shows whether you are.", // CSG p459
     ],
   },
   {
@@ -771,7 +695,7 @@ export const USDA_KEY_REQUIREMENTS: KeyRow[] = [
   },
   {
     label: "Maximum loan",
-    value: [{ fig: "100%", text: "of the appraised value, plus the guarantee fee if you finance it" }], // CSG p493, p514
+    value: [{ pre: "Up to", fig: "100%", text: "of the appraised value, plus the guarantee fee if you finance it" }], // CSG p493, p514
   },
   {
     label: "Min credit score",
@@ -781,7 +705,7 @@ export const USDA_KEY_REQUIREMENTS: KeyRow[] = [
     label: "Debt-to-income",
     value: [
       "Set by GUS on an automated approval.", // CSG p506
-      { fig: "29% / 41%", text: "housing and total on a manual approval, up to 32% / 44% when every borrower has 680+ credit" }, // CSG p507
+      { pre: "Up to", fig: "41%", text: "of your monthly income on a manual approval, and a little more with strong credit" }, // CSG p507
     ],
   },
   {
@@ -813,10 +737,10 @@ export const AGENCY_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Max LTV, purchase",
     cells: [
-      [{ fig: "97%", text: "1-unit primary home, first-time buyer, fixed rate" }], // CSG p95, p99
-      [{ fig: "96.5%", text: "with 580+ credit, 90% at 500–579" }], // CSG p354
-      [{ fig: "100%" }], // CSG p444
-      [{ fig: "100%", text: "plus the financed guarantee fee" }], // CSG p493, p514
+      [{ pre: "Up to", fig: "97%", text: "for first-time buyers" }], // CSG p95, p99
+      [{ pre: "Up to", fig: "96.5%" }], // CSG p354
+      [{ pre: "Up to", fig: "100%" }], // CSG p444
+      [{ pre: "Up to", fig: "100%", text: "plus the financed guarantee fee" }], // CSG p493, p514
     ],
   },
   {
@@ -831,7 +755,7 @@ export const AGENCY_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Loan amount",
     cells: [
-      [{ fig: "$832,750", text: "1 unit, most counties; $1,249,125 in high-cost areas" }], // CSG p98
+      [{ pre: "Up to", fig: "$832,750", text: "in most counties, more in high-cost areas" }], // CSG p98
       ["Set by HUD, county by county"], // CSG p354
       [{ fig: "$40,000–$1.5M" }], // CSG p444
       ["Up to 100% of the appraised value"], // CSG p514
@@ -840,9 +764,9 @@ export const AGENCY_KEY_REQUIREMENTS: KeyRow[] = [
   {
     label: "Cash-out refinance",
     cells: [
-      [{ fig: "80%", text: "1-unit primary home" }], // CSG p95
-      [{ fig: "80%" }], // CSG p354
-      [{ fig: "100%", text: "with 600+ credit on a conforming loan, 90% from 580" }], // CSG p444
+      [{ pre: "Up to", fig: "80%" }], // CSG p95
+      [{ pre: "Up to", fig: "80%" }], // CSG p354
+      [{ pre: "Up to", fig: "100%", text: "with qualifying credit" }], // CSG p444
       ["None. Refinances of existing USDA loans only"], // CSG p493 note 2, p514
     ],
   },
