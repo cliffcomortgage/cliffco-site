@@ -42,7 +42,7 @@ const schema = [
     description: p.directAnswer,
     url: `/loans/${p.slug}/`,
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-08",
   }),
 ];
 
@@ -52,6 +52,8 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { CONDO_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 
 const propertyTypes = [
   {
@@ -111,6 +113,14 @@ const propertyTypes = [
           </article>
         </div>
       </Chapter>
+
+  <!-- KEY REQUIREMENTS -->
+  <KeyRequirements
+    title="Non-warrantable condos, co-ops and condotels, in numbers."
+    intro="What our Non-QM programs allow. Warrantable condos follow the standard conventional, FHA and VA rules."
+    caption="Condo, co-op and condotel key requirements"
+    rows={CONDO_KEY_REQUIREMENTS}
+  />
 
   <!-- PROPERTY TYPES -->
   <Chapter eyebrow="Property types we finance" title="When conventional lenders say no.">

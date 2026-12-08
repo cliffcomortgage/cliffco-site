@@ -27,7 +27,7 @@ const schema = [
     description: p.directAnswer,
     url: `/loans/${p.slug}/`,
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-08",
   }),
 ];
 
@@ -37,18 +37,10 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { FHA_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 import LoanCompare from "../../../components/asym/LoanCompare.astro";
 
-const glance = [
-  ["Min down payment", "3.5% (580+ FICO); 10% (500–579 FICO)"],
-  ["Min FICO", "No fixed minimum; set by the automated underwriting decision"],
-  ["2026 loan limit", "Set by HUD, county by county"],
-  ["Mortgage insurance", "1.75% UFMIP + annual MIP (typically for life of loan)"],
-  ["Gift funds", "Can cover the full down payment"],
-  ["Seller credits", "Up to 6% of the price toward closing costs"],
-  ["Property types", "Primary residence, 1–4 units"],
-  ["Max DTI", "Set by automated underwriting, with room for compensating factors"],
-];
 
 const whoFor = [
   { title: "First-time buyers with smaller savings", body: "Put 3.5% down, and let a gift from family or a down payment assistance program cover all of it." },
@@ -86,17 +78,9 @@ const whoFor = [
   <TermSheet>
     <FormCard slot="form" title="See what an FHA loan looks like for your situation." sub="Tell us your credit score, income, and target price and we'll show you what you'd qualify for." formSource="loan-fha" />
 
-    <Chapter eyebrow="FHA at a glance" title="Low down payment. Flexible credit.">
+    <KeyRequirements title="Low down payment. Flexible credit." caption="FHA loan key requirements" rows={FHA_KEY_REQUIREMENTS}>
         <p class="mt-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">{p.directAnswer}</p>
-        <dl class="mt-8 border-t border-[var(--color-ink)]">
-          {glance.map(([k, v]) => (
-            <div class="grid sm:grid-cols-[minmax(0,11rem)_1fr] gap-x-6 gap-y-1 py-4 border-b border-black/15">
-              <dt class="font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)] pt-1">{k}</dt>
-              <dd class="text-[var(--color-text)]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </Chapter>
+      </KeyRequirements>
 
   <!-- WHO IT'S FOR -->
   <Chapter eyebrow="Who it's for" title="Made for getting started." wide>

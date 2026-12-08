@@ -9,7 +9,7 @@ import { mortgageLoanSchema, faqPageSchema, articleSchema } from "../../../lib/s
 const p = product("dscr")!;
 
 const faq = [
-  { question: "What is a DSCR loan?", answer: "A DSCR (Debt-Service Coverage Ratio) loan is a mortgage for real estate investors that qualifies the borrower based on the rental income of the subject property, not the borrower's personal income. The qualifying ratio is monthly rent divided by monthly principal-and-interest, taxes, insurance, and HOA (PITIA). Most DSCR programs accept ratios from 0.75 (with strong reserves) up to 1.25+ for best pricing." },
+  { question: "What is a DSCR loan?", answer: "A DSCR (Debt-Service Coverage Ratio) loan is a mortgage for real estate investors that qualifies the borrower based on the rental income of the subject property, not the borrower's personal income. The qualifying ratio is monthly rent divided by monthly principal-and-interest, taxes, insurance, and HOA (PITIA). Most DSCR programs accept ratios from 0.75 on a long-term rental (below 1.00 the maximum loan-to-value is lower) up to 1.25+ for best pricing." },
   { question: "How is DSCR calculated?", answer: "DSCR = Monthly Rent ÷ Monthly PITIA. For a $2,500/mo long-term rental with $2,000/mo PITIA, the DSCR is 1.25. On a short-term rental the gross rent is reduced by a 20% expense factor first, so plan on the deducted figure rather than your gross projection. Cliffco can use long-term lease income or short-term-rental projections (AirDNA-supported for STR markets like Orlando)." },
   { question: "Are Airbnb / short-term rentals eligible?", answer: "Yes, with conditions. Gross short-term rental income is reduced by a 20% expense factor, minimums start at 1.00 and reach 1.25 on one program, and we need third-party evidence that the local municipality allows short-term rentals (New York City's five boroughs are not eligible). For an existing rental we use the trailing 12 months of operating statements or deposits. For a new purchase we can use market projections, though having under a year of operating experience is handled as an exception rather than a standard approval." },
   { question: "Can I close in an LLC?", answer: "Yes. Cliffco's DSCR loans allow vesting in an LLC (or in a personal name), a common preference among investors building portfolios. We provide the documentation requirements at the application stage." },
@@ -25,7 +25,7 @@ const schema = [
     description: p.directAnswer,
     url: `/loans/${p.slug}/`,
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-08",
   }),
 ];
 import TermSheetHero from "../../../components/asym/TermSheetHero.astro";
@@ -34,6 +34,8 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { DSCR_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 
 const fits = [
   { href: "/locations/florida/", title: "Disney-area STR (Orlando metro)", body: "Polk County (Reunion, ChampionsGate, Davenport) and parts of Osceola allow short-term rentals. Cliffco's Florida team handles DSCR + STR projections daily." },
@@ -82,6 +84,14 @@ const fits = [
           <a href="/mortgage-guides/calculators/dscr/" class="btn btn-primary mt-6 !bg-white !text-[var(--color-ink)] hover:!bg-white/85">Open the DSCR calculator →</a>
         </div>
       </Chapter>
+
+  <!-- KEY REQUIREMENTS -->
+  <KeyRequirements
+    title="DSCR loan requirements, in numbers."
+    intro="The headline figure for each requirement. Your credit score, loan amount and property set the limit for your loan."
+    caption="DSCR loan key requirements"
+    rows={DSCR_KEY_REQUIREMENTS}
+  />
 
   <!-- WHERE WE LEND -->
   <Chapter eyebrow="Where Cliffco lends DSCR" title="Strong fits." wide>

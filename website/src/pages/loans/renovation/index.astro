@@ -28,7 +28,7 @@ const schema = [
     description: p.directAnswer,
     url: `/loans/${p.slug}/`,
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-08",
   }),
 ];
 
@@ -38,6 +38,8 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { RENOVATION_COLUMNS, RENOVATION_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 
 const programs = RENOVATION_PROGRAMS;
 
@@ -113,6 +115,14 @@ const steps = [
           ))}
         </div>
       </Chapter>
+
+  <!-- KEY REQUIREMENTS -->
+  <KeyRequirements
+    title="The five programs, side by side."
+    caption="Renovation loan key requirements, by program"
+    columns={RENOVATION_COLUMNS}
+    rows={RENOVATION_KEY_REQUIREMENTS}
+  />
 
   <!-- WHICH ONE FITS -->
   <Chapter eyebrow="Which one fits" title="Match the loan to the project.">

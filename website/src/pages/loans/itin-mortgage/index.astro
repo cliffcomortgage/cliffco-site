@@ -46,7 +46,7 @@ const schema = [
     description: p.directAnswer,
     url: `/loans/${p.slug}/`,
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-08",
   }),
 ];
 import TermSheetHero from "../../../components/asym/TermSheetHero.astro";
@@ -55,23 +55,14 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { ITIN_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 
 const whoQualifies = [
   { title: "Immigrants and non-residents", body: "Foreign-born borrowers living in the US who file taxes with an ITIN and have no Social Security number, regardless of immigration status." },
   { title: "Self-employed ITIN holders", body: "Business owners and self-employed individuals who earn income in the US, file with an ITIN, and can document income through 12 months of bank statements, 1099s, or a profit and loss statement prepared by a tax professional." },
   { title: "First-time homebuyers", body: "Buyers purchasing a primary residence for the first time, regardless of immigration status. ITIN loans are available for primary homes, second homes, and investment properties." },
   { title: "Real estate investors", body: "Borrowers looking to purchase investment or rental properties using ITIN documentation. Multi-unit properties and condos are eligible, with 30% down on an investment property." },
-];
-const numbers = [
-  ["Min down payment", "20% primary (25% at 680 FICO) / 30% second home or investment"],
-  ["Credit requirement", "680+ FICO with a U.S. credit report and 12-month housing history"],
-  ["Income documentation", "12 months of bank statements, 1099s, W-2, tax return, or a third-party P&L"],
-  ["Loan amounts", "$100K–$1.5M"],
-  ["Max cash-out", "$500K"],
-  ["Max DTI", "50%"],
-  ["Reserves", "3 months PITIA; 6 months on cash-out, second home, or investment"],
-  ["Property types", "SFR, PUD, townhome, 2–4 unit, condo"],
-  ["Occupancy", "Primary, second home, investment"],
 ];
 ---
 
@@ -101,19 +92,11 @@ const numbers = [
   <TermSheet>
     <FormCard slot="form" title="Questions about ITIN mortgage programs?" sub="Tell us your situation and we'll walk you through which ITIN loan programs are available in your state." formSource="loan-itin" />
 
-    <Chapter eyebrow="The numbers" title="What to expect.">
+    <KeyRequirements title="What to expect." caption="ITIN mortgage key requirements" rows={ITIN_KEY_REQUIREMENTS}>
         <p class="mt-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">{p.directAnswer}</p>
         <p class="mt-4 text-[var(--color-text-muted)]">Final terms depend on documentation type, property use, FICO equivalent, and LTV.</p>
-        <dl class="mt-8 border-t border-[var(--color-ink)]">
-          {numbers.map(([k, v]) => (
-            <div class="grid sm:grid-cols-[minmax(0,11rem)_1fr] gap-x-6 gap-y-1 py-4 border-b border-black/15">
-              <dt class="font-mono font-medium text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink)] pt-1">{k}</dt>
-              <dd class="text-[var(--color-text)]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="text-xs text-[var(--color-text-muted)] mt-4 leading-relaxed">The chart above is for illustrative purposes only. This is not a commitment to lend or extend credit. Restrictions may apply. All loans are subject to credit and underwriting approval. Not all loan products are available in all states. Rates may not be available at time of application. Information and/or data are subject to change without notice.</p>
-      </Chapter>
+        <p slot="after" class="text-xs text-[var(--color-text-muted)] mt-4 leading-relaxed">The chart above is for illustrative purposes only. This is not a commitment to lend or extend credit. Restrictions may apply. All loans are subject to credit and underwriting approval. Not all loan products are available in all states. Rates may not be available at time of application. Information and/or data are subject to change without notice.</p>
+      </KeyRequirements>
 
   <!-- WHO QUALIFIES -->
   <Chapter eyebrow="Who qualifies" title="No SSN? You still have options." wide>

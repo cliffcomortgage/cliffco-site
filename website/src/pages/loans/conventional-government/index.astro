@@ -40,7 +40,7 @@ const schema = [
     description: "Compare Cliffco's conventional, FHA, VA, and USDA loan programs side by side. Down payments, credit requirements, mortgage insurance, and which program fits your situation.",
     url: "/loans/conventional-government/",
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-08",
   }),
 ];
 
@@ -75,12 +75,12 @@ const programs = [
     name: "VA",
     tag: "Department of Veterans Affairs",
     href: "/loans/va/",
-    blurb: "Zero-down financing for eligible veterans, active-duty service members, and surviving spouses. No PMI, no loan limit with full entitlement. One of the best mortgage programs available.",
+    blurb: "Zero-down financing for eligible veterans, active-duty service members, and surviving spouses. No PMI, and with full entitlement no VA county loan limit. One of the best mortgage programs available.",
     specs: [
       { label: "Down payment", value: "0% with full entitlement" },
       { label: "Mortgage insurance", value: "None (funding fee applies; waived for 10%+ disability)" },
       { label: "Funding fee", value: "2.15% first use; 3.3% subsequent (0% down)" },
-      { label: "Loan limit", value: "No cap with full entitlement (as of 2020)" },
+      { label: "Loan limit", value: "Up to $1.5M with full entitlement" },
       { label: "Best for", value: "Veterans, active duty, surviving spouses" },
     ],
   },
@@ -92,7 +92,7 @@ const programs = [
     specs: [
       { label: "Down payment", value: "0%" },
       { label: "Guarantee fee", value: "1% upfront + 0.35% annual" },
-      { label: "Income limit", value: "115% of area median income (varies by county)" },
+      { label: "Income limit", value: "Set by USDA for each county and household size" },
       { label: "Property eligibility", value: "USDA-designated rural and suburban areas" },
       { label: "Best for", value: "Buyers in eligible areas who meet income limits" },
     ],
@@ -105,6 +105,8 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { AGENCY_COLUMNS, AGENCY_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 ---
 
 <Layout
@@ -175,6 +177,15 @@ import CtaBand from "../../../components/asym/CtaBand.astro";
       ))}
     </div>
   </Chapter>
+
+  <!-- KEY REQUIREMENTS -->
+  <KeyRequirements
+    title="The four programs, side by side."
+    intro="The headline figure for each requirement."
+    caption="Conventional, FHA, VA and USDA key requirements"
+    columns={AGENCY_COLUMNS}
+    rows={AGENCY_KEY_REQUIREMENTS}
+  />
 
   <!-- FAQ -->
   <Chapter eyebrow="FAQ" title="Questions about conventional and government programs.">

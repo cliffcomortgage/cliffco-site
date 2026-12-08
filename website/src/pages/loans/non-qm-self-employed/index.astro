@@ -32,7 +32,7 @@ const faq = [
   {
     question: "How much down payment do I need for a Non-QM loan?",
     answer:
-      "Most Cliffco Non-QM programs require 10%-25% down. Bank statement loans for purchases commonly start at 10% down with 680+ FICO; investor-purpose programs and lower FICO files require 20%-25%. Cash-out refinances typically allow up to 75%-80% LTV, depending on FICO and loan amount.",
+      "It depends on the program, your credit and the property. We quote Non-QM leverage as a maximum loan-to-value (LTV), and your down payment covers the rest. A primary-home purchase can go up to 90% LTV. Second homes, investment properties and cash-out refinances top out lower, and your credit score and loan amount set the limit for your loan.",
   },
   {
     question: "Can I qualify for a Non-QM loan with an ITIN instead of an SSN?",
@@ -49,7 +49,7 @@ const schema = [
     description: p.directAnswer,
     url: `/loans/${p.slug}/`,
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-08",
   }),
 ];
 import TermSheetHero from "../../../components/asym/TermSheetHero.astro";
@@ -58,6 +58,8 @@ import Chapter from "../../../components/asym/Chapter.astro";
 import FormCard from "../../../components/asym/FormCard.astro";
 import FaqList from "../../../components/asym/FaqList.astro";
 import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { NONQM_KEY_REQUIREMENTS } from "../../../data/key-requirements";
 
 const whoQualifies = [
   { title: "Self-employed (2+ years)", body: "Most programs require 2 years of self-employment history. Qualifying income is calculated from 12 or 24 months of business or personal bank deposits, net of expense factors. In certain scenarios, 1 year may be accepted." },
@@ -69,7 +71,7 @@ const whoQualifies = [
 ];
 const programs = [
   { name: "12 / 24-month bank statement loan", body: "For self-employed borrowers; income is calculated from gross deposits less an industry expense factor or a CPA letter. 12-month is available for established businesses; 24-month allows lower rates." },
-  { name: "P&L only", body: "Income comes from a CPA / tax-preparer-prepared profit-and-loss statement covering the most recent 12-24 months. Best for owners whose tax-return income is depressed by depreciation or reinvestment." },
+  { name: "P&L only", body: "Income comes from a CPA / tax-preparer-prepared profit-and-loss statement covering the most recent 12 months. Best for owners whose tax-return income is depressed by depreciation or reinvestment." },
   { name: "1099 only", href: "/loans/1099-mortgage/", body: "For independent contractors paid via 1099. Qualifying income is the 1099 totals net of an expense factor; only 1099 transcripts required." },
   { name: "Asset utilization / asset depletion", href: "/loans/asset-utilization-mortgage/", body: "Qualifying income is derived from verified liquid assets (checking, savings, brokerage, IRA) divided over a program period. Can stand alone as sole income or be layered on top of any other documented income, useful for retirees, borrowers with income gaps, and anyone whose assets can strengthen their qualifying file." },
   { name: "ITIN mortgage", href: "/loans/itin-mortgage/", body: "Mortgages for borrowers without an SSN, using an Individual Taxpayer Identification Number. Documentation parallels other Non-QM programs (bank statements or 1099s), plus ITIN and identity verification." },
@@ -100,7 +102,7 @@ const pricingFactors = [
     lead={p.oneLiner}
     facts={[
       { label: "Qualify with", value: "Bank statements, 1099s, P&L, or assets" },
-      { label: "Programs", value: "Seven Non-QM options" },
+      { label: "Programs", value: "Six Non-QM options" },
       { label: "Tax returns", value: "Not required" },
     ]}
   >
@@ -127,6 +129,14 @@ const pricingFactors = [
         </dl>
         <p class="text-xs text-[var(--color-text-muted)] mt-4 leading-relaxed">This is not a commitment to lend or extend credit. Restrictions may apply. All loans are subject to credit and underwriting approval. Not all loan products are available in all states. Information and/or data are subject to change without notice.</p>
       </Chapter>
+
+  <!-- KEY REQUIREMENTS -->
+  <KeyRequirements
+    title="Bank statement, 1099 and P&L loans, in numbers."
+    intro="The headline figure for each requirement. Your credit score, loan amount and property set the limit for your loan. ITIN and foreign national loans have their own pages."
+    caption="Non-QM self-employed loan key requirements"
+    rows={NONQM_KEY_REQUIREMENTS}
+  />
 
   <!-- WHO QUALIFIES -->
   <Chapter eyebrow="Who qualifies" title="If a bank pre-declined you, start here." wide>
