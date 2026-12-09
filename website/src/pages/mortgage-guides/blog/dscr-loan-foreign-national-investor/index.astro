@@ -22,7 +22,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <p class="mt-8 font-bold">For the International Investor Who Wants US Rental Property Without the Documentation Headache</p>
 
-    <p class="mt-4">If you live outside the United States and want to purchase a rental property here as an investment, the documentation challenge of a standard foreign national loan (foreign income verification, translated tax returns, home country credit reports) can feel like a significant obstacle. A DSCR loan removes most of that obstacle. Because a DSCR loan qualifies the property on its rental income rather than the borrower on their personal income, much of the documentation complexity that applies to owner-occupied foreign national loans simply doesn't apply.</p>
+    <p class="mt-4">If you live outside the United States and want to purchase a rental property here as an investment, the documentation challenge of a standard foreign national loan (foreign income verification, translated tax returns, home country credit reports) can feel like a significant obstacle. A DSCR loan removes most of that obstacle. Because a DSCR loan qualifies the property on its rental income rather than the borrower on their personal income, much of the documentation complexity of an income-qualified foreign national loan simply doesn't apply.</p>
 
     <h2 class="mt-10">Why DSCR Works Particularly Well for Foreign National Investors</h2>
 
@@ -38,13 +38,13 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <p class="mt-4">DSCR is calculated by dividing the property's monthly gross rental income by its total monthly payment including principal, interest, taxes, insurance, and any HOA dues. A ratio of 1.00 means the rental income exactly covers the payment, and that is the line Cliffco's matrix splits on: at or above it you reach our highest loan-to-values. Properties below 1.00 still qualify, at a lower loan-to-value that means a larger down payment.</p>
 
-    <p class="mt-4">For foreign national borrowers specifically, down payment requirements on DSCR loans are typically higher than for US-based borrowers, often 25 to 40% depending on the lender and the property. That higher equity position reduces the lender's risk in the absence of full US borrower documentation.</p>
+    <p class="mt-4">For foreign national borrowers, the loan covers a smaller share of the value than it would for a U.S. borrower: no more than 75% on our foreign national DSCR program, and less on larger loans, on a cash-out refinance, or when the rent doesn't fully cover the payment. That higher equity position reduces the lender's risk in the absence of full US borrower documentation.</p>
 
     <h2 class="mt-10">What to Do, In Order</h2>
 
     <ol class="mt-4 list-decimal list-inside space-y-2">
       <li><strong>Identify the target property and calculate its DSCR before you choose a lender.</strong> Divide the monthly market rent by the estimated total monthly payment at current rates. If the ratio is 1.00 or higher you reach Cliffco's top loan-to-value tier. If it's below that, ask how the lender handles lower-ratio properties before you proceed; we lend there at a lower loan-to-value.</li>
-      <li><strong>Confirm your down payment capacity.</strong> Foreign national DSCR loans typically require 25 to 40% down. Know that number before you finalize a purchase price.</li>
+      <li><strong>Confirm your down payment capacity.</strong> Our foreign national DSCR loans lend up to 75% of the value, less on larger loans. Know your number before you finalize a purchase price.</li>
       <li><strong>Document your down payment funds clearly.</strong> As with all foreign national programs, lenders will want to see the source and history of the funds you're bringing to closing. Bank statements showing the funds held over a period of time are the standard requirement.</li>
       <li><strong>Ask lenders specifically whether they offer DSCR loans to foreign nationals.</strong> Not all DSCR lenders extend the product to international buyers. Finding one who does before you invest time in the process is the right first step.</li>
       <li><strong>Understand the reserve requirement.</strong> DSCR lenders typically require several months of total monthly payments held in reserves after closing. For foreign national borrowers, that requirement is often higher. Factor that into your total capital planning before you commit to a purchase price.</li>
@@ -85,6 +85,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
         </div>
         <button id="art-dscr-btn" class="btn btn-primary mt-5">Calculate DSCR</button>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed"><strong>Assumptions:</strong> DSCR is gross rent divided by principal and interest plus taxes, insurance and HOA. The verdict reads strong coverage at 1.25 or more and Cliffco's top tier at 1.00 or more; below 1.00 is still eligible on long-term rentals, at a lower loan-to-value. On a short-term rental Cliffco cuts gross rent by 20% before the ratio is figured, so enter 80% of your projected rent.</p>
 
         <div id="art-dscr-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">
@@ -184,7 +185,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
     cfEl.className = "text-2xl font-bold mt-1 " + (cashflow >= 0 ? "text-green-600" : "text-red-600");
 
     let verdict = "";
-    if (dscr >= 1.25)     verdict = "Strong cash flow. This clears every tier on Cliffco's DSCR matrix, including the 1.25 minimum on loans between $100,000 and $150,000.";
+    if (dscr >= 1.25)     verdict = "Strong coverage. This clears every DSCR tier on Cliffco's matrix.";
     else if (dscr >= 1.0) verdict = "This qualifies in Cliffco's top DSCR tier. At 1.00 or better you reach the highest loan-to-values on our matrix.";
     else                  verdict = "Under 1.00, which is still eligible. Cliffco prices a tier specifically for DSCR below 1.00, at a lower loan-to-value - a larger down payment, not a decline.";
 

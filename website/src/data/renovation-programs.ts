@@ -30,7 +30,7 @@ export type RenovationProgram = {
 const FHA_MI = "FHA MIP (typically for life of loan)";
 const CONV_DOWN = "From 3% first-time buyers; 5% primary; 10% second home; 15% investment";
 const CONV_CONSULTANT = "Required above $75,000 of repairs, or for any structural work";
-const CONV_CAP = "Up to 75% of the as-improved appraised value";
+const CONV_CAP = "Up to 75% of the as-completed value, or of the price plus the renovation if that's less";
 
 export const RENOVATION_PROGRAMS: RenovationProgram[] = [
   {
@@ -116,7 +116,7 @@ export const RENOVATION_PROGRAMS: RenovationProgram[] = [
     summary: "0% down with full entitlement and no monthly MI, but the tightest scope and schedule.",
     rows: [
       ["Down payment", "0% on a purchase with full entitlement"],
-      ["Renovation costs", "$75,000 or 35% of the after-renovation value, whichever is less, plus fees"],
+      ["Renovation costs", "Up to $75,000 in repairs, plus allowable fees"],
       ["Min credit score", "640 (1–2 units); 660 (3–4 units)"],
       ["Refinance LTV", "Capped at 90%"],
       ["Structural work", "Non-structural, except ADA and accessibility work"],

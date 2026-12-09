@@ -7,11 +7,11 @@ import PostHog from "../../components/posthog.astro";
 const faq = [
   { q: "What is a HELOC?", a: "A home equity line of credit (HELOC) is a loan secured by the equity in your home. It sits behind your existing mortgage as a second lien, which means your first mortgage, and its rate, stays exactly as it is. You draw funds from the line and repay them over the loan term." },
   { q: "Does a HELOC replace my current mortgage?", a: "No. A HELOC is a second lien, so your existing first mortgage and its rate are untouched. That makes a HELOC especially useful if you locked a low first-mortgage rate and don't want to give it up with a cash-out refinance." },
-  { q: "Is the rate fixed or variable?", a: "Cliffco's HELOC is a variable-rate line tied to the Wall Street Journal Prime Rate plus a margin, so your rate can adjust monthly as Prime moves (with a 4% floor and an 18% lifetime cap). That's standard for a HELOC. If a fixed rate matters more to you, Cliffco's cash-out refinance option comes with fixed-rate terms instead — Mitch can walk through both." },
-  { q: "How much can I borrow with a HELOC?", a: "Lines range from $50,000 to $1,000,000. Your maximum depends on how much equity you have, your credit profile, and the combined loan-to-value ratio of your first mortgage plus the new line." },
-  { q: "Is there a minimum draw amount?", a: "Yes. At closing you're required to draw at least 80% of your approved line, with a minimum initial draw of $50,000. If you're looking for a smaller amount, Mitch can talk through whether a HELOC or another option fits better." },
-  { q: "How can a HELOC be approved in five minutes?", a: "The application uses automated income, credit, and property verification instead of a manual underwriting queue. Approval may be granted in five minutes but is ultimately subject to verification of income and employment, as well as verification that the property is in at least average condition with a property condition report." },
-  { q: "How fast can I receive the funds?", a: "Funding can happen in as few as five business days after approval, assuming the loan closes with our remote online notary. Funding timelines may be longer for properties in counties that do not permit recording of e-signatures or that otherwise require an in-person closing." },
+  { q: "Is the rate fixed or variable?", a: "Cliffco's HELOC is a variable-rate line tied to the Wall Street Journal Prime Rate plus a margin, so your rate can adjust monthly as Prime moves, subject to a floor and a lifetime cap disclosed at closing. That's standard for a HELOC. If a fixed rate matters more to you, Cliffco's cash-out refinance option comes with fixed-rate terms instead — Mitch can walk through both." },
+  { q: "How much can I borrow with a HELOC?", a: "Lines run from $20,000 to $750,000, depending on the program. Your maximum depends on how much equity you have, your credit profile, and the combined loan-to-value ratio of your first mortgage plus the new line, up to 90% on a primary home." },
+  { q: "Is there a minimum draw amount?", a: "Yes. At closing you're required to draw at least 75% of your approved line, depending on the program, and interest accrues on what you draw. If you're looking for a smaller amount, Mitch can talk through whether a HELOC or another option fits better." },
+  { q: "How does the draw period work?", a: "You have an interest-only draw period at the start, 3, 5 or 10 years depending on the program, followed by a repayment period during which the balance is paid down and no new draws are allowed. Mitch will confirm the exact structure before you commit." },
+  { q: "Are there prepayment penalties?", a: "No. There is no prepayment penalty on Cliffco's HELOC, so you can pay the balance down or off on your own schedule." },
   { q: "What can I use HELOC funds for?", a: "Common uses are home renovations, consolidating higher-interest debt, education costs, and major purchases. Because the line is secured by your home, the rate is typically far lower than credit cards or personal loans." },
   { q: "What is a home equity loan (HELOAN)?", a: "A home equity loan, or HELOAN, is a second mortgage that gives you a single lump sum at a fixed rate, repaid over a set term (10, 15, 20, 25, or 30 years). Like a HELOC, it's a second lien behind your existing mortgage, so your first mortgage and its rate stay untouched — the difference is a HELOAN gives you one fixed payment instead of a variable-rate line you draw from as needed." },
   { q: "HELOC or home equity loan (HELOAN): which is right for me?", a: "Both leave your first mortgage untouched. A HELOC gives you a flexible, variable-rate line you draw from over time — useful if you don't know the exact amount you'll need, like an ongoing renovation. A HELOAN gives you one lump sum at a fixed rate with a predictable payment — useful if you know exactly how much you need today. Mitch can help you decide." },
@@ -21,7 +21,7 @@ const faq = [
   { q: "How much can I cash out with a refinance?", a: "Cliffco's cash-out refinance programs go up to 80% loan-to-value, depending on your credit profile and loan amount." },
 ];
 
-const directAnswer = "Minnesota homeowners looking to access their home's equity generally have three options: a HELOC, a variable-rate line of credit that leaves your first mortgage untouched; a home equity loan (HELOAN), a fixed-rate lump sum that also leaves your first mortgage untouched; or a cash-out refinance, which replaces your first mortgage with a new, larger one. Cliffco offers all three — a HELOC with lines from $50,000 to $1,000,000, a HELOAN from $50,000 to $750,000, and cash-out refinancing up to 80% LTV — fully online, originated locally from Cliffco's Excelsior, MN branch.";
+const directAnswer = "Minnesota homeowners looking to access their home's equity generally have three options: a HELOC, a variable-rate line of credit that leaves your first mortgage untouched; a home equity loan (HELOAN), a fixed-rate lump sum that also leaves your first mortgage untouched; or a cash-out refinance, which replaces your first mortgage with a new, larger one. Cliffco offers all three — a HELOC with lines from $20,000 to $750,000, a HELOAN from $50,000 to $750,000, and cash-out refinancing up to 80% LTV — originated locally from Cliffco's Excelsior, MN branch.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -93,7 +93,7 @@ const faqSchema = {
                 Access your home's equity. Your way.
               </h1>
               <p class="lead mt-5 text-white/85 max-w-lg">
-                Cliffco offers three paths to your home's equity: a HELOC or home equity loan (HELOAN) that both leave your first mortgage untouched, or a cash-out refinance up to 80% loan-to-value. Fully online, originated locally from our Excelsior office.
+                Cliffco offers three paths to your home's equity: a HELOC or home equity loan (HELOAN) that both leave your first mortgage untouched, or a cash-out refinance up to 80% loan-to-value. Originated locally from our Excelsior office.
               </p>
               <div class="mt-8">
                 <div class="flex flex-col sm:flex-row gap-3">
@@ -104,7 +104,7 @@ const faqSchema = {
                     (952) 454-6635
                   </a>
                 </div>
-                <p class="mt-3 text-sm text-white/60">Approval decision in as little as 5 minutes.* No cost to check.</p>
+                <p class="mt-3 text-sm text-white/60">No cost to check.</p>
               </div>
               <div class="mt-10 flex items-center gap-4">
                 <img
@@ -123,8 +123,8 @@ const faqSchema = {
                 {[
                   "HELOC & HELOAN: your first mortgage and its rate stay untouched",
                   "Cash-out refinance: up to 80% loan-to-value",
-                  "HELOC $50K–$1M · HELOAN $50K–$750K",
-                  "Fully online, with a remote notary closing",
+                  "HELOC $20K–$750K · HELOAN $50K–$750K",
+                  "No prepayment penalty on the HELOC",
                 ].map((item) => (
                   <li class="flex items-start gap-3 text-white/80">
                     <svg class="w-5 h-5 shrink-0 text-[var(--color-ice-blue)] mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
@@ -183,12 +183,13 @@ const faqSchema = {
           </div>
           <dl class="space-y-3">
             {[
-              ["Approval decision", "In as little as 5 minutes*"],
-              ["Funding", "In as few as 5 business days*"],
-              ["Line amounts", "$50,000–$1,000,000"],
-              ["Rate structure", "Variable"],
+              ["Line amounts", "$20,000–$750,000, by program"],
+              ["Rate structure", "Variable, tied to WSJ Prime"],
+              ["Maximum CLTV", "Up to 90% on a primary home"],
+              ["Draw at closing", "At least 75% of the line, by program"],
+              ["Draw period", "3, 5 or 10 years, by program"],
               ["First mortgage", "Unchanged; the line is a second lien"],
-              ["Process", "Fully online, remote notary closing"],
+              ["Prepayment penalty", "None"],
             ].map(([dt, dd]) => (
               <div class="flex justify-between border-b border-[var(--color-mist-gray)] pb-2">
                 <dt class="text-[var(--color-ink)] font-medium">{dt}</dt>
@@ -207,8 +208,8 @@ const faqSchema = {
           <div class="mt-10 grid gap-6 md:grid-cols-3">
             <div class="card">
               <h3 class="font-semibold text-[var(--color-ink)]" style="font-size: 1.15rem;">HELOC</h3>
-              <p class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">A revolving line behind your existing mortgage. Your first mortgage and its rate stay exactly as they are. Draw what you need over time, though 80% is required upfront. Good for costs that add up over years, not a single project.</p>
-              <p class="mt-4 text-sm font-medium text-[var(--color-ink)]">Variable rate &middot; lines from $50,000 to $1,000,000</p>
+              <p class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">A revolving line behind your existing mortgage. Your first mortgage and its rate stay exactly as they are. Draw what you need over time, though at least 75% is drawn at closing. Good for costs that add up over years, not a single project.</p>
+              <p class="mt-4 text-sm font-medium text-[var(--color-ink)]">Variable rate &middot; lines from $20,000 to $750,000</p>
             </div>
             <div class="card">
               <h3 class="font-semibold text-[var(--color-ink)]" style="font-size: 1.15rem;">Home Equity Loan (HELOAN)</h3>
@@ -310,7 +311,7 @@ const faqSchema = {
       <section class="bg-white py-8">
         <div class="container-wide">
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
-            *Approval may be granted in five minutes but is ultimately subject to verification of income and employment, as well as verification that the property is in at least average condition with a property condition report. Five business day funding timeline assumes closing the loan with our remote online notary. Funding timelines may be longer for loans secured by properties located in counties that do not permit recording of e-signatures or that otherwise require an in-person closing. The HELOC's interest rate is variable, tied to the Wall Street Journal Prime Rate plus a margin, subject to a 4% floor and an 18% lifetime cap (may vary by state); your rate and payment may increase or decrease over the life of the line.
+            The HELOC's interest rate is variable, tied to the Wall Street Journal Prime Rate plus a margin, and is subject to a floor and a lifetime cap disclosed to you at closing; your rate and payment may increase or decrease over the life of the line. Approval is subject to verification of income and employment, and to verification that the property is in average or better condition with a property condition report. A substantial initial draw is required at closing, and interest accrues on the amount drawn. Line amounts, terms, and availability vary by program, property type, and state. This is not a commitment to lend or extend credit. All loans are subject to credit and underwriting approval.
           </p>
         </div>
       </section>

@@ -38,7 +38,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <h2 class="mt-10">How Business Bank Statement Loans Are Structured</h2>
 
-    <p class="mt-4">Most programs require 12 or 24 months of business bank statements, with 24 months generally producing more favorable results because it smooths out irregular months and demonstrates sustained deposit history. You'll need to show that the deposits are consistent with business operations, not one-time transfers or non-recurring events.</p>
+    <p class="mt-4">Programs accept either 12 or 24 months of business bank statements. Twenty-four months can smooth out a slow stretch, but if your deposits have been falling, only the most recent 12 months are used to qualify. You'll need to show that the deposits are consistent with business operations, not one-time transfers or non-recurring events.</p>
 
     <p class="mt-4">You'll typically need to document that you own the business, provide a business license or CPA letter confirming self-employment, and show that the account reflects genuine business income rather than personal transfers from other accounts.</p>
 
@@ -89,7 +89,8 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
           <div>
             <label for="art-se-ratio" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Business expense ratio (%)</label>
-            <input id="art-se-ratio" type="number" value="40" min="0" max="90" step="5" class="art-calc-input" />
+            <input id="art-se-ratio" type="number" value="50" min="0" max="90" step="5" class="art-calc-input" />
+            <p class="text-xs text-[var(--color-text-muted)] mt-1">Lenders apply an expense factor to deposits. It depends on your business type and employee count: a low-overhead service business is usually lower than a product or contracting business. 50% is a reasonable starting estimate.</p>
           </div>
         </div>
         <button id="art-se-btn" class="btn btn-primary mt-5">Compare My Income</button>
@@ -112,7 +113,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
                 <p id="art-se-rec" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
               </div>
             </div>
-            <p class="mt-3 text-xs text-[var(--color-text-muted)]">Conventional path uses 24-month average (or lower year if declining). Bank statement path uses deposits minus expense ratio, annualized. Both are estimates. Actual lender guidelines vary.</p>
+            <p class="mt-3 text-xs text-[var(--color-text-muted)]">Conventional path uses 24-month average (or lower year if declining). Bank statement path uses deposits minus expense ratio, annualized. A path is recommended only when it shows at least 10% more monthly income than the other; closer than that, compare both. Both are estimates. Actual lender guidelines vary.</p>
           </div>
 
           <div class="mt-4 p-5 bg-[var(--color-ink)] flex flex-col sm:flex-row sm:items-center gap-4 justify-between">

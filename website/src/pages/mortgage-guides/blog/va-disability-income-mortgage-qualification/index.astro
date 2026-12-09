@@ -3,6 +3,7 @@ import BlogLayout from "../../../../layouts/BlogLayout.astro";
 import ArticleHero from "../../../../components/asym/ArticleHero.astro";
 import ArticleBody from "../../../../components/asym/ArticleBody.astro";
 import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { RATE_ASSUMPTIONS, RATE_DISCLOSURE } from "../../../../data/rate-assumptions";
 ---
 
 <BlogLayout
@@ -32,7 +33,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <h2 class="mt-10">The Funding Fee Exemption Most Veterans Miss</h2>
 
-    <p class="mt-4">Veterans with a disability rating most commonly miss one specific benefit. Veterans who have a service-connected disability rating of 10% or higher are completely exempt from the VA funding fee. That fee, which ranges depending on the loan scenario, represents a meaningful cost savings at closing. For veterans who are unsure whether their disability rating qualifies them for the exemption, a VA-experienced lender can verify their status before closing.</p>
+    <p class="mt-4">Veterans with a disability rating most commonly miss one specific benefit. Some veterans don't pay the VA funding fee at all, including active-duty Purple Heart recipients. That fee, which ranges depending on the loan scenario, represents a meaningful cost savings at closing. Your Certificate of Eligibility (COE) shows whether you're exempt, so check it before closing; a VA-experienced lender can help you read it.</p>
 
     <p class="mt-4">The exemption applies to surviving spouses of veterans who died in service or from a service-connected disability as well, which is covered in more detail in the surviving spouse article in this series.</p>
 
@@ -49,14 +50,14 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
     <ol class="mt-4 list-decimal list-inside space-y-2">
       <li><strong>Tell your lender about your VA disability compensation at the start of the process.</strong> It should be included in your qualifying income from the beginning, not added later as an afterthought.</li>
       <li><strong>Ask your lender specifically whether they are grossing up your disability income.</strong> If they aren't, ask why. For most non-taxable income including VA disability compensation, a gross-up is standard practice and increases your qualifying income.</li>
-      <li><strong>Confirm your funding fee exemption status before closing.</strong> If you have a service-connected disability rating of 10% or higher, you should not be paying a VA funding fee. Verify this with your lender before the closing disclosure is finalized.</li>
+      <li><strong>Confirm your funding fee exemption status before closing.</strong> Your Certificate of Eligibility (COE) shows whether you're exempt from the VA funding fee. If it says you are, you should not be paying one, so verify this with your lender before the closing disclosure is finalized.</li>
       <li><strong>Gather your VA award letter as part of your documentation package.</strong> This letter confirms the amount and permanence of your disability compensation and is what lenders use to verify the income.</li>
       <li><strong>If you're using a conventional loan, make sure the lender is treating your disability income correctly.</strong> The qualification advantage of grossing up non-taxable income applies regardless of loan type, but it requires a lender who knows to apply it.</li>
     </ol>
 
     <h2 class="mt-10">See What Your VA Loan Payment Would Look Like</h2>
 
-    <p class="mt-4">Use the VA Loan Payment Estimator below to see your monthly payment and funding fee. If you have a service-connected disability rating of 10% or higher, select "Exempt". You pay no funding fee, and that difference shows directly in your numbers.</p>
+    <p class="mt-4">Use the VA Loan Payment Estimator below to see your monthly payment and funding fee. If your Certificate of Eligibility (COE) shows you're exempt from the funding fee, select "Exempt". You pay no funding fee, and that difference shows directly in your numbers.</p>
 
     <!-- Embedded lite VA Loan Payment Estimator -->
     <div class="mt-12 border-2 border-[var(--color-ink)] overflow-hidden">
@@ -81,7 +82,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
           <div>
             <label for="art-va-rate" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Interest rate (%)</label>
-            <input id="art-va-rate" type="number" value="6.5" min="1" max="15" step="0.125" class="art-calc-input" />
+            <input id="art-va-rate" type="number" value={RATE_ASSUMPTIONS.va30} min="1" max="15" step="0.125" class="art-calc-input" />
           </div>
           <div>
             <label for="art-va-use" class="block text-sm font-medium text-[var(--color-ink)] mb-1">VA loan use</label>
@@ -93,6 +94,8 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
         </div>
         <button id="art-va-btn" class="btn btn-primary mt-5">Estimate VA Payment</button>
+        <p class="mt-3 text-xs text-[var(--color-text-muted)]">{RATE_DISCLOSURE}</p>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed"><strong>Assumptions:</strong> a 30-year fixed loan. The funding fee on first use is 2.15% with under 5% down, 1.5% with 5% down and 1.25% with 10% or more; on subsequent use it is 3.3%, 1.5% and 1.25%; exempt borrowers pay none. The fee is added to the loan. The conventional comparison uses the same rate and term on the loan before the fee, with no PMI.</p>
 
         <div id="art-va-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">

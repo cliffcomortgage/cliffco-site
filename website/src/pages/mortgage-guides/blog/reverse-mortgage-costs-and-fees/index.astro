@@ -3,6 +3,7 @@ import BlogLayout from "../../../../layouts/BlogLayout.astro";
 import ArticleHero from "../../../../components/asym/ArticleHero.astro";
 import ArticleBody from "../../../../components/asym/ArticleBody.astro";
 import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { RATE_ASSUMPTIONS } from "../../../../data/rate-assumptions";
 ---
 
 <BlogLayout
@@ -85,6 +86,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
         </div>
         <button id="art-rm-btn" class="btn btn-primary mt-5">Estimate Proceeds</button>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed"><strong>Assumptions:</strong> proceeds use HUD's principal limit factor for your age at an assumed {RATE_ASSUMPTIONS.hecmExpected}% expected rate, applied to your home value or the 2026 FHA limit of $1,249,125, whichever is lower. Net proceeds subtract your current mortgage balance. A balance above 60% of gross proceeds adds a note that less equity will remain.</p>
 
         <div id="art-rm-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">

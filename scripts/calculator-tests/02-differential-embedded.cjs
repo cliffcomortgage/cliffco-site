@@ -31,6 +31,8 @@ const server = http.createServer((q, r) => {
 
 /* ── independent maths ─────────────────────────────────────────────────── */
 const HECM_LIMIT = 1249125, HECM_RATE = 7.0;
+/** RATE_ASSUMPTIONS.conventional30, as 03-differential-main also pins it. */
+const CONV_RATE = 7.0;
 const plfTable = (() => {
   const src = fs.readFileSync(path.join(__dirname, "../../website/src/data/hecm-plf.ts"), "utf8");
   const m = {};
@@ -78,13 +80,22 @@ const MODELS = {
       return { "art-pe-pi": dollarsSigned(pi), "art-pe-ti": dollarsSigned(ti), "art-pe-total": dollarsSigned(pi + ti) };
     },
   },
+  // Since 2026-12-09 the copies mirror the main Mortgage Readiness Checkup, so this model is
+  // the same arithmetic as 03-differential-main's "mortgage-readiness" model.
   "art-mr": {
-    inputs: { "art-mr-income": 8000, "art-mr-debt": 500, "art-mr-savings": 40000 },
-    grid: [{}, { "art-mr-debt": 9000 }, { "art-mr-savings": 0 }, { "art-mr-income": 20000 }],
+    inputs: { "art-mr-income": 8000, "art-mr-debt": 500, "art-mr-savings": 40000, "art-mr-price": 400000 },
+    grid: [{}, { "art-mr-debt": 9000 }, { "art-mr-savings": 0 }, { "art-mr-income": 20000 }, { "art-mr-credit": "580-619" }],
     run: (i, sel) => {
-      const credit = Number(sel["art-mr-credit"]);
-      const maxDTI = credit >= 720 ? 0.45 : credit >= 660 ? 0.43 : 0.41;
-      return { "art-mr-budget": dollarsSigned(Math.max(0, i["art-mr-income"] * maxDTI - i["art-mr-debt"])) };
+      const down = i["art-mr-price"] * 0.05;
+      const housing = amort(i["art-mr-price"] - down, CONV_RATE, 360) + i["art-mr-price"] * 0.015 / 12;
+      const dti = (housing + i["art-mr-debt"]) / i["art-mr-income"] * 100;
+      const reserves = Math.max(0, i["art-mr-savings"] - down) / housing;
+      const cs = { below580: 550, "580-619": 599, "620-659": 639, "660-699": 679, "700-739": 719, "740+": 760 }[sel["art-mr-credit"]];
+      let s = 100;
+      if (cs < 580) s -= 40; else if (cs < 620) s -= 25; else if (cs < 660) s -= 15; else if (cs < 700) s -= 5;
+      if (dti > 50) s -= 30; else if (dti > 43) s -= 20; else if (dti > 36) s -= 10;
+      if (reserves < 2) s -= 20; else if (reserves < 3) s -= 10; else if (reserves < 6) s -= 5;
+      return { "art-mr-score": String(Math.max(0, s)), "art-mr-dti": dti.toFixed(1) + "%", "art-mr-reserves": reserves.toFixed(1) + " mo" };
     },
   },
   "art-rc": {
@@ -134,16 +145,20 @@ const MODELS = {
       return { "art-dscr-obligation": dollarsAbs(ob), "art-dscr-ratio": (ob > 0 ? i["art-dscr-rent"] / ob : 0).toFixed(2) };
     },
   },
+  // Since 2026-12-09 the copy mirrors the main Affordability Calculator (43% DTI, 3.5% minimum
+  // down, every dollar of savings as the down payment, RATE_ASSUMPTIONS.conventional30).
   "art-af": {
-    inputs: { "art-af-income": 90000, "art-af-debt": 400, "art-af-savings": 40000, "art-af-rate": 7 },
-    grid: [{}, { "art-af-rate": 0 }, { "art-af-savings": 200000 }, { "art-af-debt": 4000 }],
+    inputs: { "art-af-income": 8000, "art-af-debt": 400, "art-af-savings": 40000, "art-af-taxes": 6000, "art-af-ins": 1800 },
+    grid: [{}, { "art-af-savings": 0 }, { "art-af-savings": 200000 }, { "art-af-debt": 4000 }],
     run: (i) => {
-      const avail = (i["art-af-income"] / 12) * 0.43 - i["art-af-debt"];
-      const pi = avail * 0.85;
-      const loan = i["art-af-rate"] > 0 ? pi / (amort(1, i["art-af-rate"], 360)) : 0;
-      const byIncome = loan / 0.8;
-      const bySav = i["art-af-savings"] / 0.23;
-      return { "art-af-inc": dollarsSigned(byIncome), "art-af-sav": dollarsSigned(bySav), "art-af-spot": dollarsSigned(Math.min(byIncome, bySav)) };
+      const ti = (i["art-af-taxes"] + i["art-af-ins"]) / 12;
+      const f = amort(1, CONV_RATE, 360);
+      const maxPI = Math.max(0, Math.max(0, 0.43 * i["art-af-income"] - i["art-af-debt"]) - ti);
+      const sav = Math.max(0, i["art-af-savings"]);
+      const price = Math.min(sav + maxPI / f, sav / 0.035);
+      if (price <= 0) return { "art-af-maxprice": "$0", "art-af-down": "-", "art-af-payment": "-" };
+      const down = Math.min(sav, price);
+      return { "art-af-maxprice": dollarsSigned(price), "art-af-down": dollarsSigned(down), "art-af-payment": dollarsSigned((price - down) * f + ti) };
     },
   },
   "art-rvb": {

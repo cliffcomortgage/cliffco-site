@@ -10,7 +10,7 @@ const p = product("conventional")!;
 const faq = [
   { question: "What is a conventional loan?", answer: "A conventional mortgage is a home loan that meets Fannie Mae or Freddie Mac guidelines and is not insured by a government agency (FHA, VA, or USDA). Conforming conventional loans fall within the annual loan limits set by the FHFA; high-balance loans allow higher amounts in designated high-cost counties." },
   { question: "How much down payment do I need for a conventional loan?", answer: "As little as 3% for first-time homebuyers (including programs like HomeReady and Home Possible), 5% for non-first-time homebuyers, and 20% to skip private mortgage insurance (PMI) entirely. Second homes typically need 10% down and investment properties 15% to 25%." },
-  { question: "What credit score do I need?", answer: "There is no fixed minimum credit score on a conventional loan. The automated underwriting system reviews your whole credit profile, not just the number, so the decision comes from your payment history, how much credit you're using, and how the rest of the file looks together. Your score does affect pricing, and it improves at each tier, with the best pricing at 780 and above. A lower score may mean a larger down payment. If you're not sure where you stand, a loan officer can run it and tell you before you apply." },
+  { question: "What credit score do I need?", answer: "There is no fixed minimum credit score on a conventional loan. The automated underwriting system reviews your whole credit profile, not just the number, so the decision comes from your payment history, how much credit you're using, and how the rest of the file looks together. Your score does affect pricing: a higher score improves your pricing. A lower score may mean a larger down payment. If you're not sure where you stand, a loan officer can run it and tell you before you apply." },
   { question: "What is PMI and when can I remove it?", answer: "Private mortgage insurance (PMI) is required on conventional loans when the down payment is less than 20%. You can ask to cancel it once your balance reaches 80% of the home's original value, and it ends automatically at 78%. If your home's value rises, a new appraisal may let you remove it sooner." },
   { question: "Can my down payment be a gift?", answer: "Yes. For a single-family primary residence, your entire down payment can be a gift from an eligible donor, such as a family member, documented with a signed gift letter. Different rules apply to multi-unit homes and second homes, so talk to your loan officer before the money moves." },
   { question: "What debt-to-income ratio do I need?", answer: "Conventional loans allow a debt-to-income (DTI) ratio up to 50% when the file receives an automated underwriting approval; files that need manual underwriting have lower limits. DTI is your total monthly debts, including the new mortgage payment, divided by your gross monthly income." },
@@ -26,7 +26,7 @@ const schema = [
     description: p.directAnswer,
     url: `/loans/${p.slug}/`,
     datePublished: "2026-12-04",
-    dateModified: "2026-12-08",
+    dateModified: "2026-12-09",
   }),
 ];
 
@@ -45,7 +45,7 @@ const whoFor = [
   { title: "First-time buyers", body: "Put as little as 3% down. Programs like HomeReady and Home Possible lower the mortgage insurance cost for buyers within the income limits, and down payment assistance can help cover the rest." },
   { title: "Move-up buyers", body: "Buying your next home? Put 5% or more down, roll the equity from the home you're selling into the purchase, and lock in a payment that stays put with a fixed rate." },
   { title: "Buyers with 20% down", body: "Skip mortgage insurance entirely. With 20% down, your payment covers just principal, interest, taxes, and insurance." },
-  { title: "Strong-credit borrowers", body: "Conventional pricing improves at each credit tier up to 780, so a strong score turns directly into a lower rate." },
+  { title: "Strong-credit borrowers", body: "On a conventional loan, a higher score improves your pricing, so a strong score turns directly into a lower rate." },
   { title: "Second homes and rentals", body: "Conventional covers vacation homes and 1–4 unit investment properties, with 10% down on a second home and 15% to 25% on an investment property." },
   { title: "Homeowners refinancing", body: "Lower your rate, shorten your term, or take cash out up to 80% of your home's value.", href: "/loans/refinancing/" },
 ];

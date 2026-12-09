@@ -26,13 +26,13 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <h2 class="mt-10">The Classification That Changes Everything</h2>
 
-    <p class="mt-4">Mortgage lenders define self-employment in a specific and consequential way. If you own 25% or more of a business, or if you receive income reported on a Schedule C, Schedule E, Schedule F, or as a partner in a partnership, you are considered self-employed for mortgage qualification purposes regardless of how you think of yourself professionally. Many contractors who consider themselves employees of their own practice, or who work under a single long-term contract that feels like a job, are classified as self-employed the moment the underwriter reviews their tax returns. That classification triggers a different set of documentation requirements and income calculation methods.</p>
+    <p class="mt-4">Mortgage lenders define self-employment in a specific and consequential way. If you own 25% or more of a business, whether it's a sole proprietorship, a partnership, a corporation or an S corporation, or you're paid on 1099s, you are considered self-employed for mortgage qualification purposes regardless of how you think of yourself professionally. Many contractors who consider themselves employees of their own practice, or who work under a single long-term contract that feels like a job, are classified as self-employed the moment the underwriter reviews their tax returns. That classification triggers a different set of documentation requirements and income calculation methods.</p>
 
     <h2 class="mt-10">The Two-Year Rule and What It Means</h2>
 
-    <p class="mt-4">Conventional lenders require a minimum of two years of self-employment history before they will count that income toward qualification at all. Two years is not a guideline with flexibility. It is a hard threshold for most conventional programs.</p>
+    <p class="mt-4">Conventional lenders generally want two years of self-employment history before they count that income. There is one opening: with at least 12 months of self-employment income on your filed returns, and earlier income at the same level or higher in the same line of work, less than two years can be considered.</p>
 
-    <p class="mt-4">The two years are measured from the date on your most recently filed tax return showing self-employment income. If you filed your most recent return showing one year of contractor income, you don't meet the threshold regardless of how long you've actually been contracting. If you recently transitioned from W-2 employment to contract work, you may be in a waiting period that has nothing to do with your income level or your ability to make a mortgage payment. Bank statement loans, 1099 loans, and P&L loans each have different seasoning requirements that can bridge that gap, some with as little as 12 months of documented self-employment income.</p>
+    <p class="mt-4">The two years are measured from the date on your most recently filed tax return showing self-employment income. If you filed your most recent return showing one year of contractor income, you don't meet the threshold regardless of how long you've actually been contracting. If you recently transitioned from W-2 employment to contract work, you may be in a waiting period that has nothing to do with your income level or your ability to make a mortgage payment. Bank statement and P&L loans accept as little as 12 months of statements, but they still expect two years of self-employment, so they don't shorten the wait. Some 1099 programs can work from a single year of 1099s when your earlier work was in the same field.</p>
 
     <h2 class="mt-10">How Income Is Calculated Once You Clear the Two-Year Threshold</h2>
 
@@ -46,7 +46,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
       <li><strong>Determine how your income is reported on your tax returns before you apply anywhere.</strong> If it appears on a Schedule C or as partnership income, you are self-employed under mortgage guidelines regardless of how your work is structured.</li>
       <li><strong>Count your qualifying months carefully.</strong> Two full years of self-employment income must appear across your filed tax returns. Confirm you meet that threshold before you invest time in a conventional application.</li>
       <li><strong>Calculate your actual conventional qualifying income.</strong> Take your Schedule C net income from the last two years, add back depreciation and depletion, and divide by 24. That monthly figure is what a conventional lender will use.</li>
-      <li><strong>If you don't yet have two years of self-employment history, identify your Non-QM options.</strong> Bank statement loans, 1099 loans, and P&L loans each have different seasoning requirements. Some can work with as little as 12 months of documented self-employment income.</li>
+      <li><strong>If you don't yet have two years of self-employment history, talk to us about your options.</strong> If you've filed at least 12 months of self-employment income and did the same kind of work before, a conventional loan may still count it, and some 1099 programs can work from a single year of 1099s. Bank statement and P&L loans still expect two years in business.</li>
       <li><strong>Talk to a lender who regularly works with self-employed borrowers before you apply.</strong> The classification rules and income calculation methods are specific enough that experience with this borrower type matters significantly in how your application is structured.</li>
     </ol>
 
@@ -85,7 +85,8 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
           <div>
             <label for="art-se-ratio" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Business expense ratio (%)</label>
-            <input id="art-se-ratio" type="number" value="40" min="0" max="90" step="5" class="art-calc-input" />
+            <input id="art-se-ratio" type="number" value="50" min="0" max="90" step="5" class="art-calc-input" />
+            <p class="text-xs text-[var(--color-text-muted)] mt-1">Lenders apply an expense factor to deposits. It depends on your business type and employee count: a low-overhead service business is usually lower than a product or contracting business. 50% is a reasonable starting estimate.</p>
           </div>
         </div>
         <button id="art-se-btn" class="btn btn-primary mt-5">Compare My Income</button>
@@ -108,7 +109,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
                 <p id="art-se-rec" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
               </div>
             </div>
-            <p class="mt-3 text-xs text-[var(--color-text-muted)]">Conventional path uses 24-month average (or lower year if declining). Bank statement path uses deposits minus expense ratio, annualized. Both are estimates. Actual lender guidelines vary.</p>
+            <p class="mt-3 text-xs text-[var(--color-text-muted)]">Conventional path uses 24-month average (or lower year if declining). Bank statement path uses deposits minus expense ratio, annualized. A path is recommended only when it shows at least 10% more monthly income than the other; closer than that, compare both. Both are estimates. Actual lender guidelines vary.</p>
           </div>
 
           <div class="mt-4 p-5 bg-[var(--color-ink)] flex flex-col sm:flex-row sm:items-center gap-4 justify-between">

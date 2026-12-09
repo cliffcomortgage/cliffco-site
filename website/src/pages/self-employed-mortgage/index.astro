@@ -28,7 +28,7 @@ const faq = [
   },
   {
     question: "How is my income calculated from bank statements?",
-    answer: "For personal bank statements, lenders typically use 100% of average monthly deposits. For business bank statements, lenders apply an expense factor (typically 50-75%) to account for operating costs. Your loan officer will calculate both and use whichever is more favorable.",
+    answer: "For personal bank statements, we count your eligible business deposits, without an expense factor. For business bank statements, we take out an expense factor for operating costs, and it depends on the program, the type of business and how many employees you have: a solo service business can be as low as 15%, a flat 50% is common, and a profit and loss or expense statement prepared by a tax professional can set it instead. Only your share of the business counts. Your loan officer will work out which method fits how your accounts are set up.",
   },
 ];
 
@@ -39,7 +39,7 @@ const schema = [
     description: "Bank statement mortgages for self-employed borrowers, business owners, and 1099 contractors. Qualify using 12 months of bank deposits instead of tax returns.",
     url: "/self-employed-mortgage/",
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-09",
   }),
 ];
 
@@ -55,7 +55,7 @@ const steps = [
   { h: "Close in 30 to 45 days", b: "Underwriting is done in-house. No handoffs, no call centers. Your file gets personal attention from start to close." },
 ];
 const details = [
-  ["Down payment", "10 to 25% (program dependent)"],
+  ["Down payment", "Up to 90% loan-to-value on a primary home (program dependent; larger loans, second homes and investment properties need more down)"],
   ["Min FICO", "620"],
   ["Loan amount", "Up to $3.5 million"],
   ["Property types", "Primary, second home, investment"],
@@ -146,8 +146,8 @@ const details = [
       {[
         "12 to 24 months of bank statements (personal or business)",
         "Proof of self-employment: business license, CPA letter, or business bank statements",
-        "Minimum 10 to 20% down payment (program dependent)",
-        "3 to 6 months of reserves (PITI)",
+        "Up to 90% loan-to-value on a primary home (program dependent; larger loans, second homes and investment properties need more down)",
+        "3 to 12 months of reserves (PITI), rising with the loan amount",
       ].map((item) => (
         <li class="flex gap-3 items-start text-[var(--color-text)]">
           <span class="font-mono text-[var(--color-ink)] shrink-0" aria-hidden="true">→</span>

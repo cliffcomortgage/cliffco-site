@@ -51,7 +51,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
     <ol class="mt-4 list-decimal list-inside space-y-2">
       <li><strong>Pull the rent schedule on any target property first.</strong> If the market rent doesn't produce a DSCR of at least 1.00 at your expected purchase price and down payment, expect a lower maximum loan-to-value, which means putting more down.</li>
       <li><strong>Check your credit before you apply.</strong> DSCR lenders are credit-sensitive. A higher credit score gets you the best pricing, while a lower score will likely require a larger down payment or result in a higher rate.</li>
-      <li><strong>Plan for 20 to 25% down.</strong> Most DSCR programs cap at 75 to 80% LTV. This isn't negotiable at most lenders. Build that into your acquisition math before you make an offer.</li>
+      <li><strong>Plan for a larger down payment than on a home you live in.</strong> Cliffco's DSCR matrix reaches up to 85% loan-to-value at its top tier, and your ratio, credit score and loan size set where you land. Build that into your acquisition math before you make an offer.</li>
       <li><strong>Don't use DSCR for your primary residence.</strong> These are investment property loans only. Trying to use one for an owner-occupied property is a disqualifying condition.</li>
       <li><strong>Close in an LLC if you want.</strong> Many DSCR lenders allow entity vesting. Check whether your lender does before you form one just for this transaction.</li>
       <li><strong>Run your numbers 12 to 24 months before you scale.</strong> If you're planning to add multiple properties, know your credit profile and liquidity position well in advance. DSCR loans for real estate investors stack well, but each one requires its own qualifying property income.</li>
@@ -65,7 +65,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <h2 class="mt-10">Check Your Property's DSCR</h2>
 
-    <p class="mt-4">Use the DSCR Calculator below to enter your property's expected rental income and total monthly debt service. If the ratio comes out at or above 1.0, you may have a qualifying property, and a Cliffco DSCR specialist can tell you exactly what program fits.</p>
+    <p class="mt-4">Use the DSCR Calculator below to enter your property's expected rental income and total monthly debt service. If the ratio comes out at or above 1.00, you're in our top loan-to-value tier. Below 1.00 you can still qualify with a larger down payment, and a Cliffco DSCR specialist can tell you exactly what program fits.</p>
 
     <!-- Embedded lite DSCR calculator -->
     <div class="mt-12 border-2 border-[var(--color-ink)] overflow-hidden">
@@ -98,6 +98,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
         </div>
         <button id="art-dscr-btn" class="btn btn-primary mt-5">Calculate DSCR</button>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed"><strong>Assumptions:</strong> DSCR is gross rent divided by principal and interest plus taxes, insurance and HOA. The verdict reads strong coverage at 1.25 or more and Cliffco's top tier at 1.00 or more; below 1.00 is still eligible on long-term rentals, at a lower loan-to-value. On a short-term rental Cliffco cuts gross rent by 20% before the ratio is figured, so enter 80% of your projected rent.</p>
 
         <div id="art-dscr-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">
@@ -197,7 +198,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
     cfEl.className = "text-2xl font-bold mt-1 " + (cashflow >= 0 ? "text-green-600" : "text-red-600");
 
     let verdict = "";
-    if (dscr >= 1.25)     verdict = "Strong cash flow. This clears every tier on Cliffco's DSCR matrix, including the 1.25 minimum on loans between $100,000 and $150,000.";
+    if (dscr >= 1.25)     verdict = "Strong coverage. This clears every DSCR tier on Cliffco's matrix.";
     else if (dscr >= 1.0) verdict = "This qualifies in Cliffco's top DSCR tier. At 1.00 or better you reach the highest loan-to-values on our matrix.";
     else                  verdict = "Under 1.00, which is still eligible. Cliffco prices a tier specifically for DSCR below 1.00, at a lower loan-to-value - a larger down payment, not a decline.";
 

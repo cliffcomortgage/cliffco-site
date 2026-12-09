@@ -21,11 +21,11 @@ const faq = [
   },
   {
     question: "Do I need mortgage insurance?",
-    answer: "Conventional: PMI is required if your down payment is under 20%, but can be removed once you reach 80% LTV if the property, payment history, and current value qualify. FHA: requires upfront MIP (1.75%) and annual MIP - typically for the life of the loan if you put less than 10% down. VA: no PMI, though a funding fee applies (waived for veterans with 10%+ disability rating). USDA: no traditional PMI, but a 1% upfront guarantee fee and 0.35% annual fee apply.",
+    answer: "Conventional: PMI is required if your down payment is under 20%, but can be removed once you reach 80% LTV if the property, payment history, and current value qualify. FHA: requires upfront MIP (1.75%) and annual MIP - typically for the life of the loan if you put less than 10% down. VA: no PMI, though a funding fee applies. Some veterans don't pay it at all, including active-duty Purple Heart recipients, and your Certificate of Eligibility (COE) shows whether you're exempt. USDA: no traditional PMI, but a 1% upfront guarantee fee and 0.35% annual fee apply.",
   },
   {
     question: "What credit score do I need?",
-    answer: "Conventional: no fixed minimum; the automated underwriting system reviews your full credit profile, and pricing improves at each tier with the best at 740 and above. FHA: no fixed minimum either; your score sets the down payment rather than gating you, at 3.5% from 580 and 10% between 500 and 579. VA: no official VA minimum; Cliffco requires 580, and 600 on a cash-out above 90% loan-to-value. USDA: set by the GUS automated decision rather than a published score floor.",
+    answer: "Conventional: no fixed minimum; the automated underwriting system reviews your full credit profile, and a higher score improves your pricing. FHA: no fixed minimum either; your score sets the down payment rather than gating you, at 3.5% from 580 and 10% between 500 and 579. VA: no official VA minimum; Cliffco requires 580, and 600 on a cash-out above 90% loan-to-value. USDA: set by the GUS automated decision rather than a published score floor.",
   },
   {
     question: "Can I use these programs to buy a multi-family property?",
@@ -40,7 +40,7 @@ const schema = [
     description: "Compare Cliffco's conventional, FHA, VA, and USDA loan programs side by side. Down payments, credit requirements, mortgage insurance, and which program fits your situation.",
     url: "/loans/conventional-government/",
     datePublished: "2026-12-04",
-    dateModified: "2026-12-08",
+    dateModified: "2026-12-09",
   }),
 ];
 
@@ -52,7 +52,7 @@ const programs = [
     blurb: "Conforming and high-balance loans for buyers with solid credit. No government backing means less red tape and no lifetime mortgage insurance if you put 20% down.",
     specs: [
       { label: "Min down payment", value: "3% (first-time); 5% (repeat)" },
-      { label: "Min FICO", value: "No fixed minimum (best pricing 740+)" },
+      { label: "Min FICO", value: "No fixed minimum; a higher score improves pricing" },
       { label: "Mortgage insurance", value: "PMI required under 20% down; removable at 80% LTV under certain circumstances" },
       { label: "2026 loan limit", value: "$832,750 standard; up to $1,249,125 high-cost" },
       { label: "Best for", value: "Buyers with strong credit, second homes, investment properties" },
@@ -78,7 +78,7 @@ const programs = [
     blurb: "Zero-down financing for eligible veterans, active-duty service members, and surviving spouses. No PMI, and with full entitlement no VA county loan limit. One of the best mortgage programs available.",
     specs: [
       { label: "Down payment", value: "0% with full entitlement" },
-      { label: "Mortgage insurance", value: "None (funding fee applies; waived for 10%+ disability)" },
+      { label: "Mortgage insurance", value: "None (funding fee applies; some veterans are exempt, and your COE shows it)" },
       { label: "Funding fee", value: "2.15% first use; 3.3% subsequent (0% down)" },
       { label: "Loan limit", value: "Up to $1.5M with full entitlement" },
       { label: "Best for", value: "Veterans, active duty, surviving spouses" },

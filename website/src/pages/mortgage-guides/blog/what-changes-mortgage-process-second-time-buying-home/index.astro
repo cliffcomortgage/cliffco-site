@@ -3,6 +3,7 @@ import BlogLayout from "../../../../layouts/BlogLayout.astro";
 import ArticleHero from "../../../../components/asym/ArticleHero.astro";
 import ArticleBody from "../../../../components/asym/ArticleBody.astro";
 import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { RATE_ASSUMPTIONS, RATE_DISCLOSURE } from "../../../../data/rate-assumptions";
 ---
 
 <BlogLayout
@@ -64,28 +65,19 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
       <div class="p-6">
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label for="art-mr-credit" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Credit score range</label>
+            <label for="art-mr-credit" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Credit score estimate</label>
             <select id="art-mr-credit" class="art-calc-input">
-              <option value="780">760 or above</option>
-              <option value="740">720 – 759</option>
-              <option value="700" selected>680 – 719</option>
-              <option value="660">640 – 679</option>
-              <option value="630">620 – 639</option>
-              <option value="580">Below 620</option>
-            </select>
-          </div>
-          <div>
-            <label for="art-mr-emp" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Employment type</label>
-            <select id="art-mr-emp" class="art-calc-input">
-              <option value="w2">W-2 employee</option>
-              <option value="self">Self-employed</option>
-              <option value="1099">1099 / freelance</option>
-              <option value="other">Other / retired</option>
+              <option value="below580">Below 580</option>
+              <option value="580-619">580 to 619</option>
+              <option value="620-659">620 to 659</option>
+              <option value="660-699">660 to 699</option>
+              <option value="700-739" selected>700 to 739</option>
+              <option value="740+">740 or higher</option>
             </select>
           </div>
           <div>
             <label for="art-mr-income" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Gross monthly income ($)</label>
-            <input id="art-mr-income" type="number" value="8000" min="0" step="500" class="art-calc-input" />
+            <input id="art-mr-income" type="number" value="6000" min="0" step="500" class="art-calc-input" />
           </div>
           <div>
             <label for="art-mr-debt" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Monthly debt payments ($)</label>
@@ -96,23 +88,32 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
             <label for="art-mr-savings" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Liquid savings ($)</label>
             <input id="art-mr-savings" type="number" value="20000" min="0" step="1000" class="art-calc-input" />
           </div>
+          <div>
+            <label for="art-mr-price" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Target home price ($)</label>
+            <input id="art-mr-price" type="number" value="400000" min="50000" step="5000" class="art-calc-input" />
+          </div>
         </div>
         <button id="art-mr-btn" class="btn btn-primary mt-5">Check My Readiness</button>
+        <p class="mt-3 text-xs text-[var(--color-text-muted)] leading-relaxed"><strong>Assumptions:</strong> a 5% down payment on the price you enter; a {RATE_ASSUMPTIONS.conventional30}% rate on a 30-year fixed loan; property taxes plus insurance at 1.5% of the price a year; your credit range scored as one representative score in that range; reserves are the savings left after the down payment. The score starts at 100 and deducts for credit (40 points below 580, 25 at 580 to 619, 15 at 620 to 659, 5 at 660 to 699), for debt-to-income (10 above 36%, 20 above 43%, 30 above 50%) and for reserves (20 under 2 months of payments, 10 under 3, 5 under 6). 80 or more reads Strong, 60 to 79 On Track, 40 to 59 Needs Work. It leaves out PMI, HOA dues, closing costs and employment history. {RATE_DISCLOSURE}</p>
 
         <div id="art-mr-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">
-            <div class="grid gap-4 sm:grid-cols-2">
+            <div class="grid gap-4 sm:grid-cols-3">
               <div>
-                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Readiness Level</p>
-                <p id="art-mr-level" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
+                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Readiness Score</p>
+                <p id="art-mr-score" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
+                <p id="art-mr-level" class="text-sm font-semibold mt-1"></p>
               </div>
               <div>
-                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Available Housing Budget</p>
-                <p id="art-mr-budget" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
-                <p class="text-xs text-[var(--color-text-muted)] mt-1">per month (after existing debts)</p>
+                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Back-End DTI</p>
+                <p id="art-mr-dti" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
+              </div>
+              <div>
+                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Reserves After Down Payment</p>
+                <p id="art-mr-reserves" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
               </div>
             </div>
-            <div id="art-mr-steps" class="mt-4 text-sm text-[var(--color-text-muted)] leading-relaxed"></div>
+            <p id="art-mr-verdict" class="mt-4 text-sm text-[var(--color-text-muted)] leading-relaxed"></p>
           </div>
 
           <div class="mt-4 p-5 bg-[var(--color-ink)] flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
@@ -152,6 +153,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 </style>
 
 <script>
+  import { RATE_ASSUMPTIONS } from "../../../../data/rate-assumptions";
 
   /**
    * Read a number box, honouring the bounds the markup declares.
@@ -169,43 +171,102 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
     return Math.min(Math.max(raw, 0), Number.isFinite(max) ? max : Infinity);
   }
 
+  /*
+   * Same constants and logic as the main Mortgage Readiness Checkup
+   * (/mortgage-guides/calculators/mortgage-readiness/), every one of them printed in the
+   * Assumptions note under the button. This copy used to hide a credit-keyed DTI ceiling
+   * (45/43/41%), $10,000 and $1,500 thresholds, and called every score under 620 "Not Yet
+   * Ready" (2026-12-09).
+   */
+  const MR_SCORES: Record<string, number> = {
+    "below580": 550, "580-619": 599, "620-659": 639, "660-699": 679, "700-739": 719, "740+": 760,
+  };
   const mrBtn = document.getElementById("art-mr-btn")!;
   mrBtn.addEventListener("click", () => {
-    const credit = +(document.getElementById("art-mr-credit") as HTMLSelectElement).value;
-    const emp = (document.getElementById("art-mr-emp") as HTMLSelectElement).value;
+    const sel = document.getElementById("art-mr-credit") as HTMLSelectElement;
+    const creditScore = MR_SCORES[sel.value] ?? 719;
+    const bandText = sel.options[sel.selectedIndex]?.text ?? "";
     const income = num("art-mr-income");
-    const debt = num("art-mr-debt");
+    const debts = num("art-mr-debt");
     const savings = num("art-mr-savings");
+    const price = num("art-mr-price");
 
-    const maxDTI = credit >= 720 ? 0.45 : credit >= 660 ? 0.43 : 0.41;
-    const availableForHousing = Math.max(0, income * maxDTI - debt);
-    const fmt = (v: number) => (v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US");
+    const scoreEl = document.getElementById("art-mr-score") as HTMLElement;
+    const levelEl = document.getElementById("art-mr-level") as HTMLElement;
+    const dtiEl = document.getElementById("art-mr-dti") as HTMLElement;
+    const reservesEl = document.getElementById("art-mr-reserves") as HTMLElement;
+    const verdictEl = document.getElementById("art-mr-verdict") as HTMLElement;
+    (document.getElementById("art-mr-result") as HTMLElement).classList.remove("hidden");
 
-    let level = "";
-    let steps: string[] = [];
-
-    if (credit < 620) {
-      level = "Not Yet Ready";
-      steps = ["A score in the 600s opens up most conventional pricing, though FHA has no fixed floor on a purchase - 3.5% down from 580, and 10% down between 500 and 579.", "Focus on paying down balances and removing errors from your credit report.", "Contact a Cliffco loan officer for a personalized credit improvement plan."];
-    } else if (savings < 10000) {
-      level = "Building";
-      steps = ["You'll need more savings to cover a down payment and closing costs.", "Down payment programs may help if you're a first-time buyer.", "A Cliffco loan officer can show you what down payment assistance programs you qualify for."];
-    } else if (emp === "self" || emp === "1099" || emp === "other") {
-      level = "Ready (Non-QM Path)";
-      steps = ["Your income type may not qualify for conventional financing.", "Non-QM loan programs (bank statement, 1099, DSCR) were built for your situation.", "Talk to a Cliffco Non-QM specialist to identify the best product."];
-    } else if (credit >= 720 && availableForHousing > 1500) {
-      level = "Strong";
-      steps = ["You're in a solid position. Get pre-approved before you start shopping.", "Keep your credit stable, avoid new debt, and gather two years of tax returns.", "A pre-approval will tell you exactly what purchase price you qualify for."];
-    } else {
-      level = "Ready";
-      steps = ["You have the foundation to move forward.", "Ask your loan officer about the right loan program for your credit and income.", "Getting pre-approved now puts you in the strongest position when you find the right home."];
+    if (!price || !income) {
+      scoreEl.textContent = "-";
+      levelEl.textContent = "";
+      dtiEl.textContent = "-";
+      reservesEl.textContent = "-";
+      verdictEl.textContent = "Enter your monthly income and a target price to see your score.";
+      return;
     }
 
-    (document.getElementById("art-mr-level") as HTMLElement).textContent = level;
-    (document.getElementById("art-mr-budget") as HTMLElement).textContent = fmt(availableForHousing);
-    (document.getElementById("art-mr-steps") as HTMLElement).innerHTML =
-      "<strong>Your next steps:</strong><ul class='list-disc list-inside mt-2 space-y-1'>" +
-      steps.map(s => `<li>${s}</li>`).join("") + "</ul>";
-    (document.getElementById("art-mr-result") as HTMLElement).classList.remove("hidden");
+    const downEst = price * 0.05;
+    const r = RATE_ASSUMPTIONS.conventional30 / 100 / 12;
+    const n = 360;
+    const piEst = (price - downEst) * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const tiEst = price * 0.015 / 12;
+    const housingPayment = piEst + tiEst;
+
+    const savingsAfterDown = Math.max(0, savings - downEst);
+    const backDTI = (housingPayment + debts) / income * 100;
+    const reserveMonths = housingPayment > 0 ? savingsAfterDown / housingPayment : 0;
+
+    let score = 100;
+    if (creditScore < 580) score -= 40;
+    else if (creditScore < 620) score -= 25;
+    else if (creditScore < 660) score -= 15;
+    else if (creditScore < 700) score -= 5;
+
+    if (backDTI > 50) score -= 30;
+    else if (backDTI > 43) score -= 20;
+    else if (backDTI > 36) score -= 10;
+
+    if (reserveMonths < 2) score -= 20;
+    else if (reserveMonths < 3) score -= 10;
+    else if (reserveMonths < 6) score -= 5;
+
+    score = Math.max(0, score);
+
+    const label = score >= 80 ? "Strong" : score >= 60 ? "On Track" : score >= 40 ? "Needs Work" : "Not Ready";
+    const colorClass = score >= 80 ? "text-green-700" : score >= 60 ? "text-yellow-700" : "text-red-600";
+
+    scoreEl.textContent = String(score);
+    levelEl.textContent = label;
+    levelEl.className = `text-sm font-semibold mt-1 ${colorClass}`;
+    dtiEl.textContent = backDTI.toFixed(1) + "%";
+    reservesEl.textContent = reserveMonths.toFixed(1) + " mo";
+
+    let verdict = "";
+    if (score >= 80) {
+      verdict = reserveMonths < 2
+        ? `Your credit and debt load are in strong shape. The gap is cash: after a 5% down payment you would have about ${reserveMonths.toFixed(1)} months of reserves left, and lenders like to see two or more. A loan officer can tell you whether that is a problem for your programme.`
+        : "You're in strong shape. Your credit, debt load, and reserves all check out at conventional loan standards. Talk to a loan officer to confirm your pre-approval range.";
+    } else if (score >= 60) {
+      if (backDTI > 43) {
+        verdict = `Your back-end DTI of ${backDTI.toFixed(1)}% is above 43%. Automated underwriting can approve conventional loans up to 50%, but above 43% you have less room. Paying down existing debts or targeting a lower purchase price will improve your position.`;
+      } else if (reserveMonths < 3) {
+        verdict = `You're on track, but your cash reserves (${reserveMonths.toFixed(1)} months) are on the low side. Building savings to cover 3 or more months of housing costs strengthens your application.`;
+      } else {
+        verdict = "You're on track overall. Minor gaps in credit score or reserves are holding back a perfect score. A loan officer can walk you through your best loan options.";
+      }
+    } else if (score >= 40) {
+      if (creditScore < 620) {
+        verdict = `A credit score in the ${bandText.toLowerCase()} range limits your options to FHA and some Non-QM products. Getting your score above 620 opens up significantly better terms.`;
+      } else if (backDTI > 43) {
+        verdict = `Your back-end DTI of ${backDTI.toFixed(1)}% is a meaningful obstacle; reducing existing debts is the fastest path forward.`;
+      } else {
+        verdict = "Some work to do, but you're not far off. A Cliffco loan officer can help you identify which factors to address first to qualify faster.";
+      }
+    } else {
+      verdict = "Based on these numbers, you're not quite ready yet. A Cliffco loan officer can show you exactly what to work on, and whether a different program could get you there sooner. The conversation is free.";
+    }
+    verdictEl.textContent = verdict;
   });
 </script>

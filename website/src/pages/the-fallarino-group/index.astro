@@ -17,7 +17,7 @@ const faq = [
   },
   {
     question: "What is the largest loan The Fallarino Group has originated?",
-    answer: "Our programs reach into the super-jumbo range, up to $40M, on Alt-A and portfolio products. Loan size is rarely the limiting factor for our borrowers. The conversation starts with your financial profile and goals, not a loan limit.",
+    answer: "Our programs reach into the super-jumbo range, up to $5 million on a primary home. Loan size is rarely the limiting factor for our borrowers. The conversation starts with your financial profile and goals, not a loan limit.",
   },
   {
     question: "How is Alt-A different from Non-QM?",
@@ -44,7 +44,7 @@ const schema = [
     description: "The Fallarino Group at Cliffco Mortgage Bankers specializes in jumbo, Alt-A, DSCR, and Non-QM financing for high-growth entrepreneurs, investors, and high-net-worth professionals.",
     url: "/the-fallarino-group/",
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-09",
     authorSlug: "david-fallarino",
   }),
 ];
@@ -62,18 +62,18 @@ const whoToCall = [
   { name: "Fabrizio Alosa", slug: "fabrizio-alosa", role: "First-Time Buyers & Non-QM", tags: ["Spanish-Speaking", "First-Time Buyers", "Non-QM", "FHA"] },
 ];
 const specialties = [
-  { name: "Jumbo & Super Jumbo", range: "Up to $40M", href: "/loans/conventional/", body: "High-balance conforming, jumbo, and super-jumbo financing for primary residences, second homes, and investment properties. Conventional and Alt-A structures available." },
+  { name: "Jumbo & Super Jumbo", range: "Up to $5M", href: "/loans/conventional/", body: "High-balance conforming, jumbo, and super-jumbo financing. Super-jumbo up to $5M is for a primary residence; second homes and investment properties go up to $3M. Conventional and Alt-A structures available." },
   { name: "Alt-A Mortgage", range: "Better terms than Non-QM", href: "/jumbo-alt-a-loans-entrepreneurs-david-fallarino/", body: "For entrepreneurs whose tax returns understate their income. Alt-A uses gross revenue minus essential expenses, offering rates competitive with A-paper while accommodating complex business income." },
   { name: "DSCR for Investors", range: "Qualify on rental income", href: "/loans/dscr/", body: "No W-2. No tax returns. DSCR loans qualify investment properties on their own rental cash flow, short-term or long-term. LLC vesting allowed. Portfolio scaling without personal income caps." },
   { name: "Non-QM", range: "No tax returns required", href: "/loans/non-qm-self-employed/", body: "For business owners and self-employed professionals who need flexibility beyond what Alt-A covers. P&L, 1099-only, asset depletion, ITIN, and foreign national programs." },
-  { name: "Business Bank Statement", range: "12–24 months of statements", href: "/loans/business-bank-statement/", body: "12–24 months of business deposits with a standard expense ratio applied. Built for LLCs, S-Corps, and sole proprietors whose returns understate actual cash flow." },
+  { name: "Business Bank Statement", range: "12–24 months of statements", href: "/loans/business-bank-statement/", body: "12–24 months of business deposits, with an expense factor set by your business type and staff size, or by a tax-professional-prepared statement. Built for LLCs, S-Corps, and sole proprietors whose returns understate actual cash flow." },
   { name: "Conventional", range: "Conforming & high-balance", href: "/loans/conventional-government/", body: "Fannie Mae and Freddie Mac conforming loans, including high-balance programs up to $1,249,125 in high-cost markets like Nassau and Suffolk. Competitive rates for buyers with strong credit profiles." },
 ];
 const market = [
   { label: "Nassau median price", value: "$849K", note: "Single-family · 2026" },
   { label: "Suffolk median price", value: "$700K", note: "Single-family · 2026" },
   { label: "High-balance limit", value: "$1.25M", note: "Nassau-Suffolk MSA" },
-  { label: "Alt-A max loan", value: "$40M", note: "Via The Fallarino Group" },
+  { label: "Alt-A max loan", value: "$5M", note: "Via The Fallarino Group" },
 ];
 const calculators = [
   { href: "/mortgage-guides/calculators/dscr/", title: "DSCR Calculator", desc: "Instantly see whether an investment property qualifies and what your coverage ratio is.", badge: "Investors" },
@@ -83,7 +83,7 @@ const calculators = [
 
 <Layout
   title="The Fallarino Group | Jumbo, Alt-A & DSCR Specialists | Cliffco"
-  description="The Fallarino Group at Cliffco Mortgage Bankers. Jumbo up to $40M, Alt-A, DSCR, and Non-QM financing for high-growth entrepreneurs, investors, and high-net-worth professionals. $3B+ closed."
+  description="The Fallarino Group at Cliffco Mortgage Bankers. Jumbo up to $5M, Alt-A, DSCR, and Non-QM financing for high-growth entrepreneurs, investors, and high-net-worth professionals. $3B+ closed."
   schema={schema}
 >
   <Breadcrumbs trail={[
@@ -99,13 +99,13 @@ const calculators = [
     teamIntro="Five specialists. One team. Every file gets the full resources of a direct lender with the flexibility to broker when it benefits the client."
     stats={[
       { stat: "$3B+", label: "In closed loan volume", sub: "Across a 20+ year career" },
-      { stat: "$40M", label: "Maximum loan amount", sub: "Alt-A and portfolio programs" },
+      { stat: "$5M", label: "Maximum loan amount", sub: "Super-jumbo, primary home" },
       { stat: "5", label: "Specialists on the team", sub: "Jumbo · Alt-A · DSCR · Non-QM" },
     ]}
   >
     Strategic financing for high-growth entrepreneurs and investors.
     <p slot="lead" class="text-white/75 leading-relaxed" style="font-size: 1.0625rem;">
-      Over $3 billion closed. Jumbo to $40M. Alt-A, DSCR, Non-QM structured around how you actually earn. Not how a W-2 says you do.
+      Over $3 billion closed. Jumbo to $5M. Alt-A, DSCR, Non-QM structured around how you actually earn. Not how a W-2 says you do.
     </p>
     <Fragment slot="actions">
       <a href={david.links?.applyNow ?? "/get-started/"} target="_blank" rel="noopener" class="btn btn-primary">Work With The Team</a>

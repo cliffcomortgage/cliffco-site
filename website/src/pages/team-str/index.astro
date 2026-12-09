@@ -17,7 +17,7 @@ const faq = [
   },
   {
     question: "What DSCR ratio do I need for an STR property?",
-    answer: "Most DSCR programs require a minimum ratio of 1.0 (rent covers the full PITIA), with best pricing at 1.25 or higher. Well-located short-term rentals in high-demand markets frequently achieve ratios well above 1.25, which is part of what makes the STR model attractive for DSCR financing.",
+    answer: "Our short-term rental minimum starts at 1.00, and one program asks for 1.25. The ratio is figured after your gross rent is cut by 20% for operating costs, so a property that looks like 1.25 on gross income lands at about 1.00. Well-located short-term rentals in busy markets often cash-flow comfortably, which is part of what makes them a good fit for DSCR financing.",
   },
   {
     question: "Can I hold the property in an LLC?",
@@ -25,11 +25,11 @@ const faq = [
   },
   {
     question: "How much do I need to put down?",
-    answer: "Most DSCR programs for investment properties require 20 to 25% down. Some programs go as low as 15% for strong credit profiles with solid projected DSCR ratios. Your Cliffco loan officer will show you the full range of options for your specific market and property.",
+    answer: "How much you can borrow depends on the program, your credit and the loan size. On a short-term rental, plan on a lower loan-to-value than on a long-term rental; one of our programs caps short-term rentals at 75%. Your Cliffco loan officer will show you the full range of options for your specific market and property.",
   },
   {
     question: "Do I need to be a first-time real estate investor?",
-    answer: "Not at all. DSCR loans work for first-time investors and experienced operators alike. Whether this is your first STR purchase or you're adding to an existing portfolio, the qualification is based on the property's income, not how many properties you currently own.",
+    answer: "Not necessarily. First-time investors can qualify on some of our DSCR programs, with a stronger credit score and rent that at least covers the payment, though some short-term rental programs require prior investing experience. After that, qualification is based on the property's income, not how many properties you currently own.",
   },
   {
     question: "What's the process from first call to closing?",
@@ -75,7 +75,7 @@ const schema = [faqPageSchema(faq)];
       <ol class="lg:col-span-6 lg:col-start-7 list-none m-0 p-0 border-t-2 border-[var(--color-ink)]">
         {[
           { title: "No tax returns required", body: "Qualification is based on the property's income, not your personal returns, even if depreciation makes them look unfavorable." },
-          { title: "STR income accepted", body: "Airbnb and VRBO rental income qualifies. We use AirDNA projections or your actual booking history, whichever is stronger." },
+          { title: "STR income accepted", body: "Airbnb and VRBO rental income qualifies. We use AirDNA projections for a purchase, or your last 12 months of booking history for a refinance." },
           { title: "LLC vesting allowed", body: "Hold the property in an LLC for liability protection. Out-of-state investors welcome. We fund across all " + STATE_LICENSES.length + " states we're licensed in." },
           { title: "Scale your portfolio", body: "No limit on the number of properties financed. Build your STR portfolio one property at a time. Each deal underwrites on its own income." },
         ].map((item, i) => (
@@ -99,9 +99,9 @@ const schema = [faqPageSchema(faq)];
         <h3 class="mt-2 font-bold !text-white" style="font-size: var(--text-h3);">DSCR Loans</h3>
         <p class="mt-3 text-sm text-white/80 leading-relaxed flex-1">Qualify on property income only. No W-2, no tax returns. STR income from AirDNA or booking history accepted. LLC vesting. Out-of-state buyers welcome.</p>
         <dl class="mt-4 pt-4 border-t border-white/25 space-y-2 text-sm">
-          <div class="flex justify-between"><dt class="text-white/60">Min down payment</dt><dd class="font-medium">20–25%</dd></div>
-          <div class="flex justify-between"><dt class="text-white/60">Min FICO</dt><dd class="font-medium">660+</dd></div>
-          <div class="flex justify-between"><dt class="text-white/60">Min DSCR</dt><dd class="font-medium">1.0 (best pricing 1.25+)</dd></div>
+          <div class="flex justify-between"><dt class="text-white/60">Loan-to-value</dt><dd class="font-medium">Program dependent</dd></div>
+          <div class="flex justify-between"><dt class="text-white/60">Min FICO</dt><dd class="font-medium">680+</dd></div>
+          <div class="flex justify-between"><dt class="text-white/60">Min DSCR</dt><dd class="font-medium">1.00 (after a 20% expense cut)</dd></div>
           <div class="flex justify-between"><dt class="text-white/60">LLC vesting</dt><dd class="font-medium">Yes</dd></div>
         </dl>
         <a href="/loans/dscr/" class="mt-4 text-sm font-semibold !text-white no-underline hover:underline">Full DSCR details →</a>

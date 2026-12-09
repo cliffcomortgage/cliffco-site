@@ -6,13 +6,13 @@ import PostHog from "../../components/posthog.astro";
 
 const faq = [
   { q: "What is a DSCR loan?", a: "A DSCR (Debt-Service Coverage Ratio) loan qualifies you based on the rental income of the property you're buying or refinancing, not your personal income or tax returns. The qualifying ratio is monthly rent divided by monthly principal, interest, taxes, insurance, and HOA (PITIA)." },
-  { q: "How is DSCR calculated?", a: "DSCR = Gross Monthly Rent ÷ Monthly PITIA. A $2,500/mo rental with $2,000/mo PITIA gives a DSCR of 1.25. Cliffco can use long-term lease income or short-term-rental projections where allowed." },
+  { q: "How is DSCR calculated?", a: "DSCR = Gross Monthly Rent ÷ Monthly PITIA. A $2,500/mo rental with $2,000/mo PITIA gives a DSCR of 1.25. Cliffco can use long-term lease income or short-term-rental projections where allowed, and the projected rent is cut by 20% for operating costs before the ratio is figured." },
   { q: "Do I need to show personal income or tax returns?", a: "No. Your DSCR loan is qualified on the subject property's rental income, not your personal income, employment, or tax returns." },
   { q: "Can I close in an LLC?", a: "Yes. Cliffco's DSCR loans allow vesting in an LLC or in your personal name, a common preference for investors building a portfolio." },
-  { q: "What's the minimum DSCR ratio?", a: "For long-term rentals, Cliffco offers programs down to 0.75 DSCR with compensating factors like stronger reserves or a larger down payment. Short-term rentals (see below) have a higher 1.0 DSCR minimum. The most competitive pricing on either is at 1.25+ DSCR." },
+  { q: "What's the minimum DSCR ratio?", a: "For long-term rentals, Cliffco lends down to a 0.75 DSCR. Below 1.00 the maximum loan-to-value is lower, which means a larger down payment. Short-term rentals (see below) have a higher 1.0 DSCR minimum." },
   { q: "Do I have to live in Minnesota to buy a Minnesota rental?", a: "No. Out-of-state investors are common on Cliffco's DSCR programs. Cliffco is licensed in 39 states, so we can lend on a Minnesota property regardless of where you live." },
-  { q: "Are short-term rentals (Airbnb / Vrbo) eligible?", a: "Yes, on 1–4 unit properties where the municipality allows short-term rental operation. STR loans require a minimum 1.0 DSCR and 680 credit score — both a bit higher than the long-term-rental minimums. Talk to Mitch about your specific property and market." },
-  { q: "I've never owned an investment property before — can I still qualify?", a: "Yes, first-time investors are eligible, but the minimum DSCR is 1.0 rather than 0.75 — the lower ratio floor is reserved for borrowers with prior investment-property ownership." },
+  { q: "Are short-term rentals (Airbnb / Vrbo) eligible?", a: "Yes, on 1–4 unit properties where the municipality allows short-term rental operation. STR loans require a minimum 1.0 DSCR and 680 credit score — both a bit higher than the long-term-rental minimums — and the gross rent is cut by 20% for operating costs before the ratio is figured. Talk to Mitch about your specific property and market." },
+  { q: "I've never owned an investment property before — can I still qualify?", a: "Yes, first-time investors are eligible on long-term rentals, with a 1.0 minimum DSCR and a 700 minimum credit score. The 0.75 floor is reserved for borrowers with prior investment-property ownership." },
 ];
 
 const directAnswer = "A DSCR (Debt-Service Coverage Ratio) loan lets Minnesota real estate investors qualify for financing based on a property's rental income, not personal income or tax returns. Cliffco's DSCR program covers long-term rentals down to a 0.75 DSCR and short-term rentals (Airbnb/Vrbo) down to a 1.0 DSCR, allows LLC vesting, and is available to out-of-state investors buying property anywhere in Minnesota — originated locally from Cliffco's Excelsior, MN branch.";
@@ -179,7 +179,7 @@ const faqSchema = {
           <div class="card">
             <p class="text-2xl font-mono text-[var(--color-ink)]"><strong>DSCR</strong> = Gross Monthly Rent &divide; Monthly PITIA</p>
             <p class="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-              PITIA = Principal + Interest + Property Taxes + Insurance + HOA dues. For a $2,500/mo rental with $2,000/mo PITIA, DSCR = <strong class="text-[var(--color-ink)]">1.25</strong>. Cliffco offers programs down to 0.75 DSCR with compensating factors; the most competitive pricing is at 1.25+.
+              PITIA = Principal + Interest + Property Taxes + Insurance + HOA dues. For a $2,500/mo rental with $2,000/mo PITIA, DSCR = <strong class="text-[var(--color-ink)]">1.25</strong>. For long-term rentals, Cliffco lends down to a 0.75 DSCR, with a larger down payment below 1.00.
             </p>
           </div>
         </div>
@@ -194,9 +194,9 @@ const faqSchema = {
             {[
               { h: "No personal income documentation", b: "Qualify on the property's rental income — not pay stubs, W-2s, or tax returns." },
               { h: "LLC vesting welcome", b: "Close in an LLC or your personal name, whichever fits how you're building your portfolio." },
-              { h: "Long-term or short-term rentals", b: "Lease income or short-term-rental projections, where local rules allow STR operation." },
+              { h: "Long-term or short-term rentals", b: "Lease income or short-term-rental projections, where local rules allow STR operation. Projected short-term rent is cut by 20% for operating costs before the ratio is figured." },
               { h: "Out-of-state investors welcome", b: "You don't need to live in Minnesota to buy here. Cliffco is licensed in 39 states." },
-              { h: "Ratios from 0.75 to 1.25+", b: "Programs available down to 0.75 DSCR with compensating factors; best pricing at 1.25+." },
+              { h: "Ratios from 0.75 up", b: "Long-term rentals down to a 0.75 DSCR, with a larger down payment below 1.00." },
               { h: "Local origination, Excelsior branch", b: "Your file is handled by a real Minnesota-based loan officer, not a call center." },
             ].map((item) => (
               <div class="card">

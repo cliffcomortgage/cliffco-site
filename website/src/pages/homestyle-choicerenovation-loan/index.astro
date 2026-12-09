@@ -21,7 +21,7 @@ const whoItsFor = [
   { title: "You're renovating a second home or a rental", body: "FHA renovation loans are primary-residence only. These two are the renovation programs that reach a second home or a single-unit investment property." },
   { title: "The project includes something FHA calls a luxury", body: "A pool, an outdoor kitchen, landscaping. If it's permanently attached and adds value, these programs can finance it. FHA won't." },
   { title: "You want to drop mortgage insurance later", body: "PMI on a conventional loan comes off once you reach 20% equity. FHA mortgage insurance usually stays for the life of the loan, which matters on a 30-year note." },
-  { title: "The renovation is substantial", body: "Both cap the renovation at 75% of the as-improved appraised value, which on most homes is a larger budget than FHA 203(k) Limited's $75,000 ceiling." },
+  { title: "The renovation is substantial", body: "Both cap the renovation at 75% of the finished value, or of the price plus the renovation if that's less, which on most homes is a larger budget than FHA 203(k) Limited's $75,000 ceiling." },
 ];
 
 const steps = [
@@ -34,7 +34,7 @@ const steps = [
 const faq = [
   {
     question: "What is the difference between HomeStyle and CHOICERenovation?",
-    answer: "They're close. Both are conventional renovation loans covering primary residences, second homes, and single-unit investment properties. Both cap renovation costs at 75% of the as-improved appraised value, both allow structural work and luxury items including pools, and both need a HUD consultant once repairs pass $75,000 or involve structural work. HomeStyle is backed by Fannie Mae and underwrites to a DU Approve/Eligible; CHOICERenovation is Freddie Mac and underwrites to an LP Accept. The practical difference is the clock: HomeStyle gives you 15 months from closing, CHOICERenovation 450 days. Your loan officer can price both.",
+    answer: "They're close. Both are conventional renovation loans covering primary residences, second homes, and single-unit investment properties. Both cap renovation costs at 75% of the finished value, or of the price plus the renovation if that's less. Both allow structural work and luxury items including pools, and both need a HUD consultant once repairs pass $75,000 or involve structural work. HomeStyle is backed by Fannie Mae and underwrites to a DU Approve/Eligible; CHOICERenovation is Freddie Mac and underwrites to an LP Accept. The practical difference is the clock: HomeStyle gives you 15 months from closing, CHOICERenovation 450 days. Your loan officer can price both.",
   },
   {
     question: "Can I use one of these on a rental property?",
@@ -50,7 +50,7 @@ const faq = [
   },
   {
     question: "How much can the renovation be?",
-    answer: "Up to 75% of the as-improved appraised value, which is the value once the work is finished. On a manufactured home the limit is the lesser of $50,000 or 50% of the as-completed value.",
+    answer: "Up to 75% of the value once the work is finished, or of the price plus the renovation if that's less. On a manufactured home the limit is the lesser of $50,000 or 50% of the as-completed value.",
   },
   {
     question: "Can I do the work myself?",
@@ -67,7 +67,7 @@ const schema = [faqPageSchema(faq)];
 
 <LandingLayout
   title="HomeStyle & CHOICERenovation Loans | Renovate Any Home | Cliffco"
-  description="Conventional renovation loans for a primary home, second home, or rental. Up to 75% of the as-improved value, pools eligible, PMI you can drop at 20% equity."
+  description="Conventional renovation loans for a primary home, second home, or rental. Up to 75% of the finished value, pools eligible, PMI you can drop at 20% equity."
   schema={schema}
   phone={COMPANY.tollFree}
   phoneE164={COMPANY.tollFreeE164}
@@ -83,7 +83,7 @@ const schema = [faqPageSchema(faq)];
         <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-[var(--color-text)]">
           Fannie Mae HomeStyle and Freddie Mac CHOICERenovation finance the home and the work
           in one conventional loan. The appraiser values the home as if the renovation were
-          already finished, and the budget can run to 75% of that value.
+          already finished. On a purchase, the renovation budget can run to 75% of that value or 75% of the price plus the renovation, whichever is less.
         </p>
         <ul class="mt-6 max-w-xl space-y-2.5 text-[15px] text-[var(--color-text)]">
           <li class="flex gap-2.5"><span aria-hidden="true" class="font-semibold">&rarr;</span><span>Primary home, <strong>second home, or a single-unit rental</strong> — where FHA can't go.</span></li>

@@ -13,7 +13,7 @@ const sections = [
       },
       {
         term: "Asset Depletion",
-        definition: "An income qualification method used in Non-QM lending where verified assets are converted into a hypothetical monthly income figure. A lender takes your documented balance (say, $1,200,000 in investment accounts), divides it over the loan term (360 months for a 30-year loan), and arrives at a qualifying monthly income of $3,333. No actual withdrawals are required. This program is designed for retirees, high-net-worth borrowers, and business owners who have significant assets but limited reportable income on paper.",
+        definition: "An income qualification method used in Non-QM lending where verified assets are converted into a hypothetical monthly income figure. A lender takes your eligible balance (say, $1,200,000 left in investment accounts after the down payment and closing costs), divides it by 84 months, and arrives at a qualifying monthly income of about $14,285. No actual withdrawals are required. This program is designed for retirees, high-net-worth borrowers, and business owners who have significant assets but limited reportable income on paper.",
       },
     ],
   },
@@ -52,15 +52,15 @@ const sections = [
     entries: [
       {
         term: "Debt Service Coverage Ratio (DSCR)",
-        definition: "A ratio that measures whether an investment property's income covers its debt obligations. DSCR = Gross Monthly Rent divided by Monthly PITIA. A DSCR of 1.25 means the property earns $1.25 for every $1.00 in debt, indicating positive cash flow. A DSCR of 1.0 means it breaks even. Most lenders require a minimum of 1.0 to 1.25 to qualify. Cliffco offers programs that go as low as 0.75 with compensating factors like a larger down payment or strong reserves. DSCR loans qualify based entirely on property income, with no personal tax returns or W-2s required.",
+        definition: "A ratio that measures whether an investment property's income covers its debt obligations. DSCR = Gross Monthly Rent divided by Monthly PITIA. A DSCR of 1.25 means the property earns $1.25 for every $1.00 in debt, indicating positive cash flow. A DSCR of 1.0 means it breaks even. Cliffco goes as low as 0.75 on long-term rentals, with a larger down payment below 1.00. Short-term rentals and first-time investors need at least 1.00. DSCR loans qualify based entirely on property income, with no personal tax returns or W-2s required.",
       },
       {
         term: "Debt-to-Income Ratio (DTI)",
-        definition: "Your total monthly debt obligations divided by your gross monthly income, expressed as a percentage. If you earn $10,000 per month and carry $4,000 in monthly debt payments (including the proposed mortgage), your DTI is 40%. Conventional loans typically cap DTI at 43% to 45%. Many Non-QM programs allow DTI up to 50%. DSCR loans bypass DTI entirely. The property's cash flow qualifies the loan, not the borrower's personal income.",
+        definition: "Your total monthly debt obligations divided by your gross monthly income, expressed as a percentage. If you earn $10,000 per month and carry $4,000 in monthly debt payments (including the proposed mortgage), your DTI is 40%. Conventional loans set the limit through automated underwriting, which can approve up to 50% for a strong file. Many Non-QM programs allow DTI up to 50%. DSCR loans bypass DTI entirely. The property's cash flow qualifies the loan, not the borrower's personal income.",
       },
       {
         term: "Down Payment",
-        definition: "The portion of the purchase price a buyer pays in cash at closing; the lender covers the rest through the mortgage. Primary residence conventional loans allow as little as 3% down. FHA requires 3.5%. Investment properties typically require 15% to 25%. A larger down payment lowers the loan amount, often eliminates mortgage insurance, and can earn better rates. On Non-QM loans, a higher down payment can also compensate for a lower DSCR or a credit score at the lower end of the range.",
+        definition: "The portion of the purchase price a buyer pays in cash at closing; the lender covers the rest through the mortgage. Conventional loans on a primary home allow as little as 3% down when at least one buyer is a first-time buyer, or through Fannie Mae HomeReady or Freddie Mac Home Possible. FHA requires 3.5%. Investment properties typically require 15% to 25%. A larger down payment lowers the loan amount, often eliminates mortgage insurance, and can earn better rates. On Non-QM loans, a higher down payment can also compensate for a lower DSCR or a credit score at the lower end of the range.",
       },
       {
         term: "Down Payment Assistance (DPA)",
@@ -82,7 +82,7 @@ const sections = [
     entries: [
       {
         term: "FHA Loan",
-        definition: "A government-insured mortgage backed by the Federal Housing Administration. FHA loans allow as little as 3.5% down and accept credit scores starting in the 580s, making them accessible for first-time and credit-challenged buyers. The tradeoff is a mandatory mortgage insurance premium (MIP), both upfront and annual, which adds to the cost of the loan. FHA is available for primary residences only. FHA also allows multi-family purchases (2 to 4 units) when the buyer occupies one unit, making it a common tool for house hacking.",
+        definition: "A government-insured mortgage backed by the Federal Housing Administration. FHA loans allow as little as 3.5% down with a credit score of 580 or higher, and scores from 500 to 579 can qualify with 10% down, making them accessible for first-time and credit-challenged buyers. The tradeoff is a mandatory mortgage insurance premium (MIP), both upfront and annual, which adds to the cost of the loan. FHA is available for primary residences only. FHA also allows multi-family purchases (2 to 4 units) when the buyer occupies one unit, making it a common tool for house hacking.",
       },
       {
         term: "Fixed-Rate Mortgage",
@@ -90,7 +90,7 @@ const sections = [
       },
       {
         term: "Foreign National Loan",
-        definition: "A mortgage designed for non-U.S. citizens and non-permanent residents purchasing property in the United States. Foreign national programs are Non-QM products that typically require a larger down payment (30% to 40%), a valid passport or visa, and documentation of income or assets from the borrower's home country. They're commonly used by international buyers purchasing vacation homes, investment properties, or relocating to the U.S. for work.",
+        definition: "A mortgage for non-U.S. citizens who don't live or work in the U.S. Foreign national programs are Non-QM products for an investment property, or on one program a second home, never a primary residence. They lend a smaller share of the value than a U.S. borrower's loan: no more than 75%, and less on larger loans or a cash-out refinance. You'll need a valid passport, plus a visa unless your country is in the Visa Waiver Program. Most foreign national loans qualify on the property's rental income; one program can use documented income from your home country instead. They're commonly used by international buyers purchasing a rental or vacation property.",
       },
       {
         term: "Forgivable Loan",
@@ -111,7 +111,7 @@ const sections = [
       },
       {
         term: "House Hacking",
-        definition: "A strategy where a buyer purchases a 2-to-4 unit property, lives in one unit as their primary residence, and rents the remaining units to offset the mortgage. Because the buyer occupies the property, FHA financing applies with as little as 3.5% down, a rare case where investment income supports a low-down-payment purchase. The rental income from the other units reduces or eliminates the effective housing cost. After the minimum occupancy period, many buyers move out and convert the property to a full rental.",
+        definition: "A strategy where a buyer purchases a 2-to-4 unit property, lives in one unit as their primary residence, and rents the remaining units to offset the mortgage. Because the buyer occupies the property, FHA financing applies with as little as 3.5% down (a 3- or 4-unit building also needs three months of payments in reserve from your own funds, not a gift), a rare case where investment income supports a low-down-payment purchase. The rental income from the other units reduces or eliminates the effective housing cost. After the minimum occupancy period, many buyers move out and convert the property to a full rental.",
       },
     ],
   },
@@ -124,7 +124,7 @@ const sections = [
       },
       {
         term: "ITIN Loan",
-        definition: "A mortgage for borrowers who have an Individual Taxpayer Identification Number (ITIN) but not a Social Security number. ITIN loans allow non-citizens who are ineligible for a Social Security number to purchase property in the U.S. These are Non-QM products and typically require a down payment of 20% or more, along with alternative income documentation. They're an important option for immigrant families building roots in the U.S. without the documentation conventional lenders require.",
+        definition: "A mortgage for borrowers who have an Individual Taxpayer Identification Number (ITIN) but not a Social Security number. ITIN loans allow non-citizens who are ineligible for a Social Security number to purchase property in the U.S. These are Non-QM products that lend up to 80% of the home's value on a primary residence and up to 70% on a second home or investment property. Income can be documented with W-2s or a tax return, or with bank statements, 1099s or a profit and loss statement. They're an important option for immigrant families building roots in the U.S. without the documentation conventional lenders require.",
       },
     ],
   },
@@ -133,7 +133,7 @@ const sections = [
     entries: [
       {
         term: "Jumbo Loan",
-        definition: "A mortgage that exceeds the high-balance conforming loan limits, typically above $1,249,125 in most markets in 2026. Jumbo loans are not sold to Fannie Mae or Freddie Mac, so lenders set their own standards. They generally require stronger credit, larger reserves, and bigger down payments than conforming loans. Non-QM jumbo programs exist for self-employed and investor borrowers who have the financial strength to support a large loan but don't fit conventional documentation requirements.",
+        definition: "A mortgage above the conforming loan limit for its county: in 2026 that means above $832,750 for a single-family home in most of the country, and above as much as $1,249,125 in high-cost areas. Jumbo loans are not sold to Fannie Mae or Freddie Mac, so lenders set their own standards. They generally require stronger credit, larger reserves, and bigger down payments than conforming loans. Non-QM jumbo programs exist for self-employed and investor borrowers who have the financial strength to support a large loan but don't fit conventional documentation requirements.",
       },
     ],
   },
@@ -197,7 +197,7 @@ const sections = [
     entries: [
       {
         term: "Qualified Mortgage (QM)",
-        definition: "A category of mortgage defined by the CFPB that meets specific underwriting standards: a DTI at or below 43%, no risky features like balloon payments, and income verified through traditional documentation like W-2s and tax returns. Qualified mortgages give lenders a legal safe harbor. Loans outside these standards are Non-QM, not because they're dangerous, but because they don't fit the federal template designed around standard employment income.",
+        definition: "A category of mortgage defined by the CFPB: no risky features like interest-only periods or balloon payments, limits on points and fees, a price test against the average prime offer rate, and a documented check that the borrower can repay. Qualified mortgages give lenders a legal safe harbor. Loans outside these standards are Non-QM, not because they're dangerous, but because they don't fit the federal template designed around standard employment income.",
       },
     ],
   },
@@ -227,7 +227,7 @@ const sections = [
       },
       {
         term: "Short-Term Rental (STR)",
-        definition: "A property rented on a nightly or weekly basis through platforms like Airbnb or VRBO. STRs can generate significantly more income than long-term rentals in the right markets, but they require active management and are subject to local regulations that vary widely. Cliffco's DSCR program accepts STR income in eligible markets and can use market projection data for new purchases without an operating history, including properties in Disney-area Polk County, Florida.",
+        definition: "A property rented on a nightly or weekly basis through platforms like Airbnb or VRBO. STRs can generate significantly more income than long-term rentals in the right markets, but they require active management and are subject to local regulations that vary widely. Cliffco's DSCR program accepts STR income where the town allows short-term rentals, including Disney-area Polk County, Florida. For a new purchase we can use market projections in place of an operating history. The gross rent is cut by 20% for operating costs before the ratio is figured, and the ratio needs to be at least 1.00.",
       },
       {
         term: "SONYMA",

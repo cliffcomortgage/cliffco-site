@@ -10,6 +10,7 @@ const CALC_ASSUMPTIONS = [
   "DSCR = monthly rent &divide; (principal + interest + taxes + insurance + HOA)",
   "Taxes, insurance and HOA are entered as <strong>monthly</strong> figures, not annual",
   "The verdict tiers come from Cliffco's own DSCR matrix dated 1-1-2026, which splits at a <strong>1.00</strong> ratio and carries a separate tier below it",
+  "The verdict reads strong coverage at a ratio of <strong>1.25</strong> or more",
 ];
 
 const CALC_OMITS = [
@@ -18,6 +19,7 @@ const CALC_OMITS = [
   "Your credit score and loan size, which set the actual LTV - the matrix runs from 660 to 740+ and from $100,000 to $3,000,000",
   "State and property eligibility limits, which do apply and which a loan officer checks",
   "The 5 to 9 unit programme, which has a matrix of its own that this calculator does not use",
+  "Short-term rental income: Cliffco cuts gross short-term rent by 20% for operating costs before the ratio is figured, so enter 80% of your projected rent.",
 ];
 
 ---
@@ -62,7 +64,7 @@ const CALC_OMITS = [
             <div>
               <label for="dc-down" class="block text-sm font-medium text-[var(--color-ink)]">Down payment (%)</label>
               <input id="dc-down" type="number" class="calc-input mt-1.5" value="25" min="0" max="100" step="1" />
-              <p class="text-xs text-[var(--color-text-muted)] mt-1">Most DSCR programs require 20 to 25% down</p>
+              <p class="text-xs text-[var(--color-text-muted)] mt-1">Cliffco's DSCR loans go up to 85% loan-to-value on a purchase; your credit and loan size set your number.</p>
             </div>
             <div>
               <label for="dc-rate" class="block text-sm font-medium text-[var(--color-ink)]">Interest rate (%)</label>
@@ -273,13 +275,13 @@ const CALC_OMITS = [
     if (verdictEl) {
       let verdict = "";
       if (dscr >= 1.25) {
-        verdict = "Strong coverage. This clears every tier on Cliffco's DSCR matrix, including the 1.25 minimum that applies to loans between $100,000 and $150,000.";
+        verdict = "Strong coverage. This clears every DSCR tier on Cliffco's matrix.";
         verdictEl.className = "mt-4 text-sm font-medium text-green-700";
       } else if (dscr >= 1.0) {
-        verdict = "This qualifies in Cliffco's top DSCR tier. At a 1.00 ratio or better you reach the highest LTVs on our matrix, up to 85% on a purchase with a 740 score.";
+        verdict = "This qualifies in Cliffco's top DSCR tier. At a 1.00 ratio or better you reach the highest loan-to-values on our matrix.";
         verdictEl.className = "mt-4 text-sm font-medium text-green-700";
       } else {
-        verdict = "Under a 1.00 ratio, which is still eligible. Cliffco prices a tier specifically for DSCR below 1.00, at a lower LTV - up to 75% on a purchase with a 740 score. That is a larger down payment, not a decline. We also write No Ratio loans, where rental income is not measured at all.";
+        verdict = "Under a 1.00 ratio, which is still eligible on long-term rentals. Cliffco prices a tier specifically for DSCR below 1.00, at a lower loan-to-value. That is a larger down payment, not a decline. We also write No Ratio loans, where rental income is not measured at all.";
         verdictEl.className = "mt-4 text-sm font-medium text-yellow-700";
       }
       verdictEl.textContent = verdict;

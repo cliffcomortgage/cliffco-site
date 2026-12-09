@@ -40,7 +40,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <p class="mt-4">A 1099 loan may be available with as little as 12 months of documented contractor income. If you've completed one full year of contracting and can show consistent 1099 income over that period, some lenders will qualify you on that history alone.</p>
 
-    <p class="mt-4">A bank statement loan requires a seasoning period as well, but some programs will work with 12 months of business bank statements if the deposit history is strong and consistent. If your contracting income has been flowing into a dedicated business account since you made the switch, that account history may be sufficient for certain Non-QM programs.</p>
+    <p class="mt-4">A bank statement loan has a seasoning rule too: our programs accept 12 months of business bank statements, but they still expect you to have been self-employed, and the business to have existed, for at least two years. So a bank statement loan usually won't shorten the wait after a switch from W-2 work.</p>
 
     <p class="mt-4">If you haven't yet made the transition but are planning to, timing your home purchase strategically relative to your transition date can meaningfully shorten the waiting period.</p>
 
@@ -89,7 +89,8 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
           <div>
             <label for="art-se-ratio" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Business expense ratio (%)</label>
-            <input id="art-se-ratio" type="number" value="40" min="0" max="90" step="5" class="art-calc-input" />
+            <input id="art-se-ratio" type="number" value="50" min="0" max="90" step="5" class="art-calc-input" />
+            <p class="text-xs text-[var(--color-text-muted)] mt-1">Lenders apply an expense factor to deposits. It depends on your business type and employee count: a low-overhead service business is usually lower than a product or contracting business. 50% is a reasonable starting estimate.</p>
           </div>
         </div>
         <button id="art-se-btn" class="btn btn-primary mt-5">Compare My Income</button>
@@ -112,7 +113,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
                 <p id="art-se-rec" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
               </div>
             </div>
-            <p class="mt-3 text-xs text-[var(--color-text-muted)]">Conventional path uses 24-month average (or lower year if declining). Bank statement path uses deposits minus expense ratio, annualized. Both are estimates. Actual lender guidelines vary.</p>
+            <p class="mt-3 text-xs text-[var(--color-text-muted)]">Conventional path uses 24-month average (or lower year if declining). Bank statement path uses deposits minus expense ratio, annualized. A path is recommended only when it shows at least 10% more monthly income than the other; closer than that, compare both. Both are estimates. Actual lender guidelines vary.</p>
           </div>
 
           <div class="mt-4 p-5 bg-[var(--color-ink)] flex flex-col sm:flex-row sm:items-center gap-4 justify-between">

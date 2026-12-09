@@ -3,6 +3,7 @@ import BlogLayout from "../../../../layouts/BlogLayout.astro";
 import ArticleHero from "../../../../components/asym/ArticleHero.astro";
 import ArticleBody from "../../../../components/asym/ArticleBody.astro";
 import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { RATE_ASSUMPTIONS, RATE_DISCLOSURE } from "../../../../data/rate-assumptions";
 ---
 
 <BlogLayout
@@ -65,47 +66,52 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
       <div class="bg-white px-6 py-5 border-b-2 border-[var(--color-ink)]">
         <p class="eyebrow text-xs mb-1">Quick check</p>
         <h2 class="text-xl font-semibold text-[var(--color-ink)]">How much home can you afford?</h2>
-        <p class="text-sm text-[var(--color-text-muted)] mt-1">Enter your income, debts, and savings to find your price range and see what different down payments look like at your number.</p>
+        <p class="text-sm text-[var(--color-text-muted)] mt-1">Enter your income, debts, savings and housing costs to find the price range they support.</p>
       </div>
       <div class="p-6">
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
-            <label for="art-af-income" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Annual gross income ($)</label>
-            <input id="art-af-income" type="number" value="90000" min="0" step="1000" class="art-calc-input" />
+            <label for="art-af-income" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Gross monthly income ($)</label>
+            <input id="art-af-income" type="number" value="8000" min="0" step="500" class="art-calc-input" />
           </div>
           <div>
-            <label for="art-af-debt" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Monthly debt payments ($)</label>
+            <label for="art-af-debt" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Existing monthly debt payments ($)</label>
             <input id="art-af-debt" type="number" value="400" min="0" step="50" class="art-calc-input" />
             <p class="text-xs text-[var(--color-text-muted)] mt-1">Car, student loans, credit cards, etc.</p>
           </div>
           <div>
-            <label for="art-af-savings" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Liquid savings ($)</label>
-            <input id="art-af-savings" type="number" value="30000" min="0" step="1000" class="art-calc-input" />
+            <label for="art-af-savings" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Total savings available for down payment ($)</label>
+            <input id="art-af-savings" type="number" value="50000" min="0" step="1000" class="art-calc-input" />
           </div>
           <div>
-            <label for="art-af-rate" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Expected interest rate (%)</label>
-            <input id="art-af-rate" type="number" value="7.0" min="1" max="15" step="0.125" class="art-calc-input" />
+            <label for="art-af-taxes" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Annual property taxes estimate ($)</label>
+            <input id="art-af-taxes" type="number" value="6000" min="0" step="100" class="art-calc-input" />
+          </div>
+          <div>
+            <label for="art-af-ins" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Annual homeowners insurance estimate ($)</label>
+            <input id="art-af-ins" type="number" value="1800" min="0" step="100" class="art-calc-input" />
           </div>
         </div>
         <button id="art-af-btn" class="btn btn-primary mt-5">Calculate My Range</button>
+        <p class="mt-3 text-xs text-[var(--color-text-muted)] leading-relaxed"><strong>Assumptions:</strong> a maximum debt-to-income ratio of 43%, counting all monthly debt including the new housing payment (our conventional guidelines allow up to 50%, so this is a conservative floor, not the limit); a {RATE_ASSUMPTIONS.conventional30}% rate on a 30-year fixed loan; a minimum of 3.5% down, the FHA floor; your entire savings figure goes in as the down payment, with nothing held back. The result is the lower of what your income supports and what your savings support. It leaves out PMI, HOA dues and closing costs. {RATE_DISCLOSURE}</p>
 
         <div id="art-af-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">
-            <div class="grid gap-4 sm:grid-cols-3 mb-4">
+            <div class="grid gap-4 sm:grid-cols-3">
               <div>
-                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Max by Income (DTI)</p>
-                <p id="art-af-inc" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
+                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Max Purchase Price</p>
+                <p id="art-af-maxprice" class="text-3xl font-bold text-[var(--color-ink)] mt-1"></p>
               </div>
               <div>
-                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Max by Savings (20% down)</p>
-                <p id="art-af-sav" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
+                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Down Payment</p>
+                <p id="art-af-down" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
               </div>
               <div>
-                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Sweet Spot</p>
-                <p id="art-af-spot" class="text-3xl font-bold text-[var(--color-ink)] mt-1"></p>
+                <p class="text-xs text-[var(--color-text-muted)] uppercase font-mono tracking-wide">Monthly Payment (PITI)</p>
+                <p id="art-af-payment" class="text-2xl font-bold text-[var(--color-ink)] mt-1"></p>
               </div>
             </div>
-            <div id="art-af-scenarios"></div>
+            <p id="art-af-verdict" class="mt-4 text-sm text-[var(--color-text-muted)] leading-relaxed"></p>
           </div>
 
           <div class="mt-4 p-5 bg-[var(--color-ink)] flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
@@ -145,6 +151,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 </style>
 
 <script>
+  import { RATE_ASSUMPTIONS } from "../../../../data/rate-assumptions";
 
   /**
    * Read a number box, honouring the bounds the markup declares.
@@ -162,56 +169,59 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
     return Math.min(Math.max(raw, 0), Number.isFinite(max) ? max : Infinity);
   }
 
+  /*
+   * Same constants and logic as the main Affordability Calculator
+   * (/mortgage-guides/calculators/affordability/), each one printed in the Assumptions note
+   * under the button. This copy used to hide a 43% DTI, an 85% P&I share, 3% closing costs
+   * and a 20%-down savings ceiling (2026-12-09).
+   */
   const afBtn = document.getElementById("art-af-btn")!;
   afBtn.addEventListener("click", () => {
     const income = num("art-af-income");
-    const debt = num("art-af-debt");
+    const debts = num("art-af-debt");
     const savings = num("art-af-savings");
-    const rate = num("art-af-rate");
-
-    const monthlyIncome = income / 12;
-    const availableForHousing = (monthlyIncome * 0.43) - debt;
-    const pi = availableForHousing * 0.85;
-    const r = rate / 100 / 12;
-    const n = 30 * 12;
-    // A cleared rate box divides by zero here and prints "$NaN"; treat it as no result.
-    const loanFromPI = r > 0 ? pi / ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : 0;
-    const priceFromIncome = loanFromPI / 0.80;
-    const maxPriceBySavings = savings / (0.20 + 0.03);
-    const sweetSpot = Math.min(priceFromIncome, maxPriceBySavings);
+    const taxes = num("art-af-taxes");
+    const ins = num("art-af-ins");
     const fmt = (v: number) => (v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US");
 
-    (document.getElementById("art-af-inc") as HTMLElement).textContent = fmt(priceFromIncome);
-    (document.getElementById("art-af-sav") as HTMLElement).textContent = fmt(maxPriceBySavings);
-    (document.getElementById("art-af-spot") as HTMLElement).textContent = fmt(sweetSpot);
+    const maxPriceEl = document.getElementById("art-af-maxprice") as HTMLElement;
+    const downEl = document.getElementById("art-af-down") as HTMLElement;
+    const paymentEl = document.getElementById("art-af-payment") as HTMLElement;
+    const verdictEl = document.getElementById("art-af-verdict") as HTMLElement;
+    (document.getElementById("art-af-result") as HTMLElement).classList.remove("hidden");
 
-    const scenarios = [
-      { label: "3.5% down (FHA)", downPct: 0.035 },
-      { label: "5% down", downPct: 0.05 },
-      { label: "10% down", downPct: 0.10 },
-      { label: "20% down", downPct: 0.20 },
-    ];
-
-    function monthlyPICalc(principal: number, annualRate: number, termYears: number): number {
-      const rv = annualRate / 100 / 12;
-      const nv = termYears * 12;
-      if (rv === 0) return principal / nv;
-      return principal * (rv * Math.pow(1 + rv, nv)) / (Math.pow(1 + rv, nv) - 1);
+    if (income <= 0) {
+      maxPriceEl.textContent = "-";
+      downEl.textContent = "-";
+      paymentEl.textContent = "-";
+      verdictEl.textContent = "Enter your monthly income to see a price range.";
+      return;
     }
 
-    (document.getElementById("art-af-scenarios") as HTMLElement).innerHTML =
-      "<strong class='text-sm'>Monthly P&I at your sweet spot:</strong><div class='grid gap-2 mt-2 sm:grid-cols-2'>" +
-      scenarios.map(s => {
-        const down = sweetSpot * s.downPct;
-        const payment = monthlyPICalc(sweetSpot - down, rate, 30);
-        const canAfford = savings >= down + sweetSpot * 0.03;
-        return `<div class='p-3 bg-white border border-[var(--color-mist-gray)]'>
-          <p class='font-medium text-sm'>${s.label}</p>
-          <p class='text-lg font-bold text-[var(--color-ink)]'>${fmt(payment)}/mo</p>
-          <p class='text-xs text-[var(--color-text-muted)]'>Down: ${fmt(down)} ${canAfford ? "✓" : "(savings may be short)"}</p>
-        </div>`;
-      }).join("") + "</div>";
+    const r = RATE_ASSUMPTIONS.conventional30 / 100 / 12;
+    const n = 360;
+    const tiMonthly = (taxes + ins) / 12;
+    const maxHousingPayment = Math.max(0, 0.43 * income - debts);
+    const maxPI = Math.max(0, maxHousingPayment - tiMonthly);
+    const factor = (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const maxLoanByIncome = maxPI / factor;
 
-    (document.getElementById("art-af-result") as HTMLElement).classList.remove("hidden");
+    const availableForDown = Math.max(0, savings);
+    const MIN_DOWN = 0.035;
+    const maxPriceByIncome = availableForDown + maxLoanByIncome;
+    const maxPriceBySavings = availableForDown / MIN_DOWN;
+    const maxPrice = Math.min(maxPriceByIncome, maxPriceBySavings);
+
+    const downDollars = Math.min(availableForDown, maxPrice);
+    const totalPayment = (maxPrice - downDollars) * factor + tiMonthly;
+    const binding = maxPriceBySavings < maxPriceByIncome ? "savings" : "income";
+    const noPurchase = maxPrice <= 0;
+
+    maxPriceEl.textContent = noPurchase ? "$0" : fmt(maxPrice);
+    downEl.textContent = noPurchase ? "-" : fmt(downDollars);
+    paymentEl.textContent = noPurchase ? "-" : fmt(totalPayment);
+    verdictEl.textContent = noPurchase
+      ? "With nothing saved towards a down payment there is no price range to show. Even the lowest-down-payment loans need 3.5% down, though down payment assistance can cover part of that."
+      : `Your ${binding} is the binding constraint at these numbers.`;
   });
 </script>

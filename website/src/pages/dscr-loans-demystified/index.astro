@@ -11,7 +11,7 @@ const david = loanOfficer("david-fallarino")!;
 
 const faq = faqPageSchema([
   { question: "What is a good DSCR ratio for a loan?", answer: "Cliffco's matrix splits at 1.00: at or above it you reach our highest loan-to-values. Below 1.00 we still lend, at a lower loan-to-value, which means a larger down payment. A higher ratio shows stronger property cash flow and makes approval easier." },
-  { question: "Can first-time investors qualify for DSCR loans?", answer: "Yes. DSCR loans are often a smart entry point because they don't require traditional income documentation." },
+  { question: "Can first-time investors qualify for DSCR loans?", answer: "Yes, with a few conditions. As a first-time investor you'll need a credit score of at least 700 and a property whose rent covers the full payment, meaning a DSCR of 1.00 or higher. Buildings of 5 to 9 units, and some of our short-term rental programs, aren't open to first-time investors." },
   { question: "Do DSCR loans work for Airbnb or short-term rentals?", answer: "Yes, many programs allow short-term rentals to qualify using projected or historical rental income." },
   { question: "How are DSCR loans different from conventional mortgages?", answer: "Conventional mortgages focus on your personal income and tax returns. DSCR loans focus on property performance, making them more flexible for investors." },
 ]);
@@ -41,12 +41,13 @@ const faq = faqPageSchema([
       <p>DSCR stands for Debt Service Coverage Ratio: a measure of whether a property's rental income covers its debt obligations.</p>
       <p>Here's the formula:</p>
       <p><strong>DSCR = Gross Monthly Rent ÷ Monthly PITIA (Principal + Interest + Taxes + Insurance + HOA)</strong></p>
+      <p>On a short-term rental, the gross rent is cut by 20% for operating costs before you divide.</p>
       <ul>
         <li>DSCR of 1.0 → the property breaks even (income covers expenses).</li>
         <li>Above 1.0 → rental income is greater than expenses (positive cash flow).</li>
         <li>Below 1.0 → the property isn't fully covering costs.</li>
       </ul>
-      <p>The higher your DSCR, the more favorable loan terms you can obtain (LTV and rate).</p>
+      <p>Clearing a 1.00 ratio opens up our highest loan-to-values. Below 1.00 you can still qualify, with a larger down payment.</p>
 
       <h2>Why Investors Use DSCR Loans to Scale Portfolios</h2>
       <p>For both seasoned and first-time investors, DSCR loans offer advantages conventional mortgages can't:</p>
@@ -86,7 +87,7 @@ const faq = faqPageSchema([
         </details>
         <details class="border-b border-[var(--color-mist-gray)] pb-4">
           <summary class="font-semibold cursor-pointer text-lg list-none">Can first-time investors qualify for DSCR loans?</summary>
-          <p class="mt-3">Yes. DSCR loans are often a smart entry point because they don't require traditional income documentation.</p>
+          <p class="mt-3">Yes, with a few conditions. As a first-time investor you'll need a credit score of at least 700 and a property whose rent covers the full payment, meaning a DSCR of 1.00 or higher. Buildings of 5 to 9 units, and some of our short-term rental programs, aren't open to first-time investors.</p>
         </details>
         <details class="border-b border-[var(--color-mist-gray)] pb-4">
           <summary class="font-semibold cursor-pointer text-lg list-none">Do DSCR loans work for Airbnb or short-term rentals?</summary>

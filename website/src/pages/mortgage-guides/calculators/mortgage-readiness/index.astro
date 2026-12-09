@@ -11,6 +11,10 @@ const CALC_ASSUMPTIONS = [
   "Your credit band becomes one representative score for scoring",
   "Reserves are what is left <strong>after</strong> the down payment comes out of your savings",
   "The score starts at <strong>100</strong> and deducts: credit band up to &minus;40, debt-to-income up to &minus;30, reserves up to &minus;20",
+  "Credit deductions: <strong>&minus;40</strong> below 580, <strong>&minus;25</strong> at 580&ndash;619, <strong>&minus;15</strong> at 620&ndash;659, <strong>&minus;5</strong> at 660&ndash;699",
+  "Debt-to-income deductions: <strong>&minus;10</strong> above 36%, <strong>&minus;20</strong> above 43%, <strong>&minus;30</strong> above 50%",
+  "Reserve deductions: <strong>&minus;20</strong> under 2 months of payments, <strong>&minus;10</strong> under 3, <strong>&minus;5</strong> under 6",
+  "Labels: <strong>80+</strong> Strong, <strong>60&ndash;79</strong> On Track, <strong>40&ndash;59</strong> Needs Work, below 40 Not Ready",
 ];
 
 const CALC_OMITS = [
@@ -329,7 +333,7 @@ const CALC_OMITS = [
         : "You're in strong shape. Your credit, debt load, and reserves all check out at conventional loan standards. Talk to a loan officer to confirm your pre-approval range.";
     } else if (score >= 60) {
       if (backDTI > 43) {
-        verdict = `Your back-end DTI of ${backDTI.toFixed(1)}% is above the 43% conventional threshold. Paying down existing debts or targeting a lower purchase price will improve your position.`;
+        verdict = `Your back-end DTI of ${backDTI.toFixed(1)}% is above 43%. Automated underwriting can approve conventional loans up to 50%, but above 43% you have less room. Paying down existing debts or targeting a lower purchase price will improve your position.`;
       } else if (reserveMonths < 3) {
         verdict = `You're on track, but your cash reserves (${reserveMonths.toFixed(1)} months) are on the low side. Building savings to cover 3 or more months of housing costs strengthens your application.`;
       } else {
@@ -339,7 +343,7 @@ const CALC_OMITS = [
       if (creditScore < 620) {
         verdict = `A credit score in the ${mrCreditSelect?.value?.replace("-", " to ")} range limits your options to FHA and some Non-QM products. Getting your score above 620 opens up significantly better terms.`;
       } else if (backDTI > 43) {
-        verdict = `Your back-end DTI of ${backDTI.toFixed(1)}% is a meaningful obstacle. Lenders want to see this below 43% for most programs. Reducing existing debts is the fastest path forward.`;
+        verdict = `Your back-end DTI of ${backDTI.toFixed(1)}% is a meaningful obstacle; reducing existing debts is the fastest path forward.`;
       } else {
         verdict = "Some work to do, but you're not far off. A Cliffco loan officer can help you identify which factors to address first to qualify faster.";
       }

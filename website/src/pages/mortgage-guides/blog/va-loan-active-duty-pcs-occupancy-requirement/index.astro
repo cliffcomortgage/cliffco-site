@@ -3,6 +3,7 @@ import BlogLayout from "../../../../layouts/BlogLayout.astro";
 import ArticleHero from "../../../../components/asym/ArticleHero.astro";
 import ArticleBody from "../../../../components/asym/ArticleBody.astro";
 import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { RATE_ASSUMPTIONS, RATE_DISCLOSURE } from "../../../../data/rate-assumptions";
 ---
 
 <BlogLayout
@@ -77,7 +78,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
           <div>
             <label for="art-va-rate" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Interest rate (%)</label>
-            <input id="art-va-rate" type="number" value="6.5" min="1" max="15" step="0.125" class="art-calc-input" />
+            <input id="art-va-rate" type="number" value={RATE_ASSUMPTIONS.va30} min="1" max="15" step="0.125" class="art-calc-input" />
           </div>
           <div>
             <label for="art-va-use" class="block text-sm font-medium text-[var(--color-ink)] mb-1">VA loan use</label>
@@ -89,6 +90,8 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
         </div>
         <button id="art-va-btn" class="btn btn-primary mt-5">Estimate VA Payment</button>
+        <p class="mt-3 text-xs text-[var(--color-text-muted)]">{RATE_DISCLOSURE}</p>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed"><strong>Assumptions:</strong> a 30-year fixed loan. The funding fee on first use is 2.15% with under 5% down, 1.5% with 5% down and 1.25% with 10% or more; on subsequent use it is 3.3%, 1.5% and 1.25%; exempt borrowers pay none. The fee is added to the loan. The conventional comparison uses the same rate and term on the loan before the fee, with no PMI.</p>
 
         <div id="art-va-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">

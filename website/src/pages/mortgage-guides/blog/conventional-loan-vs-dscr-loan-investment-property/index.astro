@@ -3,6 +3,7 @@ import BlogLayout from "../../../../layouts/BlogLayout.astro";
 import ArticleHero from "../../../../components/asym/ArticleHero.astro";
 import ArticleBody from "../../../../components/asym/ArticleBody.astro";
 import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { RATE_ASSUMPTIONS, RATE_DISCLOSURE } from "../../../../data/rate-assumptions";
 ---
 
 <BlogLayout
@@ -44,7 +45,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <p class="mt-4"><strong>Rate.</strong> Conventional rates are lower. DSCR rates carry a premium to reflect the reduced documentation and higher lender risk. That gap matters over the life of the loan, but it's not the deciding factor for most investors choosing between products.</p>
 
-    <p class="mt-4"><strong>Coverage ratio.</strong> DSCR loans require the property to produce enough rent to cover the mortgage payment. Cliffco's matrix splits at a 1.00 ratio: at or above it you reach our highest loan-to-values, and below it we still lend, at a lower loan-to-value that means a larger down payment. A property with thin margins is not shut out, but the higher DSCR rate eats into the coverage ratio. This is the math most people miss. DSCR is not a universal alternative to conventional. The property has to perform at a sufficient level to absorb the rate premium.</p>
+    <p class="mt-4"><strong>Coverage ratio.</strong> DSCR loans measure how well the property's rent covers the mortgage payment. Cliffco's matrix splits at a 1.00 ratio: at or above it you reach our highest loan-to-values, and below it we still lend, at a lower loan-to-value that means a larger down payment. A property with thin margins is not shut out, but the higher DSCR rate eats into the coverage ratio. This is the math most people miss. DSCR is not a universal alternative to conventional. The property has to perform at a sufficient level to absorb the rate premium.</p>
 
     <p class="mt-4"><strong>Entity ownership.</strong> DSCR loans are generally more flexible about closing in an LLC. Conventional loans issued to individuals can create complications when later transferred to an entity. If your portfolio strategy involves entity ownership, that alone can tip the decision toward DSCR.</p>
 
@@ -87,7 +88,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
           <div>
             <label for="art-pe-rate" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Interest rate (%)</label>
-            <input id="art-pe-rate" type="number" value="7.0" min="1" max="15" step="0.125" class="art-calc-input" />
+            <input id="art-pe-rate" type="number" value={RATE_ASSUMPTIONS.conventional30} min="1" max="15" step="0.125" class="art-calc-input" />
           </div>
           <div>
             <label for="art-pe-term" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Loan term</label>
@@ -107,6 +108,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
         </div>
         <button id="art-pe-btn" class="btn btn-primary mt-5">Estimate Payment</button>
+        <p class="mt-3 text-xs text-[var(--color-text-muted)]">{RATE_DISCLOSURE}</p>
 
         <div id="art-pe-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">

@@ -85,6 +85,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
         </div>
         <button id="art-dscr-btn" class="btn btn-primary mt-5">Calculate DSCR</button>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed"><strong>Assumptions:</strong> DSCR is gross rent divided by principal and interest plus taxes, insurance and HOA. The verdict reads strong coverage at 1.25 or more and Cliffco's top tier at 1.00 or more; below 1.00 is still eligible on long-term rentals, at a lower loan-to-value. On a short-term rental Cliffco cuts gross rent by 20% before the ratio is figured, so enter 80% of your projected rent.</p>
 
         <div id="art-dscr-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">
@@ -184,7 +185,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
     cfEl.className = "text-2xl font-bold mt-1 " + (cashflow >= 0 ? "text-green-600" : "text-red-600");
 
     let verdict = "";
-    if (dscr >= 1.25)     verdict = "Strong cash flow. This clears every tier on Cliffco's DSCR matrix, including the 1.25 minimum on loans between $100,000 and $150,000.";
+    if (dscr >= 1.25)     verdict = "Strong coverage. This clears every DSCR tier on Cliffco's matrix.";
     else if (dscr >= 1.0) verdict = "This qualifies in Cliffco's top DSCR tier. At 1.00 or better you reach the highest loan-to-values on our matrix.";
     else                  verdict = "Under 1.00, which is still eligible. Cliffco prices a tier specifically for DSCR below 1.00, at a lower loan-to-value - a larger down payment, not a decline.";
 

@@ -3,6 +3,7 @@ import BlogLayout from "../../../../layouts/BlogLayout.astro";
 import ArticleHero from "../../../../components/asym/ArticleHero.astro";
 import ArticleBody from "../../../../components/asym/ArticleBody.astro";
 import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
+import { RATE_ASSUMPTIONS, RATE_DISCLOSURE } from "../../../../data/rate-assumptions";
 ---
 
 <BlogLayout
@@ -32,11 +33,11 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <p class="mt-4">One requirement surprises repeat buyers more than any other. If your plan is to sell your current home and use the proceeds for your next purchase, the lender needs to know that before they can treat the existing mortgage favorably in your DTI calculation. If you haven't yet listed your current home or have no documented evidence of a pending sale, most lenders will count the full existing mortgage payment in your DTI alongside the new payment. Carrying both payments simultaneously in the DTI calculation can push a borrower above the qualifying threshold even when their actual plan is to sell and eliminate the first mortgage quickly.</p>
 
-    <p class="mt-4">The documentation that changes this calculation is either a fully executed purchase contract on your current home or evidence that you've listed the property and it's under contract. Some lenders will also accept a documented departure plan, such as a listing agreement showing active marketing, to support a reduced DTI treatment in specific circumstances. Understanding what your lender requires to treat the departing residence favorably is worth asking before you apply.</p>
+    <p class="mt-4">The documentation that changes this calculation is an executed sales contract on your current home, with the buyer's financing contingencies cleared. A listing agreement on its own doesn't take the existing payment out of your DTI. Understanding what your lender requires to treat the departing residence favorably is worth asking before you apply.</p>
 
     <h2 class="mt-10">How Rental Income From Your Current Home Can Help</h2>
 
-    <p class="mt-4">If your plan is to convert your current home to a rental rather than sell it, the calculation changes in a different direction. Rental income from a departing residence can be counted as qualifying income, which offsets the existing mortgage payment in your DTI. Most lenders require a signed lease agreement and apply a percentage of the gross rent, typically 75%, to account for vacancy and expenses.</p>
+    <p class="mt-4">If your plan is to convert your current home to a rental rather than sell it, the calculation changes in a different direction. If you plan to keep your current home as a rental, its rent may be able to offset that home's own mortgage payment in your DTI, though it won't add to your qualifying income. Where that's allowed, the offset is 75% of the rent (the lower of the lease or the appraiser's market rent), with the other 25% set aside for vacancy and upkeep. Some conventional programs won't count a departing home's lease at all, so ask before you plan around it.</p>
 
     <p class="mt-4">This path works well for move-up buyers who want to hold their current property as an investment and have documented rental demand. It creates a different set of requirements than a straight sale scenario but opens the door to qualification that wouldn't exist if the rental income were ignored entirely.</p>
 
@@ -44,7 +45,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
 
     <ol class="mt-4 list-decimal list-inside space-y-2">
       <li><strong>Calculate your combined DTI before you start shopping.</strong> Add your current mortgage payment to a realistic estimate of your new payment, then add all other recurring debt obligations. Divide by your gross monthly income. If that ratio is above 43 to 45%, talk to your lender before you go further.</li>
-      <li><strong>List your current home before you apply for new financing if possible.</strong> An executed purchase contract eliminates the existing mortgage from your DTI calculation in most conventional programs. If you can get your home under contract before your new application, the qualification picture improves significantly.</li>
+      <li><strong>List your current home before you apply for new financing if possible.</strong> An executed sales contract on your current home, with the buyer's financing contingencies cleared, takes the existing mortgage out of your DTI calculation on a conventional loan. If you can get your home under contract before your new application, the qualification picture improves significantly.</li>
       <li><strong>Ask your lender specifically how they treat a departing residence in the DTI calculation.</strong> Requirements vary. Knowing what they need to treat your existing mortgage favorably lets you prepare the right documentation before you apply.</li>
       <li><strong>If you're converting your current home to a rental, get a signed lease in place before you apply.</strong> The lease is what allows the rental income to count. Without it, the existing mortgage stays in your DTI with no offsetting income.</li>
       <li><strong>Run your DTI calculation with both properties included as a stress test.</strong> Even if your plan is to sell, knowing that you can qualify while carrying both mortgages gives you flexibility in the timing of your sale that a buyer who can only qualify with the existing mortgage eliminated doesn't have.</li>
@@ -73,7 +74,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
           <div>
             <label for="art-pe-rate" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Interest rate (%)</label>
-            <input id="art-pe-rate" type="number" value="7.0" min="1" max="15" step="0.125" class="art-calc-input" />
+            <input id="art-pe-rate" type="number" value={RATE_ASSUMPTIONS.conventional30} min="1" max="15" step="0.125" class="art-calc-input" />
           </div>
           <div>
             <label for="art-pe-term" class="block text-sm font-medium text-[var(--color-ink)] mb-1">Loan term</label>
@@ -93,6 +94,7 @@ import Breadcrumbs from "../../../../components/layout/Breadcrumbs.astro";
           </div>
         </div>
         <button id="art-pe-btn" class="btn btn-primary mt-5">Estimate Payment</button>
+        <p class="mt-3 text-xs text-[var(--color-text-muted)]">{RATE_DISCLOSURE}</p>
 
         <div id="art-pe-result" class="hidden mt-6">
           <div class="p-5 bg-white border border-black/15 ">
