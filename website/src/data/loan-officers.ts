@@ -934,7 +934,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Horen",
     displayName: "Lee Horen",
     nmls: "673181",
-    title: "Loan Officer",
+    title: "Team Captain / Senior Loan Officer",
     states: ["CT", "FL", "NJ", "NY"],
     branchSlug: "uniondale-headquarters",
     links: {
