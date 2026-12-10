@@ -475,6 +475,9 @@ const inputClass =
       fd.set("page_uri", window.location.href);
       const hutk = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);
       if (hutk) fd.set("hutk", hutk[1]);
+      // The LO whose page this visitor came through; a loan officer picked above still wins.
+      const loCookie = document.cookie.match(/(?:^|; )cliffco_lo=([^;]*)/);
+      if (loCookie) fd.set("lo_cookie", decodeURIComponent(loCookie[1]));
 
       btn.disabled = true;
       btn.textContent = "Sending…";

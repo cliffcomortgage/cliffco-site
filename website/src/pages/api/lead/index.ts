@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { LOAN_OFFICERS } from '../../../data/loan-officers';
 import { hubspotContext, contactFields, loanPurpose, propertyType, fundsUse, nonEmpty } from '../../../lib/hubspot-fields';
+import { resolveLoanOfficer, LO_VIA_LABEL } from '../../../lib/lo-attribution';
 
 // Prerender behavior is set per-target in astro.config.mjs (astro:route:setup hook).
 
@@ -32,32 +32,27 @@ type Lead = {
   creditRange: string; priceRange: string;
   tcpa: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
-  pageUri: string; loanOfficer: string;
+  pageUri: string; loanOfficer: string; loanOfficerName: string; loVia: string;
   hutk: string; pageName: string; propertyType: string; cashPurpose: string;
 };
 
-/**
- * The loan officer slug for a submission, or "" for a corporate lead.
- * Explicit lo_slug wins (the qualifier posts it); otherwise the LO bio pages identify
- * themselves through form_source = "lo-{slug}".
- */
-function loanOfficerSlug(explicitSlug: string, formSource: string): string {
-  if (explicitSlug) return explicitSlug;
-  const m = formSource.match(/^lo-(.+)$/);
-  return m ? m[1] : '';
-}
 
 
 async function submitToHubSpot(lead: Lead, request: Request): Promise<void> {
+  // The qualifier already sends every answer in its own words as `notes`, so a structured
+  // line is only added when that answer isn't already in the text (it used to repeat four).
+  const base = lead.message || lead.notes;
+  const extra = (label: string, value: string) => (value && !base.includes(value) ? `${label}: ${value}` : '');
   const detailLines = [
-    lead.message || lead.notes,
-    lead.state       ? `State: ${lead.state}`             : '',
-    lead.situation   ? `Situation: ${lead.situation}`     : '',
-    lead.incomeType  ? `Income type: ${lead.incomeType}`  : '',
-    lead.purpose     ? `Purpose: ${lead.purpose}`         : '',
-    lead.creditRange ? `Credit range: ${lead.creditRange}`: '',
-    lead.priceRange  ? `Price range: ${lead.priceRange}`  : '',
-    lead.program     ? `Interested in: ${lead.program}`   : '',
+    base,
+    lead.state ? `State: ${lead.state}` : '',
+    extra('Situation', lead.situation),
+    extra('Income type', lead.incomeType),
+    extra('Purpose', lead.purpose),
+    extra('Credit range', lead.creditRange),
+    extra('Price range', lead.priceRange),
+    lead.program ? `Interested in: ${lead.program}` : '',
+    lead.loanOfficer ? `Loan officer: ${lead.loanOfficerName} (${lead.loVia})` : 'Loan officer: none (corporate lead)',
   ].filter(Boolean).join('\n');
 
   const nameParts = lead.name.split(/\s+/);
@@ -157,6 +152,7 @@ async function sendViaEmail(lead: Lead, isFallback: boolean): Promise<void> {
     ...(lead.program     ? [row('Interested in', lead.program,     true)] : []),
     ...((lead.message || lead.notes) ? [row('Message', lead.message || lead.notes, true)] : []),
     row('Form source',   lead.formSource),
+    row('Loan officer',  lead.loanOfficer ? `${lead.loanOfficerName}<br><span style="font-size:12px;color:#5a5d5d;">${lead.loVia}</span>` : 'None: corporate lead', true),
     row('TCPA consent',  lead.tcpa    ? '✓ Agreed' : '—',    true),
     row('Terms & Privacy', lead.terms ? '✓ Agreed' : '—'),
     row('Text messages', lead.smsConsent ? '✓ Opted in' : 'Not opted in: do not text'),
@@ -269,13 +265,19 @@ export const POST: APIRoute = async ({ request }) => {
 
     const recipients = validateRecipients(formTo);
 
-    // Borrower picked their existing LO in the qualifier: route to that LO,
-    // resolved server-side from the slug (same leadTo ?? email rule as the
-    // LO bio-page forms) so the address never ships in page source.
+    // Which LO this lead belongs to (see lib/lo-attribution.ts): their own page, the one the
+    // borrower picked in the qualifier, the LO the page routes to, or the LO whose page the
+    // visitor came through (cliffco_lo cookie). The LO's address is resolved server-side so it
+    // never ships in page source, and goes first so it becomes lead_notification_email.
     const loSlug = (data.get('lo_slug') as string | null)?.trim() ?? '';
-    const lo = loSlug ? LOAN_OFFICERS.find((l) => l.slug === loSlug) : undefined;
-    const loAddress = validateRecipients(lo?.links?.leadTo ?? lo?.links?.email ?? '')[0];
-    if (loAddress && !recipients.includes(loAddress)) recipients.unshift(loAddress);
+    const loCookie = (data.get('lo_cookie') as string | null)?.trim() ?? '';
+    const attribution = resolveLoanOfficer({ formSource, selectedSlug: loSlug, cookieSlug: loCookie, recipients });
+    const loAddress = attribution ? validateRecipients(attribution.address)[0] : undefined;
+    if (loAddress) {
+      const i = recipients.indexOf(loAddress);
+      if (i > 0) recipients.splice(i, 1);
+      if (i !== 0) recipients.unshift(loAddress);
+    }
 
     if (!recipients.length) {
       return new Response(
@@ -289,7 +291,9 @@ export const POST: APIRoute = async ({ request }) => {
       incomeType, purpose, creditRange, priceRange, tcpa, smsConsent, terms,
       formSource, recipients,
       pageUri: pageUriIn || (request.headers.get('referer') ?? ''),
-      loanOfficer: loanOfficerSlug(loSlug, formSource),
+      loanOfficer: attribution?.lo.slug ?? '',
+      loanOfficerName: attribution?.lo.displayName ?? '',
+      loVia: attribution ? LO_VIA_LABEL[attribution.via] : '',
       hutk, pageName, propertyType: propType, cashPurpose,
     };
 
@@ -319,7 +323,8 @@ export const POST: APIRoute = async ({ request }) => {
       evt: 'lead_submission',
       endpoint: 'lead',
       formSource,
-      loSlug: loSlug || undefined,
+      loSlug: attribution?.lo.slug,
+      loVia: attribution?.via,
       loRouted: Boolean(loAddress),
       email,
       recipients,

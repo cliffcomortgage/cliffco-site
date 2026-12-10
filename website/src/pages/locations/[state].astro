@@ -15,9 +15,10 @@ import CtaBand from "../../components/asym/CtaBand.astro";
 import LoCard from "../../components/asym/LoCard.astro";
 
 export async function getStaticPaths() {
-  // Render top-level state pages: new-jersey, arizona, minnesota, florida.
-  // (new-york + long-island + orlando are dedicated nested files.)
-  const states = ["new-jersey", "arizona", "minnesota", "florida"] as const;
+  // Render top-level state pages: new-jersey, arizona, minnesota.
+  // (new-york and florida have their own index.astro, which outranks this route; listing
+  // florida here only made the build render it twice and warn about the conflict.)
+  const states = ["new-jersey", "arizona", "minnesota"] as const;
   return states.map((slug) => {
     const loc = location(slug)!;
     return { params: { state: slug }, props: { loc } };

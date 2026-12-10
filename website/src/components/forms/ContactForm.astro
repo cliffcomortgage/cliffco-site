@@ -8,8 +8,11 @@
  *   formSource  - identifier for tracking (e.g. "lo-david-fallarino", "team-zambelli")
  *   ctaLabel    - button label (default: "Send Message")
  *   dark        - true to render for dark backgrounds
+ *   professions - optional grouped list; renders a required "Your profession" dropdown
+ *                 (field `profession`, passed to HubSpot via EXTRA_FIELDS in /api/contact)
  */
 import { STATE_LICENSES } from '../../data/state-licenses';
+import type { ProfessionGroup } from '../../data/professional-program';
 import SmsConsent from './SmsConsent.astro';
 import TermsConsent from './TermsConsent.astro';
 
@@ -22,6 +25,9 @@ interface Props {
   showState?: boolean;
   notesRequired?: boolean;
   notesLabel?: string;
+  professions?: ProfessionGroup[];
+  /** Set false on pages for programs that don't allow cash-out. */
+  showCashOut?: boolean;
 }
 
 const {
@@ -33,6 +39,8 @@ const {
   showState = true,
   notesRequired = false,
   notesLabel = 'Anything else we should know?',
+  professions,
+  showCashOut = true,
 } = Astro.props;
 
 // Licensed states only - derived from the compliance source of truth so the
@@ -94,6 +102,25 @@ const id = `cf-${Math.random().toString(36).slice(2, 8)}`;
       placeholder="(555) 000-0000" class={inputClass} />
   </div>
 
+  <!-- Profession (only on forms that pass `professions`) -->
+  {professions && professions.length > 0 && (
+  <div>
+    <label for={`${id}-profession`} class={labelClass}>Your profession <span class="text-red-700">*</span></label>
+    <select id={`${id}-profession`} name="profession" required
+      class={dark
+        ? 'w-full border border-white/20 bg-white/10 text-white px-4 py-2.5 text-sm focus:outline-none focus:border-white/60'
+        : 'w-full border border-[var(--color-soft-gray)] bg-white text-[var(--color-ink)] px-4 py-2.5 text-sm focus:outline-none focus:border-[var(--color-accent)]'}>
+      <option value="">Select one…</option>
+      {professions.map((g) => (
+        <optgroup label={g.group}>
+          {g.options.map((o) => <option value={o}>{o}</option>)}
+        </optgroup>
+      ))}
+      <option value="Other">Other (tell us below)</option>
+    </select>
+  </div>
+  )}
+
   <!-- Purpose -->
   {showPurpose && (
   <div>
@@ -105,7 +132,7 @@ const id = `cf-${Math.random().toString(36).slice(2, 8)}`;
       <option value="">Select one…</option>
       <option value="Purchase">Purchase a home</option>
       <option value="Refinance">Refinance</option>
-      <option value="Cash-Out Refinance">Cash-out refinance</option>
+      {showCashOut && <option value="Cash-Out Refinance">Cash-out refinance</option>}
       <option value="Other">Other</option>
     </select>
   </div>
@@ -216,6 +243,9 @@ document.querySelectorAll<HTMLFormElement>('.cf-contact-form').forEach((form) =>
     // lead to their browsing history and traffic source in HubSpot
     const hutkMatch = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);
     if (hutkMatch) fd.set('hutk', hutkMatch[1]);
+    // The LO whose page this visitor came through, for attribution and routing (lib/lo-attribution.ts)
+    const loMatch = document.cookie.match(/(?:^|; )cliffco_lo=([^;]*)/);
+    if (loMatch) fd.set('lo_cookie', decodeURIComponent(loMatch[1]));
 
     try {
       const res  = await fetch('/api/contact/', { method: 'POST', body: fd });

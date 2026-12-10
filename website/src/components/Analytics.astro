@@ -40,9 +40,11 @@
 
     // The loan officer this visit belongs to: the LO page itself, or the one stored by the
     // LO attribution bar (cliffco_lo cookie, set when a visitor lands on an LO page).
+    // Same order as the lead APIs (lib/lo-attribution.ts): this page's own LO (bio or team
+    // page, from <html data-lo>), else the LO whose page the visitor came through.
     function loSlug() {
-      var m = location.pathname.match(/^\/loan-officers\/([^\/]+)\/?$/);
-      if (m) return m[1];
+      var own = document.documentElement.getAttribute('data-lo');
+      if (own) return own;
       var c = document.cookie.match(/(?:^|;\s*)cliffco_lo=([^;]*)/);
       return c ? decodeURIComponent(c[1]) : null;
     }

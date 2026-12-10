@@ -12,6 +12,20 @@ import { organizationSchema, websiteSchema, articleSchema } from "../lib/schema"
 import { LOAN_OFFICERS } from "../data/loan-officers";
 import { telHref } from "../lib/phone";
 
+// Team pages belong to the LO who leads the team: visiting one sets the cliffco_lo cookie
+// exactly like a bio page does, and the page's own LO is what GA4 and the forms attribute to.
+// Keep in step with the form_to address each team page routes its form to.
+const TEAM_PAGE_LO: Record<string, string> = {
+  "/the-fallarino-group/": "david-fallarino",
+  "/the-garland-group/": "matthew-garland",
+  "/team-cordeira/": "joseph-cordeira",
+  "/team-zambelli/": "lisa-zambelli",
+  "/team-str/": "mario-argenzio",
+};
+const pathWithSlash = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
+const pageLo =
+  pathWithSlash.match(/^\/loan-officers\/([^\/]+)\/$/)?.[1] ?? TEAM_PAGE_LO[pathWithSlash] ?? null;
+
 // Compact LO map passed to client - only what the attribution bar needs. Informational-only
 // pages (Christopher Clifford) are left out, so visiting them never starts the "Browsing with" bar.
 const loMap = Object.fromEntries(
@@ -80,7 +94,7 @@ const allSchema = schema
 ---
 
 <!doctype html>
-<html lang={locale.split("-")[0]}>
+<html lang={locale.split("-")[0]} data-lo={pageLo ?? undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -229,10 +243,8 @@ const allSchema = schema
         document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + exp + '; path=/; SameSite=Lax';
       }
 
-      const path = window.location.pathname;
-      // Detect LO detail page: /loan-officers/{slug}/
-      const loMatch = path.match(/\/loan-officers\/([^\/]+)\/?$/);
-      const pageSlug = loMatch ? loMatch[1] : null;
+      // This page's own LO: an LO bio page or a team page (set server-side on <html data-lo>)
+      const pageSlug = document.documentElement.dataset.lo || null;
 
       // On any LO page: set/refresh the cookie (not for informational-only pages, which aren't in
       // loMap), then stop - the bar never shows on an LO page, including someone else's bar.

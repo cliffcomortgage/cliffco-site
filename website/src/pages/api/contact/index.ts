@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { hubspotContext, contactFields, loanPurpose, nonEmpty } from '../../../lib/hubspot-fields';
+import { resolveLoanOfficer, LO_VIA_LABEL } from '../../../lib/lo-attribution';
 
 // Prerender behavior is set per-target in astro.config.mjs (astro:route:setup hook):
 // server-rendered on Vercel, prerendered stub on the GitHub Pages preview. A
@@ -41,6 +42,7 @@ const SERVER_ROUTES: Record<string, string[]> = {
  * adding them as hidden fields on the HubSpot form first.
  */
 const EXTRA_FIELDS: { name: string; label: string }[] = [
+  { name: 'profession', label: 'Profession' },
   { name: 'employer', label: 'Employer or union' },
   { name: 'job_title', label: 'Title' },
   { name: 'organization', label: 'Organization' },
@@ -60,22 +62,12 @@ type Extra = { label: string; value: string };
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/**
- * The loan officer slug for a submission, or "" for a corporate lead.
- * The LO bio pages identify themselves through form_source = "lo-{slug}". Kept in step with
- * the copy in /api/lead, which also accepts an explicit lo_slug from the qualifier.
- */
-function loanOfficerSlug(explicitSlug: string, formSource: string): string {
-  if (explicitSlug) return explicitSlug;
-  const m = formSource.match(/^lo-(.+)$/);
-  return m ? m[1] : '';
-}
 
 async function submitToHubSpot(lead: {
   firstName: string; lastName: string; email: string; phone: string;
   purpose: string; state: string; notes: string; tcpa: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
-  hutk: string; pageUri: string; pageName: string; loanOfficer: string;
+  hutk: string; pageUri: string; pageName: string; loanOfficer: string; loanOfficerName: string; loVia: string;
   extras: Extra[];
 }, request: Request): Promise<void> {
   const message = [
@@ -83,6 +75,7 @@ async function submitToHubSpot(lead: {
     lead.state ? `State: ${lead.state}` : '',
     lead.purpose ? `Looking to: ${lead.purpose}` : '',
     ...lead.extras.map((x) => `${x.label}: ${x.value}`),
+    lead.loanOfficer ? `Loan officer: ${lead.loanOfficerName} (${lead.loVia})` : 'Loan officer: none (corporate lead)',
   ].filter(Boolean).join('\n');
 
   const payload = {
@@ -157,6 +150,7 @@ async function sendViaEmail(lead: {
   firstName: string; lastName: string; email: string; phone: string;
   purpose: string; state: string; notes: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
+  loanOfficer: string; loanOfficerName: string; loVia: string;
   extras: Extra[];
 }, isFallback: boolean): Promise<void> {
   const fromEmail = import.meta.env.EMAIL_FROM ?? 'websiteleads@cliffcomortgage.com';
@@ -185,6 +179,8 @@ async function sendViaEmail(lead: {
             <td style="padding:8px 0;word-break:break-all;">${escapeHtml(x.value)}</td></tr>`).join('')}
         <tr><td style="padding:8px 0;color:#5a5d5d;font-size:13px;">Form source</td>
             <td style="padding:8px 0;font-size:12px;color:#888;">${lead.formSource}</td></tr>
+        <tr style="background:#f9f8fa;"><td style="padding:8px 4px;color:#5a5d5d;font-size:13px;vertical-align:top;">Loan officer</td>
+            <td style="padding:8px 4px;font-weight:600;">${lead.loanOfficer ? `${escapeHtml(lead.loanOfficerName)}<br><span style="font-size:12px;font-weight:400;color:#5a5d5d;">${escapeHtml(lead.loVia)}</span>` : 'None: corporate lead'}</td></tr>
         <tr style="background:#f9f8fa;"><td style="padding:8px 4px;color:#5a5d5d;font-size:13px;">TCPA consent</td>
             <td style="padding:8px 4px;color:#22c55e;font-weight:600;">✓ Agreed</td></tr>
         <tr><td style="padding:8px 4px;color:#5a5d5d;font-size:13px;">Terms &amp; Privacy</td>
@@ -259,6 +255,18 @@ export const POST: APIRoute = async ({ request }) => {
     for (const r of validateRecipients((SERVER_ROUTES[formSource] ?? []).join(','))) {
       if (!recipients.includes(r)) recipients.push(r);
     }
+
+    // Which LO this lead belongs to (lib/lo-attribution.ts). Their address goes first, so it
+    // becomes lead_notification_email; on a corporate page that's the LO whose page the visitor
+    // came through (cliffco_lo cookie), who previously never heard about the lead.
+    const loCookie = (data.get('lo_cookie') as string | null)?.trim() ?? '';
+    const attribution = resolveLoanOfficer({ formSource, cookieSlug: loCookie, recipients });
+    const loAddress = attribution ? validateRecipients(attribution.address)[0] : undefined;
+    if (loAddress) {
+      const i = recipients.indexOf(loAddress);
+      if (i > 0) recipients.splice(i, 1);
+      if (i !== 0) recipients.unshift(loAddress);
+    }
     if (!recipients.length) {
       return new Response(
         JSON.stringify({ error: 'Invalid form configuration.' }),
@@ -274,7 +282,9 @@ export const POST: APIRoute = async ({ request }) => {
     const lead = {
       firstName, lastName, email, phone, purpose, state, notes, tcpa, smsConsent, terms,
       formSource, recipients, hutk, pageUri, pageName,
-      loanOfficer: loanOfficerSlug('', formSource),
+      loanOfficer: attribution?.lo.slug ?? '',
+      loanOfficerName: attribution?.lo.displayName ?? '',
+      loVia: attribution ? LO_VIA_LABEL[attribution.via] : '',
       extras,
     };
 
@@ -306,6 +316,8 @@ export const POST: APIRoute = async ({ request }) => {
       evt: 'lead_submission',
       endpoint: 'contact',
       formSource,
+      loSlug: attribution?.lo.slug,
+      loVia: attribution?.via,
       email,
       recipients,
       hubspotOk,

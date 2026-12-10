@@ -268,7 +268,16 @@ const schema = [faqPageSchema(faq)];
     btn.textContent = 'Sending…';
 
     try {
-      const res  = await fetch('/api/lead/', { method: 'POST', body: new FormData(strForm) });
+      const fd = new FormData(strForm);
+      // Same context every other form sends: page, HubSpot visitor cookie (browsing history and
+      // source on the contact) and the LO cookie. This form sent none of them before 2026-12-09.
+      fd.set('page_uri', window.location.href);
+      fd.set('page_name', document.title);
+      const hutk = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);
+      if (hutk) fd.set('hutk', hutk[1]);
+      const loCookie = document.cookie.match(/(?:^|; )cliffco_lo=([^;]*)/);
+      if (loCookie) fd.set('lo_cookie', decodeURIComponent(loCookie[1]));
+      const res  = await fetch('/api/lead/', { method: 'POST', body: fd });
       const json = await res.json();
 
       if (res.ok && json.success) {
