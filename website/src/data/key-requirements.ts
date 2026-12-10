@@ -794,3 +794,66 @@ export const AGENCY_KEY_REQUIREMENTS: KeyRow[] = [
     ],
   },
 ];
+
+/* ── Legal & Medical Professionals Program ────────────────────────────────────────────────
+ * One program: Cliffco 3 - Professional Program (C3 PRO), guidelines dated 2026-11-09.
+ *   C3 PRO = Cliffco 3 - Medical & Legal Professionals/CLIFFCO 3 - Professional Program-
+ *            guidelines and matrix (1).pdf (PDF page numbers; the printed number is 1 lower)
+ * Headline figures only: the matrix tiers LTV and reserves by credit score and loan size,
+ * and the grid cells stay off the page.                                                   */
+
+export const PROFESSIONAL_KEY_REQUIREMENTS: KeyRow[] = [
+  {
+    label: "Who qualifies",
+    value: [
+      "At least one borrower whose income is used to qualify holds an eligible medical or legal degree or license.", // C3 PRO p3 §1.3
+      "Lawyers show they passed the state bar. Chiropractors are not eligible.", // C3 PRO p3 §1.3
+    ],
+  },
+  {
+    label: "Maximum LTV",
+    value: [
+      { pre: "Up to", fig: "100%", text: "on a primary-home purchase, set by your credit score and loan amount" }, // C3 PRO p2 §1.1
+      { pre: "Up to", fig: "90%", text: "on a second-home purchase" }, // C3 PRO p2 §1.1
+    ],
+  },
+  {
+    label: "Mortgage insurance",
+    value: ["None required, at any loan-to-value."], // C3 PRO p2 intro
+  },
+  {
+    label: "Minimum credit score",
+    value: [{ fig: "680" }], // C3 PRO p2 §1.1
+  },
+  {
+    label: "Loan amount",
+    value: [{ fig: "$100,000–$2.5M" }], // C3 PRO p2 §1.1, §1.2
+  },
+  {
+    label: "Debt-to-income",
+    value: [
+      { pre: "Up to", fig: "50%", text: "of your monthly income, lower on the highest-LTV, ARM and interest-only loans" }, // C3 PRO p2 §1.1 note 2; p8 §1.14.4
+    ],
+  },
+  {
+    label: "Reserves",
+    value: [
+      { pre: "From", fig: "2 months", text: "of payments (PITIA), more on larger loans" }, // C3 PRO p2 §1.1
+    ],
+  },
+  {
+    label: "Loan purpose",
+    value: ["Purchase or rate-and-term refinance. No cash-out refinance."], // C3 PRO p4 §1.6
+  },
+  {
+    label: "Loan options",
+    value: ["15 and 30-year fixed; 5/6, 7/6 and 10/6 ARMs; interest-only on a primary home"], // C3 PRO p2 §1.2
+  },
+  {
+    label: "Property types",
+    value: [
+      "One-unit homes: single-family (detached or attached), condos and modular homes, as a primary residence or second home.", // C3 PRO p2 §1.1; p10 §1.15.2
+      "Not 2–4 units, co-ops, condotels, manufactured or rural homes.", // C3 PRO p2 note 1; p10 §1.15.3
+    ],
+  },
+];

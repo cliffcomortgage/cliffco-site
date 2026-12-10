@@ -1,0 +1,183 @@
+---
+/**
+ * Legal & Medical Professionals Program. Internally this is "Cliffco 3 - Professional Program";
+ * that name never appears on the page.
+ *
+ * Every figure comes from Guidelines/Cliffco 3 - Medical & Legal Professionals/
+ * (guidelines dated 2026-11-09). Citations live in data/key-requirements.ts and in the
+ * comments below, never in the HTML.
+ */
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../components/layout/Breadcrumbs.astro";
+import { COMPANY } from "../../../data/company";
+import { product } from "../../../data/products";
+import { PROFESSIONAL_DESIGNATIONS } from "../../../data/professional-program";
+import { mortgageLoanSchema, faqPageSchema, articleSchema } from "../../../lib/schema";
+import TermSheetHero from "../../../components/asym/TermSheetHero.astro";
+import TermSheet from "../../../components/asym/TermSheet.astro";
+import Chapter from "../../../components/asym/Chapter.astro";
+import FormCard from "../../../components/asym/FormCard.astro";
+import FaqList from "../../../components/asym/FaqList.astro";
+import CtaBand from "../../../components/asym/CtaBand.astro";
+import KeyRequirements from "../../../components/asym/KeyRequirements.astro";
+import { PROFESSIONAL_KEY_REQUIREMENTS } from "../../../data/key-requirements";
+
+const p = product("legal-medical-professionals")!;
+
+const faq = [
+  {
+    // §1.3
+    question: "Which professions qualify?",
+    answer: "Medical doctors (MD and DO, including ophthalmologists and psychiatrists), dentists (DDS and DMD), pharmacists (PharmD), veterinarians (DVM), podiatrists (DPM), doctors of nursing practice, nurse practitioners, nurse anesthetists (CRNA), nurse midwives, clinical nurse specialists, physician assistants, and lawyers (JD). Chiropractors are not eligible. At least one borrower whose income is used to qualify needs to hold one of these.",
+  },
+  {
+    // §1.3
+    question: "What proof of my profession do I need?",
+    answer: "Medical professionals show their license or degree, whichever applies. Lawyers show that they passed the bar exam in their state.",
+  },
+  {
+    // intro, §1.1
+    question: "Do I have to pay mortgage insurance?",
+    answer: "No. This program never requires mortgage insurance, even at its highest loan-to-value.",
+  },
+  {
+    // §1.14.1, §1.13.1
+    question: "Can I buy a home before I start my new job?",
+    answer: "Yes. If you are starting your career or changing jobs, you can close before your first day using a fully signed offer letter or employment contract. It needs to show your position, pay and start date, and your start date has to be within 90 days after closing. The offer can still depend on you receiving your medical or bar license, or on routine checks like a background check. You will need enough savings to cover your house payments until you start, on top of the program's usual reserves.",
+  },
+  {
+    // §1.14.2
+    question: "I'm paid as an independent contractor (1099). Can I qualify?",
+    answer: "Yes, if you are starting a new role or just changed jobs. Your signed contract needs to show a guaranteed salary, or an hourly rate and the hours you will work, and your employer writes a letter confirming you have no job-related expenses. If your 1099 pay has already started, we need at least one month of it.",
+  },
+  {
+    // §1.12
+    question: "I'm a resident with student loans. How are they counted?",
+    answer: "If you are currently in residency or a medical fellowship and qualify on that income, student loan payments that are deferred, in forbearance or $0 on an income-based plan can be left out of your debt-to-income ratio. Otherwise the payment on your credit report counts. If no payment is reported, we use 1% of the balance or your documented repayment amount.",
+  },
+  {
+    // §1.13
+    question: "Can a gift cover my down payment?",
+    answer: "Yes. Your down payment and closing money can come entirely from a gift, and gift funds can also count toward your reserves. Housing assistance from your employer works too, as long as it doesn't put a lien on the home.",
+  },
+  {
+    // §1.14, §1.4
+    question: "Can my spouse's or partner's income count?",
+    answer: "Yes. A co-borrower doesn't need to be a medical or legal professional for their income to count. If a co-borrower won't live in the home, their income can be no more than 25% of the total income used to qualify.",
+  },
+  {
+    // §1.4
+    question: "Can I qualify on a work visa?",
+    answer: "Yes. U.S. citizens, permanent residents and non-permanent residents can all qualify. Non-permanent residents get a lower loan-to-value limit, unless they hold one of these visas: physicians J-1, H-1B, TN or O-1; nurses and physician assistants H-1B, TN or EB-3; lawyers H-1B, TN, L-1A, L-1B or O-1. Foreign nationals and borrowers using an ITIN instead of a Social Security number are not eligible.",
+  },
+  {
+    // §1.1, §1.6, §1.7
+    question: "What can't this program be used for?",
+    answer: "Investment properties, cash-out refinances, 2–4 unit buildings, co-ops, condotels, manufactured homes and rural properties. A second mortgage on top of this loan isn't allowed either. If one of those is your plan, talk to us anyway: we have other programs that may fit.",
+  },
+];
+
+const schema = [
+  mortgageLoanSchema(p),
+  faqPageSchema(faq),
+  articleSchema({
+    headline: p.name,
+    description: p.directAnswer,
+    url: `/loans/${p.slug}/`,
+    datePublished: "2026-12-10",
+    dateModified: "2026-12-10",
+  }),
+];
+
+const careerStages = [
+  // §1.14.1, §1.14.2
+  { title: "Starting your first role", body: "Close on a signed offer letter or contract before your first day, as long as you start within 90 days of closing." },
+  // §1.12
+  { title: "In residency or fellowship", body: "Deferred or $0 income-based student loan payments can be left out of your debt-to-income ratio while you train." },
+  // §1.14.1
+  { title: "Changing jobs", body: "Moving to a new practice, hospital or firm? A signed contract with your new employer can be used to qualify." },
+  // §1.1, §1.13
+  { title: "Buying without a big savings cushion", body: "High loan-to-value financing, no mortgage insurance, and gift funds allowed for the down payment and reserves." },
+];
+---
+
+<Layout title={`${p.name} | Cliffco Mortgage Bankers`} description={p.directAnswer} schema={schema}>
+  <Breadcrumbs trail={[
+    { name: "Home", href: "/" },
+    { name: "Loans", href: "/loans/" },
+    { name: p.shortName, href: `/loans/${p.slug}/` },
+  ]} />
+
+  <TermSheetHero
+    eyebrow="Legal & medical professionals"
+    lead={p.oneLiner}
+    facts={[
+      { label: "Max LTV", value: "Up to 100%" },
+      { label: "Mortgage insurance", value: "None" },
+      { label: "Loan amounts", value: "$100K–$2.5M" },
+    ]}
+  >
+    A home loan built around your career.
+    <Fragment slot="actions">
+      <a href="#contact" class="btn btn-primary">Check my eligibility</a>
+      <a href={`tel:${COMPANY.tollFreeE164}`} class="btn btn-secondary">{COMPANY.tollFree}</a>
+    </Fragment>
+  </TermSheetHero>
+
+  <TermSheet>
+    <FormCard
+      slot="form"
+      title="You take care of people. Let us take care of the mortgage."
+      sub="Tell us your profession and what you're planning, and a loan officer will walk you through your options."
+      formSource="loan-legal-medical-professionals"
+      professions={PROFESSIONAL_DESIGNATIONS}
+      showCashOut={false}
+    />
+
+    <KeyRequirements title="What to expect." caption="Legal and medical professionals program key requirements" rows={PROFESSIONAL_KEY_REQUIREMENTS}>
+      <p class="mt-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">{p.directAnswer}</p>
+      <p class="mt-4 text-[var(--color-text-muted)]">Final terms depend on your credit score, loan amount, occupancy and property.</p>
+      <p slot="after" class="text-xs text-[var(--color-text-muted)] mt-4 leading-relaxed">The chart above is for illustrative purposes only. Proof of an eligible degree or license is required. This is not a commitment to lend or extend credit. Restrictions may apply. All loans are subject to credit and underwriting approval. Not all loan products are available in all states. Rates may not be available at time of application. Information and/or data are subject to change without notice.</p>
+    </KeyRequirements>
+
+    <!-- ELIGIBLE PROFESSIONS (§1.3) -->
+    <Chapter eyebrow="Who qualifies" title="Eligible professions." wide>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {PROFESSIONAL_DESIGNATIONS.map((g) => (
+          <div class="border-2 border-[var(--color-ink)] p-6">
+            <h3 class="text-lg font-semibold text-[var(--color-ink)]">{g.group}</h3>
+            <ul class="mt-3 space-y-1.5 text-sm text-[var(--color-text)] leading-relaxed">
+              {g.options.map((o) => <li>{o}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-[var(--color-text-muted)] leading-relaxed">
+        At least one borrower whose income is used to qualify needs to hold one of these. Chiropractors are not eligible.
+      </p>
+    </Chapter>
+
+    <!-- CAREER STAGES (black band) -->
+    <Chapter dark eyebrow="Wherever you are in your career" title="Made for the way your career actually works.">
+      <ol class="list-none m-0 p-0 grid sm:grid-cols-2 gap-4">
+        {careerStages.map((c, i) => (
+          <li class="border border-white/30 p-6">
+            <span class="font-mono text-xs text-white/60">0{i + 1}</span>
+            <h3 class="mt-3 text-lg font-semibold text-white">{c.title}</h3>
+            <p class="mt-2 text-sm text-white/80 leading-relaxed">{c.body}</p>
+          </li>
+        ))}
+      </ol>
+    </Chapter>
+
+    <!-- FAQ -->
+    <Chapter rule={false} eyebrow="FAQ" title="Questions professionals ask.">
+      <FaqList items={faq} />
+    </Chapter>
+  </TermSheet>
+
+  <CtaBand title="Ready to see what you qualify for?" text="A Cliffco loan officer responds within one business day. No credit pull to start.">
+    <a href="#contact" class="btn btn-primary">Check my eligibility</a>
+    <a href={`tel:${COMPANY.tollFreeE164}`} class="btn btn-secondary">{COMPANY.tollFree}</a>
+  </CtaBand>
+</Layout>

@@ -16,7 +16,7 @@ export type Product = {
    *  Not a ranking: home purchase + refinance programs lead the site (repositioned 2026-10-07). */
   hasPillar: boolean;
   /** Product category - drives card grouping */
-  category: "Non-QM" | "Reverse" | "Investor" | "Conventional / Government";
+  category: "Non-QM" | "Reverse" | "Investor" | "Conventional / Government" | "Professional";
 };
 
 export const PRODUCTS: readonly Product[] = [
@@ -28,6 +28,9 @@ export const PRODUCTS: readonly Product[] = [
   { slug: "refinancing", name: "Refinancing", shortName: "Refinancing", oneLiner: "Rate-and-term, cash-out, CEMA, and Non-QM refinances for all borrower types.", directAnswer: "Cliffco refinances mortgages across all loan types: conventional rate-and-term, cash-out up to 80% LTV, Non-QM refinances for self-employed borrowers who can't qualify conventionally, CEMA refinances that eliminate New York mortgage recording tax on the existing principal balance, and HECM-to-HECM reverse mortgage refinances for better terms.", loanType: "Refinance", hasPillar: false, category: "Conventional / Government" },
   { slug: "renovation", name: "Renovation Loans", shortName: "Renovation", oneLiner: "Finance a home plus its renovation in a single loan.", directAnswer: "A renovation mortgage covers both the purchase (or refinance) and the cost of the work in one loan. The appraiser values the home as if the renovation were already finished, and that after-renovation value sets the ceiling on what can be borrowed. Cliffco offers FHA 203(k) Standard and Limited, Fannie Mae HomeStyle, Freddie Mac CHOICERenovation, and VA renovation loans.", loanType: "Renovation", hasPillar: false, category: "Conventional / Government" },
   { slug: "heloc", name: "HELOC (Home Equity Line of Credit)", shortName: "HELOC", oneLiner: "A variable-rate home equity line that leaves your first mortgage, and its rate, alone.", directAnswer: "A HELOC lets you borrow against your home equity without refinancing your existing mortgage, so the rate on your first mortgage stays untouched. Lines run from $20,000 to $750,000, depending on the program, carry a variable rate tied to the WSJ Prime Rate, and have no prepayment penalty. How much you can borrow depends on your equity, your credit profile, and the combined loan-to-value of all liens on the property.", loanType: "HELOC", hasPillar: false, category: "Conventional / Government" },
+  // Cliffco 3 - Professional Program (internal name). Public name set 2026-12-10.
+  // Source: Guidelines/Cliffco 3 - Medical & Legal Professionals/ (guidelines dated 2026-11-09).
+  { slug: "legal-medical-professionals", name: "Legal & Medical Professionals Program", shortName: "Legal & Medical Professionals", oneLiner: "High loan-to-value home loans with no mortgage insurance for doctors, nurses, pharmacists, veterinarians, and lawyers.", directAnswer: "Cliffco's Legal & Medical Professionals Program finances a primary home at up to 100% loan-to-value with no mortgage insurance, for borrowers who hold an eligible medical or legal degree or license. Loans run from $100,000 to $2.5 million. Starting a new job? You can close on a signed offer letter before your first day.", loanType: "Professional", hasPillar: false, category: "Professional" },
   // Specialty programs with full pillar pages
   {
     slug: "non-qm-self-employed",

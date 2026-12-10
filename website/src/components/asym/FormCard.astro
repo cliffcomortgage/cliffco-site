@@ -5,8 +5,11 @@
  * best practice. Default slot = optional extra content under the form.
  */
 import ContactForm from "../forms/ContactForm.astro";
+import type { ProfessionGroup } from "../../data/professional-program";
 
 interface Props {
+  professions?: ProfessionGroup[];
+  showCashOut?: boolean;
   title: string;
   sub?: string;
   formTo?: string;
@@ -21,6 +24,8 @@ const {
   formSource,
   eyebrow = "Talk to a loan officer",
   ctaLabel,
+  professions,
+  showCashOut,
 } = Astro.props;
 ---
 
@@ -29,7 +34,7 @@ const {
   <h2 class="mt-3" style="font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 700; line-height: 1.2;">{title}</h2>
   {sub && <p class="mt-3 text-[var(--color-text-muted)] leading-relaxed">{sub}</p>}
   <div class="mt-7">
-    <ContactForm formTo={formTo} formSource={formSource} ctaLabel={ctaLabel} />
+    <ContactForm formTo={formTo} formSource={formSource} ctaLabel={ctaLabel} professions={professions} showCashOut={showCashOut} />
   </div>
   <slot />
 </div>
