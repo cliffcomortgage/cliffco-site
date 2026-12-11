@@ -12,6 +12,8 @@ Active LOs from `loan-officer-disclosures.csv` (last NMLS audit 2025-07-23). Ros
 
 **Added 2026-11-30 (from Sivon):** Argyro (Roula) Fillas (NMLS #2825650), Loan Officer, Uniondale HQ, licensed in **FL**. She had a live WordPress page (`/afillas/`) but no record here or on the new site until the launch audit turned it up.
 
+**2026-12-11 (verified licence, from Sivon):** Joshua Brenner (NMLS #2030405) is now licensed in **Connecticut**, so he is now licensed in CA, CT, NJ and NY.
+
 **2026-11-24 (verified licence, from Sivon):** Mitchell Patterson (NMLS #2560483) is now licensed in **Wisconsin**, so he is now licensed in CA, FL, MN, TX and WI. Updated on the new site and in the six places cliffcomn.com spells out his states.
 
 **2026-11-23 (verified licence, from Sivon):** Mario Argenzio (NMLS #1869384) is now licensed in **Alabama**.
@@ -92,7 +94,7 @@ Mitchell Patterson
 
 ### No branch listed in CSV (operating remote / TBD)
 
-Andrea Carver (NJ) · Joshua Brenner (CA, NJ, NY) · Steve Lazo (NY)
+Andrea Carver (NJ) · Joshua Brenner (CA, CT, NJ, NY) · Steve Lazo (NY)
 
 ## By licensed state — counts of LOs
 
