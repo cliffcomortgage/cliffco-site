@@ -456,7 +456,7 @@ const inputClass =
       fd.set("tcpa_consent", "yes");
       fd.set("terms_consent", "yes");
       if (form.querySelector("#q-sms")?.checked) fd.set("sms_consent", "yes");
-      fd.set("form_to", "websiteleads@cliffcomortgage.com,cliffcorpteam@cliffcomortgage.com");
+      fd.set("form_to", "cliffcorpteam@cliffcomortgage.com");
       fd.set("form_source", `qualifier-${flowKey}`);
       fd.set("program", flowLabel);
       if (answers.state) fd.set("state", answers.state);

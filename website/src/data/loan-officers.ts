@@ -21,6 +21,11 @@ export type LoanOfficer = {
   /** Full display name (preserves middle initials, suffixes, etc.) */
   displayName: string;
   nmls: string;
+  /**
+   * HubSpot owner id (Settings > Users). Leads from this LO's pages are assigned to them in
+   * HubSpot; without it they go to Sivon Collinge (lib/lead-routing.ts). Only active users.
+   */
+  hubspotOwnerId?: string;
   title: string;
   /** ISO state codes the LO is licensed in */
   states: readonly string[];
@@ -129,6 +134,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Riddle",
     displayName: "Ryan Riddle",
     nmls: "1730872",
+    hubspotOwnerId: "88772836",
     stateLicenses: { AZ: "LO-1049022" },
     title: "Vice President / COO",
     states: ["AL", "AZ", "CA", "CT", "DC", "DE", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MD", "MI", "NC", "NJ", "NM", "NY", "OH", "OR", "PA", "SC", "TN", "TX", "VA", "WA"],
@@ -306,6 +312,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Street",
     displayName: "Angelique Street",
     nmls: "1146282",
+    hubspotOwnerId: "103791146",
     title: "Branch Manager / Loan Officer",
     states: ["NY"],
     branchSlug: "uniondale-headquarters",
@@ -323,6 +330,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Feliciano",
     displayName: "Daphne Feliciano",
     nmls: "1227421",
+    hubspotOwnerId: "87168698",
     title: "Producing Branch Manager",
     states: ["FL", "MD", "NJ", "PA"],
     branchSlug: "branchburg-nj",
@@ -342,6 +350,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Morais",
     displayName: "Edward (Eddie) Morais",
     nmls: "243926",
+    hubspotOwnerId: "96012467",
     title: "Branch Manager",
     states: ["FL", "NC", "NJ", "NY", "PA"],
     branchSlug: "branchburg-nj",
@@ -389,6 +398,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Patterson",
     displayName: "Mitchell Patterson",
     nmls: "2560483",
+    hubspotOwnerId: "587902965",
     title: "Loan Officer",
     // WI added 2026-11-24 (verified licence, from Sivon). cliffcomn spells his states out in six places - keep them in step.
     states: ["CA", "FL", "MN", "TX", "WI"],
@@ -412,6 +422,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Johansen",
     displayName: "Gary Johansen",
     nmls: "339278",
+    hubspotOwnerId: "96013455",
     title: "Regional Sales Director",
     states: ["FL", "KY", "NC", "NJ", "PA"],
     branchSlug: "branchburg-nj",
@@ -438,6 +449,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Soto",
     displayName: "Christian Soto",
     nmls: "1173591",
+    hubspotOwnerId: "103791145",
     title: "Loan Officer",
     states: ["NJ"],
     branchSlug: "branchburg-nj",
@@ -497,6 +509,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Lazo",
     displayName: "Steve Lazo",
     nmls: "2636320",
+    hubspotOwnerId: "87572202",
     title: "Loan Officer",
     states: ["NY"],
     branchSlug: "uniondale-headquarters",
@@ -559,6 +572,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Zambelli",
     displayName: "Lisa Zambelli",
     nmls: "13055",
+    hubspotOwnerId: "88764015",
     title: "Loan Officer",
     states: ["NY"],
     branchSlug: "bay-shore-ny",
@@ -727,6 +741,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Roman",
     displayName: "Fabian Roman",
     nmls: "173714",
+    hubspotOwnerId: "103373719",
     title: "Business Development Manager",
     states: ["NJ", "NY"],
     branchSlug: "uniondale-headquarters",
@@ -745,6 +760,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Alosa",
     displayName: "Fabrizio Alosa",
     nmls: "2631382",
+    hubspotOwnerId: "101818331",
     title: "Loan Officer",
     states: ["NJ", "NY"],
     branchSlug: "uniondale-headquarters",
@@ -766,6 +782,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Diamantakis",
     displayName: "George Diamantakis",
     nmls: "1367963",
+    hubspotOwnerId: "102578143",
     title: "Sales Manager",
     states: ["CT", "FL", "IN", "KY", "NJ", "NY", "PA", "SC", "VA"],
     branchSlug: "uniondale-headquarters",
@@ -843,6 +860,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Amaya",
     displayName: "Johana Amaya",
     nmls: "1838913",
+    hubspotOwnerId: "86996982",
     title: "Loan Officer",
     states: ["NY", "FL", "NJ", "PA"],
     branchSlug: "uniondale-headquarters",
@@ -879,6 +897,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Borrero",
     displayName: "Joshua Borrero",
     nmls: "2380321",
+    hubspotOwnerId: "87168697",
     title: "Loan Officer",
     states: ["NY", "PA"],
     branchSlug: "uniondale-headquarters",
@@ -992,6 +1011,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Levy",
     displayName: "Logan Levy",
     nmls: "2502088",
+    hubspotOwnerId: "86996981",
     stateLicenses: { AZ: "LO-2011339" },
     title: "Loan Officer",
     // AK, IA, ID, NH, OK added 2026-11-16 and WI 2026-11-17, once Cliffco's company WI licence was
@@ -1012,6 +1032,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Montano",
     displayName: "Marco Montano",
     nmls: "404303",
+    hubspotOwnerId: "100797701",
     title: "VP of Renovation Lending",
     states: ["CO", "NM", "NY"],
     branchSlug: "uniondale-headquarters",
@@ -1031,6 +1052,7 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     lastName: "Argenzio",
     displayName: "Mario Argenzio",
     nmls: "1869384",
+    hubspotOwnerId: "86996983",
     stateLicenses: { AZ: "LO-2011101" },
     title: "Loan Officer",
     // AL added 2026-11-23 (verified licence, from Sivon).

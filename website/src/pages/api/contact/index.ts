@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
+import { waitUntil } from '@vercel/functions';
 import { hubspotContext, contactFields, loanPurpose, nonEmpty } from '../../../lib/hubspot-fields';
 import { resolveLoanOfficer, LO_VIA_LABEL } from '../../../lib/lo-attribution';
+import { routeLead, emailRecipients, maskEmail, submitHubSpotForm, setContactOwner, ROUTE_LABEL, type LeadRoute } from '../../../lib/lead-routing';
 
 // Prerender behavior is set per-target in astro.config.mjs (astro:route:setup hook):
 // server-rendered on Vercel, prerendered stub on the GitHub Pages preview. A
@@ -9,7 +11,6 @@ import { resolveLoanOfficer, LO_VIA_LABEL } from '../../../lib/lo-attribution';
 
 // All recipients must be @cliffcomortgage.com for security
 // Catch-all inboxes that already receive the form's built-in notification.
-const CATCH_ALL_RECIPIENTS = new Set(['websiteleads@cliffcomortgage.com', 'cliffcorpteam@cliffcomortgage.com']);
 const ALLOWED_DOMAIN = 'cliffcomortgage.com';
 
 // HubSpot is the primary lead destination; SMTP2GO is the fallback if the
@@ -68,6 +69,7 @@ async function submitToHubSpot(lead: {
   purpose: string; state: string; notes: string; tcpa: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
   hutk: string; pageUri: string; pageName: string; loanOfficer: string; loanOfficerName: string; loVia: string;
+  route: LeadRoute;
   extras: Extra[];
 }, request: Request): Promise<void> {
   const message = [
@@ -76,6 +78,7 @@ async function submitToHubSpot(lead: {
     lead.purpose ? `Looking to: ${lead.purpose}` : '',
     ...lead.extras.map((x) => `${x.label}: ${x.value}`),
     lead.loanOfficer ? `Loan officer: ${lead.loanOfficerName} (${lead.loVia})` : 'Loan officer: none (corporate lead)',
+    `Routing: ${ROUTE_LABEL[lead.route.method]}`,
   ].filter(Boolean).join('\n');
 
   const payload = {
@@ -97,28 +100,18 @@ async function submitToHubSpot(lead: {
       { name: 'loan_officer', value: lead.loanOfficer },
       { name: 'website_page', value: lead.pageUri ? new URL(lead.pageUri).pathname : '' },
       { name: 'corporate_initiatives_name', value: 'corporate_lead_front_deskwebsite' },
-      { name: 'notification_route', value: lead.recipients.join(',') },
-      // Primary routed recipient (LO/team) for the HubSpot notification
-      // workflow - empty when only the catch-all inboxes are on the form,
-      // so the workflow can skip leads websiteleads@ already covers.
-      { name: 'lead_notification_email', value: lead.recipients.find((r) => !CATCH_ALL_RECIPIENTS.has(r)) ?? '' },
+      { name: 'notification_route', value: lead.route.to.join(',') },
+      // The first routed person on an LO or branch lead, empty on a corporate one.
+      { name: 'lead_notification_email', value: lead.route.method === 'corporate' ? '' : lead.route.to[0] },
     ],
     // Adds ipAddress, so leads are located by the visitor rather than Vercel's server.
     context: hubspotContext(request, { hutk: lead.hutk, pageUri: lead.pageUri, pageName: lead.pageName }),
   };
 
-  const res = await fetch(
+  await submitHubSpotForm(
     `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }
+    payload,
   );
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(`HubSpot submission failed: ${res.status} ${text}`);
-  }
 }
 
 // SMTP2GO delivery. One HTTP call, no SDK. Throws unless the API confirms
@@ -142,7 +135,8 @@ async function smtp2goSend(msg: {
   });
   const body = await res.json().catch(() => null);
   if (!res.ok || (body?.data?.failed ?? 0) > 0 || (body?.data?.succeeded ?? 0) < 1) {
-    throw new Error(`SMTP2GO send failed: ${res.status} ${JSON.stringify(body?.data ?? body)}`);
+    // Counts only: the API body can echo recipient addresses, which must not reach the logs.
+    throw new Error(`SMTP2GO send failed: ${res.status} (succeeded ${body?.data?.succeeded ?? 0}, failed ${body?.data?.failed ?? 0})`);
   }
 }
 
@@ -151,6 +145,7 @@ async function sendViaEmail(lead: {
   purpose: string; state: string; notes: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
   loanOfficer: string; loanOfficerName: string; loVia: string;
+  route: LeadRoute;
   extras: Extra[];
 }, isFallback: boolean): Promise<void> {
   const fromEmail = import.meta.env.EMAIL_FROM ?? 'websiteleads@cliffcomortgage.com';
@@ -197,7 +192,7 @@ async function sendViaEmail(lead: {
   `;
 
   await smtp2goSend({
-    to: lead.recipients,
+    to: emailRecipients(lead.route, !isFallback),
     from: fromEmail,
     fromName: 'Cliffco Website',
     replyTo: lead.email,
@@ -250,7 +245,8 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    // Validate recipients, then add any server-side route for this form_source
+    // The page's form_to (+ any server-side route): used only to tell which LO a team or
+    // article page belongs to. Who is emailed is decided by lib/lead-routing.ts.
     const recipients = validateRecipients(formTo);
     for (const r of validateRecipients((SERVER_ROUTES[formSource] ?? []).join(','))) {
       if (!recipients.includes(r)) recipients.push(r);
@@ -262,17 +258,7 @@ export const POST: APIRoute = async ({ request }) => {
     const loCookie = (data.get('lo_cookie') as string | null)?.trim() ?? '';
     const attribution = resolveLoanOfficer({ formSource, cookieSlug: loCookie, recipients });
     const loAddress = attribution ? validateRecipients(attribution.address)[0] : undefined;
-    if (loAddress) {
-      const i = recipients.indexOf(loAddress);
-      if (i > 0) recipients.splice(i, 1);
-      if (i !== 0) recipients.unshift(loAddress);
-    }
-    if (!recipients.length) {
-      return new Response(
-        JSON.stringify({ error: 'Invalid form configuration.' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
+    const route = routeLead(attribution, loAddress, formSource);
 
     // Optional context fields (absent on every form except the ones that send them)
     const extras: Extra[] = EXTRA_FIELDS
@@ -285,13 +271,14 @@ export const POST: APIRoute = async ({ request }) => {
       loanOfficer: attribution?.lo.slug ?? '',
       loanOfficerName: attribution?.lo.displayName ?? '',
       loVia: attribution ? LO_VIA_LABEL[attribution.via] : '',
+      route,
       extras,
     };
 
     // Dual delivery:
-    //  - HubSpot: CRM record + corporate catch-all notification (form settings)
-    //  - SMTP2GO: routed notification email directly to the page's recipients
-    //    (the LO/team in formTo), plus fallback record if HubSpot fails.
+    //  - HubSpot: CRM record, contact owner and Sivon's notification (form settings)
+    //  - SMTP2GO: the routed email (lib/lead-routing.ts): the LO, or cliffcorpteam@;
+    //    websiteleads@ is copied only when HubSpot failed.
     // Success requires at least one channel to deliver.
     let hubspotOk = false;
     try {
@@ -318,11 +305,19 @@ export const POST: APIRoute = async ({ request }) => {
       formSource,
       loSlug: attribution?.lo.slug,
       loVia: attribution?.via,
-      email,
-      recipients,
+      route: route.method,
+      email: maskEmail(email),
+      emailedTo: emailRecipients(route, hubspotOk),
       hubspotOk,
       emailOk,
     }));
+
+    // Contact owner (lib/lead-routing.ts), after the visitor has their answer: HubSpot needs a
+    // few seconds to create the contact from the form. waitUntil keeps the function alive for it.
+    if (hubspotOk) {
+      waitUntil(setContactOwner(email, route.ownerId).then((owner) =>
+        console.log(JSON.stringify({ evt: 'lead_owner', formSource, route: route.method, ownerId: route.ownerId, owner }))));
+    }
 
     if (!hubspotOk && !emailOk) {
       return new Response(

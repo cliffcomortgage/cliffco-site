@@ -68,10 +68,9 @@ const faq = loc.isFlorida
       { question: `What products does Cliffco offer in ${loc.name}?`, answer: `Cliffco offers conventional, FHA, VA, USDA, and renovation loans for buying or refinancing a home in ${loc.name}, plus our specialty programs: Non-QM and self-employed loans, reverse mortgages, DSCR for investors, and business bank statement loans.` },
     ];
 
-const leadTo = ({
-  NJ: "gjohansen@cliffcomortgage.com,emorais@cliffcomortgage.com,dfeliciano@cliffcomortgage.com,websiteleads@cliffcomortgage.com",
-  MN: "mpatterson@cliffcomortgage.com,websiteleads@cliffcomortgage.com",
-} as Record<string, string>)[loc.state] ?? "websiteleads@cliffcomortgage.com,cliffcorpteam@cliffcomortgage.com";
+// State and branch pages are corporate leads (cliffcorpteam@, owner Mario Argenzio), not any one
+// LO's: naming an LO here would make lib/lo-attribution.ts treat the lead as theirs. Sivon, 2026-12-11.
+const leadTo = "cliffcorpteam@cliffcomortgage.com";
 
 const schema = [
   ...stateBranches.map((b) => localBusinessSchema(b)),
