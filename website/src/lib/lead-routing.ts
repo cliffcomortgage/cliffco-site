@@ -35,7 +35,7 @@ export const BRANCH_ROUTES: Record<string, readonly string[]> = {
   'branch-uniondale': ['mario-argenzio'],
   'location-new-york': ['mario-argenzio'],
   'location-long-island': ['mario-argenzio'],
-  'branch-bayshore': ['lauren-zambelli'],
+  'branch-bayshore': ['lisa-zambelli'], // Lisa for now: she is a HubSpot user (Sivon, 2026-12-11)
   'branch-branchburg': ['edward-morais', 'gary-johansen'],
   'location-nj': ['edward-morais', 'gary-johansen'],
   'location-ftlauderdale': ['kyle-arabian'],

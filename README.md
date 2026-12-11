@@ -72,8 +72,8 @@ Routing lives in `website/src/lib/lead-routing.ts`; which LO a lead belongs to l
 | Anything else (`/contact/`, loan pages, the questionnaire with no LO) | cliffcorpteam@ only | Mario Argenzio |
 | Any lead, if the HubSpot submission failed | The above **plus** websiteleads@, flagged as the only record | (none: HubSpot has no record) |
 
-Branch managers (2026-12-11): Uniondale, NY state and Long Island → Mario Argenzio · Bay Shore → Lauren
-Zambelli · Branchburg and NJ → Ed Morais + Gary Johansen · Ft. Lauderdale and FL → Kyle Arabian ·
+Branch managers (2026-12-11): Uniondale, NY state and Long Island → Mario Argenzio · Bay Shore → Lisa
+Zambelli (for now; she is in HubSpot) · Branchburg and NJ → Ed Morais + Gary Johansen · Ft. Lauderdale and FL → Kyle Arabian ·
 Buckeye and AZ → Mario Argenzio · Excelsior and MN → Mitch Patterson.
 
 The owner is set through HubSpot's CRM API with a **Service Key** (`HUBSPOT_SERVICE_KEY` on Vercel,
