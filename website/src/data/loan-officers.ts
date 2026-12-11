@@ -898,7 +898,8 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     displayName: "Joshua Brenner",
     nmls: "2030405",
     title: "Loan Officer",
-    states: ["CA", "NJ", "NY"],
+    // CT added 2026-12-11 (verified licence, from Sivon).
+    states: ["CA", "CT", "NJ", "NY"],
     branchSlug: "uniondale-headquarters",
     links: {
       email: "jbrenner@cliffcomortgage.com",
