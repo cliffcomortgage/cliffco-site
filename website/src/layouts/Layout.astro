@@ -261,6 +261,8 @@ const allSchema = schema
       if (sessionStorage.getItem(SESSION) === slug) return;
 
       const lo = loMap[slug];
+      // Their bio page, so a visitor can get back to it from anywhere on the site
+      const profileUrl = '/loan-officers/' + slug + '/';
 
       // ── Build the bar ──────────────────────────────
       const bar = document.createElement('div');
@@ -279,14 +281,14 @@ const allSchema = schema
       ].join(';');
 
       // Photo or initial avatar
-      const photoHtml = lo.photo
+      const photoHtml = '<a href="' + profileUrl + '" tabindex="-1" aria-hidden="true" style="flex-shrink:0;line-height:0;">' + (lo.photo
         ? '<img src="/team/' + slug + '.jpg" alt="' + lo.name + '" style="width:40px;height:40px;object-fit:cover;border:2px solid rgba(255,255,255,0.3);flex-shrink:0;" loading="lazy" />'
-        : '<div style="width:40px;height:40px;background:rgba(255,255,255,0.12);border:2px solid rgba(255,255,255,0.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#b3b2b4;font-size:15px;">' + lo.name.charAt(0) + '</div>';
+        : '<div style="width:40px;height:40px;background:rgba(255,255,255,0.12);border:2px solid rgba(255,255,255,0.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#b3b2b4;font-size:15px;">' + lo.name.charAt(0) + '</div>') + '</a>';
 
       // Info block
       const infoHtml = '<div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;">'
         + '<span style="font-family:var(--font-mono);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#b3b2b4;white-space:nowrap;">Browsing with</span>'
-        + '<strong style="font-size:15px;white-space:nowrap;">' + lo.name + '</strong>'
+        + '<a href="' + profileUrl + '" class="lo-bar-name" style="font-size:15px;font-weight:700;white-space:nowrap;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.4);text-underline-offset:3px;">' + lo.name + '</a>'
         + '<span style="font-size:12px;color:rgba(255,255,255,0.55);white-space:nowrap;">' + lo.title + '</span>'
         + '<span style="font-size:11px;color:rgba(255,255,255,0.6);white-space:nowrap;">NMLS #' + lo.nmls + '</span>'
         + '</div>';
@@ -298,6 +300,8 @@ const allSchema = schema
           + 'Call</a>'
         : '';
 
+      const profileBtn = '<a href="' + profileUrl + '" class="lo-bar-profile" style="display:inline-flex;align-items:center;background:transparent;color:#fff;text-decoration:none;padding:7px 16px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,0.3);white-space:nowrap;flex-shrink:0;">View Profile</a>';
+
       const applyBtn = lo.apply
         ? '<a href="' + lo.apply + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;background:transparent;color:#fff;text-decoration:none;padding:7px 16px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,0.3);white-space:nowrap;flex-shrink:0;">Apply Now</a>'
         : '';
@@ -306,7 +310,7 @@ const allSchema = schema
 
       bar.innerHTML = photoHtml + infoHtml
         + '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">'
-        + phoneBtn + applyBtn + dismissBtn
+        + phoneBtn + profileBtn + applyBtn + dismissBtn
         + '</div>';
 
       document.body.appendChild(bar);
@@ -332,6 +336,12 @@ const allSchema = schema
       @keyframes lo-bar-slide-down {
         from { transform: translateY(0);    opacity: 1; }
         to   { transform: translateY(100%); opacity: 0; }
+      }
+      /* The bar is built by script, so these need :global to reach it */
+      :global(#lo-bar .lo-bar-name:hover) { text-decoration-color: #fff; }
+      /* Phones: the linked name already goes to the profile, so drop the extra button for room */
+      @media (max-width: 520px) {
+        :global(#lo-bar .lo-bar-profile) { display: none !important; }
       }
     </style>
   </body>
