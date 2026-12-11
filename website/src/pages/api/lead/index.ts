@@ -1,11 +1,10 @@
 import type { APIRoute } from 'astro';
 import { hubspotContext, contactFields, loanPurpose, propertyType, fundsUse, nonEmpty } from '../../../lib/hubspot-fields';
 import { resolveLoanOfficer, LO_VIA_LABEL } from '../../../lib/lo-attribution';
+import { routeLead, emailRecipients, maskEmail, submitHubSpotForm, ROUTE_LABEL, type LeadRoute } from '../../../lib/lead-routing';
 
 // Prerender behavior is set per-target in astro.config.mjs (astro:route:setup hook).
 
-// Catch-all inboxes that already receive the form's built-in notification.
-const CATCH_ALL_RECIPIENTS = new Set(['websiteleads@cliffcomortgage.com', 'cliffcorpteam@cliffcomortgage.com']);
 const ALLOWED_DOMAIN = 'cliffcomortgage.com';
 
 // HubSpot is the primary lead destination; SMTP2GO is the routed
@@ -33,6 +32,7 @@ type Lead = {
   tcpa: string; smsConsent: string; terms: string;
   formSource: string; recipients: string[];
   pageUri: string; loanOfficer: string; loanOfficerName: string; loVia: string;
+  route: LeadRoute;
   hutk: string; pageName: string; propertyType: string; cashPurpose: string;
 };
 
@@ -53,6 +53,7 @@ async function submitToHubSpot(lead: Lead, request: Request): Promise<void> {
     extra('Price range', lead.priceRange),
     lead.program ? `Interested in: ${lead.program}` : '',
     lead.loanOfficer ? `Loan officer: ${lead.loanOfficerName} (${lead.loVia})` : 'Loan officer: none (corporate lead)',
+    `Routing: ${ROUTE_LABEL[lead.route.method]}`,
   ].filter(Boolean).join('\n');
 
   const nameParts = lead.name.split(/\s+/);
@@ -82,31 +83,24 @@ async function submitToHubSpot(lead: Lead, request: Request): Promise<void> {
       { name: 'form_source', value: lead.formSource },
       { name: 'website_page', value: lead.pageUri ? new URL(lead.pageUri).pathname : '' },
       { name: 'corporate_initiatives_name', value: 'corporate_lead_front_deskwebsite' },
-      { name: 'notification_route', value: lead.recipients.join(',') },
+      { name: 'notification_route', value: lead.route.to.join(',') },
+      // Contact owner (lib/lead-routing.ts): the LO, Sivon for an LO not in HubSpot, Mario for corporate.
+      // Sticks only once "Contact owner" is a hidden field on the form; refused, it is dropped and resent.
+      { name: 'hubspot_owner_id', value: lead.route.ownerId },
       // Empty for corporate leads, so a workflow can split LO-attributed from house leads.
       { name: 'loan_officer', value: lead.loanOfficer },
-      // Primary routed recipient (LO/team) for the HubSpot notification
-      // workflow - empty when only the catch-all inboxes are on the form,
-      // so the workflow can skip leads websiteleads@ already covers.
-      { name: 'lead_notification_email', value: lead.recipients.find((r) => !CATCH_ALL_RECIPIENTS.has(r)) ?? '' },
+      // The LO's address on an LO lead, empty on a corporate one.
+      { name: 'lead_notification_email', value: lead.route.method === 'corporate' ? '' : lead.route.to[0] },
     ],
     // hutk links the visitor's HubSpot cookie (source attribution); ipAddress locates the
     // lead by the visitor rather than Vercel's server. Their absence was HubSpot's two warnings.
     context: hubspotContext(request, { hutk: lead.hutk, pageUri: lead.pageUri, pageName: lead.pageName }),
   };
 
-  const res = await fetch(
+  await submitHubSpotForm(
     `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }
+    payload,
   );
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(`HubSpot submission failed: ${res.status} ${text}`);
-  }
 }
 
 // SMTP2GO delivery. One HTTP call, no SDK. Throws unless the API confirms
@@ -130,7 +124,8 @@ async function smtp2goSend(msg: {
   });
   const body = await res.json().catch(() => null);
   if (!res.ok || (body?.data?.failed ?? 0) > 0 || (body?.data?.succeeded ?? 0) < 1) {
-    throw new Error(`SMTP2GO send failed: ${res.status} ${JSON.stringify(body?.data ?? body)}`);
+    // Counts only: the API body can echo recipient addresses, which must not reach the logs.
+    throw new Error(`SMTP2GO send failed: ${res.status} (succeeded ${body?.data?.succeeded ?? 0}, failed ${body?.data?.failed ?? 0})`);
   }
 }
 
@@ -174,15 +169,20 @@ async function sendViaEmail(lead: Lead, isFallback: boolean): Promise<void> {
   `;
 
   await smtp2goSend({
-    to: lead.recipients,
+    to: emailRecipients(lead.route, !isFallback),
     from: fromEmail,
     fromName: 'Cliffco Website',
     replyTo: lead.email,
     subject,
     html,
   });
+}
 
-  // Confirmation to the borrower
+// Confirmation to the borrower. Sent from a no-reply address (CONFIRM_FROM) rather than
+// websiteleads@, so bounces and auto-replies stop landing in that inbox (Sivon, 2026-12-11).
+// Its own send: a failure here never marks the lead itself as undelivered.
+async function sendConfirmation(lead: Lead): Promise<void> {
+  const fromEmail = import.meta.env.CONFIRM_FROM ?? 'noreply@cliffcomortgage.com';
   const confirmHtml = `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;">
       <div style="border-top:4px solid #000000;padding-top:20px;">
@@ -263,6 +263,8 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
+    // The page's form_to: used only to tell which LO a team or article page belongs to.
+    // Who is emailed is decided by lib/lead-routing.ts, not by the page.
     const recipients = validateRecipients(formTo);
 
     // Which LO this lead belongs to (see lib/lo-attribution.ts): their own page, the one the
@@ -273,18 +275,7 @@ export const POST: APIRoute = async ({ request }) => {
     const loCookie = (data.get('lo_cookie') as string | null)?.trim() ?? '';
     const attribution = resolveLoanOfficer({ formSource, selectedSlug: loSlug, cookieSlug: loCookie, recipients });
     const loAddress = attribution ? validateRecipients(attribution.address)[0] : undefined;
-    if (loAddress) {
-      const i = recipients.indexOf(loAddress);
-      if (i > 0) recipients.splice(i, 1);
-      if (i !== 0) recipients.unshift(loAddress);
-    }
-
-    if (!recipients.length) {
-      return new Response(
-        JSON.stringify({ error: 'Invalid form configuration.' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
+    const route = routeLead(attribution, loAddress);
 
     const lead: Lead = {
       name, email, phone, state, program, message, notes, situation,
@@ -294,11 +285,12 @@ export const POST: APIRoute = async ({ request }) => {
       loanOfficer: attribution?.lo.slug ?? '',
       loanOfficerName: attribution?.lo.displayName ?? '',
       loVia: attribution ? LO_VIA_LABEL[attribution.via] : '',
+      route,
       hutk, pageName, propertyType: propType, cashPurpose,
     };
 
-    // Dual delivery: HubSpot for the CRM record + corporate notification,
-    // SMTP2GO for the routed recipients + borrower confirmation.
+    // Dual delivery: HubSpot for the CRM record, owner and Sivon's notification;
+    // SMTP2GO for the routed email (lib/lead-routing.ts) + borrower confirmation.
     // Success requires at least one channel to deliver.
     let hubspotOk = false;
     try {
@@ -316,6 +308,14 @@ export const POST: APIRoute = async ({ request }) => {
       console.error('Email send failed:', String(sgErr));
     }
 
+    let confirmOk = false;
+    try {
+      await sendConfirmation(lead);
+      confirmOk = true;
+    } catch (cErr) {
+      console.error('Borrower confirmation failed:', String(cErr));
+    }
+
     // Independent ledger of every attempted delivery (searchable in Vercel
     // function logs) - HubSpot has returned 200 and silently discarded
     // submissions before, so success responses alone can't be trusted.
@@ -325,11 +325,12 @@ export const POST: APIRoute = async ({ request }) => {
       formSource,
       loSlug: attribution?.lo.slug,
       loVia: attribution?.via,
-      loRouted: Boolean(loAddress),
-      email,
-      recipients,
+      route: route.method,
+      email: maskEmail(email),
+      emailedTo: emailRecipients(route, hubspotOk),
       hubspotOk,
       emailOk,
+      confirmOk,
     }));
 
     if (!hubspotOk && !emailOk) {

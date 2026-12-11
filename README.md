@@ -58,3 +58,24 @@ retired; see `CLAUDE.md` for the full brand rules.
 
 The current production site is at <https://cliffcomortgage.com/> and is
 slated for a full rebuild. New site code will live in `website/`.
+
+## Website leads: who gets them (monthly LO changes)
+
+Routing lives in `website/src/lib/lead-routing.ts`; which LO a lead belongs to lives in
+`website/src/lib/lo-attribution.ts`. Both form endpoints (`/api/lead`, `/api/contact`) use them.
+
+| Lead came from | Email goes to | HubSpot contact owner |
+|---|---|---|
+| An LO's bio page, team page or article; the LO picked in the questionnaire; or a visitor who came through an LO's page | That LO only | The LO, if they are a HubSpot user. Otherwise Sivon Collinge |
+| Anything else (branch and state pages, `/contact/`, the questionnaire with no LO) | cliffcorpteam@ only | Mario Argenzio |
+| Any lead, if the HubSpot submission failed | The above **plus** websiteleads@, flagged as the only record | (none: HubSpot has no record) |
+
+The borrower's "We received your message" email (questionnaire only) is sent from
+`CONFIRM_FROM` (default noreply@cliffcomortgage.com), not websiteleads@.
+
+**Adding a loan officer** is one record in `website/src/data/loan-officers.ts`. Their page, the
+directory and their lead routing all come from it.
+**Giving an LO their HubSpot leads** is one line in that record:
+`hubspotOwnerId: "12345678"`. Find the ID under HubSpot Settings → Users & Teams, and only use active users.
+**Removing a loan officer** means deleting their record. Then point their old vanity URL (`/xlast/`) at
+`/loan-officers/` in `website/vercel.json` and `astro.config.mjs`.
