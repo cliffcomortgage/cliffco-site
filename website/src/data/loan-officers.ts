@@ -780,6 +780,25 @@ export const LOAN_OFFICERS: readonly LoanOfficer[] = [
     hasPhoto: true,
   },
   {
+    // Added 2026-12-11 (from Sivon). New LO; licensed in FL only for now.
+    slug: "irina-shaulov",
+    firstName: "Irina",
+    lastName: "Shaulov",
+    displayName: "Irina Shaulov",
+    nmls: "879405",
+    title: "Loan Officer",
+    states: ["FL"],
+    branchSlug: "uniondale-headquarters",
+    links: {
+      email: "ishaulov@cliffcomortgage.com",
+      directPhone: "516-350-5328 x241",
+      cellPhone: "646-247-9897",
+      applyNow: "https://cliffco.mymortgage-online.com/loan-app/?siteId=3232086255&lar=ishaulov&workFlowId=33774",
+    },
+    bio: "I am passionate about helping individuals and families achieve their homeownership goals by providing personalized mortgage solutions and exceptional service.\n\nAs a Mortgage Loan Officer, I understand that purchasing a home is one of life's most important financial decisions. My commitment is to make the mortgage process as smooth, transparent, and stress-free as possible by offering clear communication, knowledgeable guidance, and support every step of the way.\n\nWhether you are a first-time homebuyer, purchasing your next home, refinancing, or exploring your financing options, I take the time to understand your unique needs and help identify the mortgage solution that best aligns with your financial goals.\n\nI believe that building strong relationships is the foundation of great service. My goal is to ensure every client feels informed, confident, and supported from the initial application through closing and beyond.\n\nYour goals are my priority, and I look forward to helping you make your homeownership dreams a reality.",
+    hasPhoto: true,
+  },
+  {
     slug: "james-perrone",
     firstName: "James",
     lastName: "Perrone",

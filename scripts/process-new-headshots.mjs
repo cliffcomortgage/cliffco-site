@@ -15,6 +15,7 @@ const MAP = [
   { file: "Jessenya Delaney_Headshot.jpg", slug: "jessenya-delaney" },
   { file: "Roula_F_1080x1080.jpg", slug: "argyro-fillas" },
   { file: "George_1080x1080.jpg", slug: "george-diamantakis" },
+  { file: "Irina_1080x1080_web.jpg", slug: "irina-shaulov" },
 ];
 
 // Optional: pass slugs to process only those, e.g. node scripts/process-new-headshots.mjs george-diamantakis
