@@ -1629,6 +1629,16 @@
       "permanent": true
     },
     {
+      "source": "/ishaulov/",
+      "destination": "/loan-officers/irina-shaulov/",
+      "permanent": true
+    },
+    {
+      "source": "/ishaulov",
+      "destination": "/loan-officers/irina-shaulov/",
+      "permanent": true
+    },
+    {
       "source": "/ralvarez/",
       "destination": "/loan-officers/",
       "permanent": true

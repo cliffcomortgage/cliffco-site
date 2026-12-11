@@ -216,6 +216,7 @@ export default defineConfig({
     //     archives, stray pages, and the old Yoast sitemap addresses (so Search Console's
     //     existing sitemap submission keeps resolving after launch) ---
     '/afillas/': '/loan-officers/argyro-fillas/',
+    '/ishaulov/': '/loan-officers/irina-shaulov/',
     '/ralvarez/': '/loan-officers/',
     '/loan-officers-usa/': '/loan-officers/',
     '/public-service/': '/first-time-homebuyer/',
