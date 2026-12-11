@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
+import { waitUntil } from '@vercel/functions';
 import { hubspotContext, contactFields, loanPurpose, propertyType, fundsUse, nonEmpty } from '../../../lib/hubspot-fields';
 import { resolveLoanOfficer, LO_VIA_LABEL } from '../../../lib/lo-attribution';
-import { routeLead, emailRecipients, maskEmail, submitHubSpotForm, ROUTE_LABEL, type LeadRoute } from '../../../lib/lead-routing';
+import { routeLead, emailRecipients, maskEmail, submitHubSpotForm, setContactOwner, ROUTE_LABEL, type LeadRoute } from '../../../lib/lead-routing';
 
 // Prerender behavior is set per-target in astro.config.mjs (astro:route:setup hook).
 
@@ -84,12 +85,9 @@ async function submitToHubSpot(lead: Lead, request: Request): Promise<void> {
       { name: 'website_page', value: lead.pageUri ? new URL(lead.pageUri).pathname : '' },
       { name: 'corporate_initiatives_name', value: 'corporate_lead_front_deskwebsite' },
       { name: 'notification_route', value: lead.route.to.join(',') },
-      // Contact owner (lib/lead-routing.ts): the LO, Sivon for an LO not in HubSpot, Mario for corporate.
-      // Sticks only once "Contact owner" is a hidden field on the form; refused, it is dropped and resent.
-      { name: 'hubspot_owner_id', value: lead.route.ownerId },
       // Empty for corporate leads, so a workflow can split LO-attributed from house leads.
       { name: 'loan_officer', value: lead.loanOfficer },
-      // The LO's address on an LO lead, empty on a corporate one.
+      // The first routed person on an LO or branch lead, empty on a corporate one.
       { name: 'lead_notification_email', value: lead.route.method === 'corporate' ? '' : lead.route.to[0] },
     ],
     // hutk links the visitor's HubSpot cookie (source attribution); ipAddress locates the
@@ -275,7 +273,7 @@ export const POST: APIRoute = async ({ request }) => {
     const loCookie = (data.get('lo_cookie') as string | null)?.trim() ?? '';
     const attribution = resolveLoanOfficer({ formSource, selectedSlug: loSlug, cookieSlug: loCookie, recipients });
     const loAddress = attribution ? validateRecipients(attribution.address)[0] : undefined;
-    const route = routeLead(attribution, loAddress);
+    const route = routeLead(attribution, loAddress, formSource);
 
     const lead: Lead = {
       name, email, phone, state, program, message, notes, situation,
@@ -332,6 +330,13 @@ export const POST: APIRoute = async ({ request }) => {
       emailOk,
       confirmOk,
     }));
+
+    // Contact owner (lib/lead-routing.ts), after the visitor has their answer: HubSpot needs a
+    // few seconds to create the contact from the form. waitUntil keeps the function alive for it.
+    if (hubspotOk) {
+      waitUntil(setContactOwner(email, route.ownerId).then((owner) =>
+        console.log(JSON.stringify({ evt: 'lead_owner', formSource, route: route.method, ownerId: route.ownerId, owner }))));
+    }
 
     if (!hubspotOk && !emailOk) {
       return new Response(
