@@ -86,15 +86,13 @@ const states = [
   { state: "New York", note: "SONYMA, local housing agencies, NYC and county programs" },
   { state: "New Jersey", note: "NJHMFA programs and county-level assistance" },
   { state: "Florida", note: "FHFC and local city/county programs" },
-  { state: "Arizona", note: "State and county programs for the Phoenix metro" },
-  { state: "Minnesota", note: "MHFA and Twin Cities area programs" },
   { state: "Other states", note: "National programs available in most states we're licensed" },
 ];
 ---
 
 <Layout
   title="Down Payment Assistance Programs | Cliffco Mortgage Bankers"
-  description="Down payment assistance programs can cover your down payment, closing costs, or both, and you don't always have to be a first-time buyer. Cliffco works with DPA programs across NY, NJ, FL, AZ, MN, and beyond."
+  description="Down payment assistance programs can cover your down payment, closing costs, or both, and you don't always have to be a first-time buyer. Cliffco works with DPA programs in New York, New Jersey, and Florida."
   schema={schema}
 >
   <Breadcrumbs trail={[
@@ -134,7 +132,7 @@ const states = [
         <div class="mt-5 space-y-4 text-[var(--color-text)] leading-relaxed" style="font-size: 1.0625rem;">
           <p>Down payment assistance (DPA) programs provide funds to help buyers cover their down payment, closing costs, or both. They're offered by state housing finance agencies, city and county programs, nonprofit organizations, and lenders, and they're more widely available than most buyers realize.</p>
           <p>The programs change constantly. Funding gets exhausted, income limits shift, new programs launch. The most reliable way to know what you qualify for is to work with a loan officer who actively originates in your area and keeps up with which programs are currently open.</p>
-          <p>Cliffco has worked with DPA programs across New York, New Jersey, Florida, Arizona, Minnesota, and nationally for over {yearsInBiz} years. We know which ones are active, which ones work for complex borrower situations, and how to layer them with the right first mortgage.</p>
+          <p>Cliffco has worked with DPA programs in New York, New Jersey, and Florida for over {yearsInBiz} years. We know which ones are active, which ones work for complex borrower situations, and how to layer them with the right first mortgage.</p>
         </div>
       </div>
     </div>
@@ -172,7 +170,7 @@ const states = [
   </Split>
 
   <!-- WHERE WE LEND -->
-  <Split eyebrow="Where we work" title="DPA programs across the states we serve." intro={`Cliffco actively originates in ${STATE_LICENSES.length} states and works with DPA programs in every market where we have a presence. Programs vary significantly by state. What's available in New York is very different from Florida or Arizona.`}>
+  <Split eyebrow="Where we work" title="DPA programs across the states we serve." intro={`Cliffco actively originates in ${STATE_LICENSES.length} states and works with DPA programs in New York, New Jersey, and Florida. Programs vary significantly by state. What's available in New York is very different from Florida or New Jersey.`}>
     <div class="grid sm:grid-cols-2 gap-3">
       {states.map((item) => (
         <div class="p-5 border-2 border-black/15">
